@@ -1,77 +1,5 @@
 {
   "sections": {
-    "slideshow": {
-      "type": "slideshow",
-      "settings": {
-        "full_width": true,
-        "allow_transparent_header": false,
-        "show_initial_transition": false,
-        "image_size": "lg",
-        "controls_type": "numbers",
-        "transition_type": "fade_with_text",
-        "autoplay": true,
-        "cycle_speed": 6
-      },
-      "blocks": {
-        "s1": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/clarte-hero-toiture-solaire.jpg",
-            "content_max_width": 780,
-            "mobile_text_position": "place-self-end-start text-start",
-            "desktop_text_position": "sm:place-self-end-start sm:text-start",
-            "subheading": "Panneaux solaires posés",
-            "title": "Le prix du solaire, enfin affiché.",
-            "heading_tag": "h0",
-            "button_text": "Voir les prix",
-            "button_link": "shopify://collections/panneaux-solaires",
-            "overlay_opacity": 40,
-            "button_background": "#e8590c",
-            "button_text_color": "#ffffff"
-          }
-        },
-        "s2": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/clarte-carport-solaire.jpg",
-            "content_max_width": 780,
-            "mobile_text_position": "place-self-end-start text-start",
-            "desktop_text_position": "sm:place-self-end-start sm:text-start",
-            "subheading": "Carports solaires",
-            "title": "Votre parking devient une centrale.",
-            "heading_tag": "h0",
-            "button_text": "Je configure le mien",
-            "button_link": "shopify://products/carport-solaire-bois-sur-mesure",
-            "overlay_opacity": 40,
-            "button_background": "#e8590c",
-            "button_text_color": "#ffffff"
-          }
-        },
-        "s3": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/pexels-photo-38067323.jpg",
-            "content_max_width": 780,
-            "mobile_text_position": "place-self-end-start text-start",
-            "desktop_text_position": "sm:place-self-end-start sm:text-start",
-            "subheading": "Chauffage et climatisation",
-            "title": "Clim posée. Prix posé.",
-            "heading_tag": "h0",
-            "button_text": "Voir les prix",
-            "button_link": "shopify://collections/climatisation",
-            "overlay_opacity": 40,
-            "button_background": "#e8590c",
-            "button_text_color": "#ffffff"
-          }
-        }
-      },
-      "block_order": [
-        "s1",
-        "s2",
-        "s3"
-      ],
-      "disabled": true
-    },
     "reassurance": {
       "type": "text-with-icons",
       "settings": {
@@ -128,96 +56,6 @@
         "i3",
         "i4"
       ]
-    },
-    "univers": {
-      "type": "collection-list",
-      "settings": {
-        "full_width": true,
-        "stack_collections": true,
-        "collections_per_row_mobile": "2",
-        "collections_per_row": 3,
-        "show_progress_bar": false,
-        "title": "Que voulez-vous installer ?",
-        "link_text": "",
-        "link_url": ""
-      },
-      "blocks": {
-        "c1": {
-          "type": "collection",
-          "settings": {
-            "collection": "carports-solaires",
-            "image": "shopify://shop_images/pexels-photo-9800008.jpg",
-            "title": "Carports solaires",
-            "heading_tag": "h4",
-            "text_position": "place-self-end-start text-start",
-            "overlay_opacity": 30
-          }
-        },
-        "c2": {
-          "type": "collection",
-          "settings": {
-            "collection": "panneaux-solaires",
-            "image": "shopify://shop_images/guide-aides-etat-solaire.jpg",
-            "title": "Panneaux solaires",
-            "heading_tag": "h4",
-            "text_position": "place-self-end-start text-start",
-            "overlay_opacity": 30
-          }
-        },
-        "c3": {
-          "type": "collection",
-          "settings": {
-            "collection": "solaire-batterie",
-            "image": "shopify://shop_images/pexels-photo-39057090.jpg",
-            "title": "Solaire + batterie",
-            "heading_tag": "h4",
-            "text_position": "place-self-end-start text-start",
-            "overlay_opacity": 30
-          }
-        },
-        "c4": {
-          "type": "collection",
-          "settings": {
-            "collection": "pompes-a-chaleur",
-            "image": "shopify://shop_images/pexels-photo-20046692.jpg",
-            "title": "Pompes à chaleur",
-            "heading_tag": "h4",
-            "text_position": "place-self-end-start text-start",
-            "overlay_opacity": 30
-          }
-        },
-        "c5": {
-          "type": "collection",
-          "settings": {
-            "collection": "climatisation",
-            "image": "shopify://shop_images/pexels-photo-39318564.jpg",
-            "title": "Climatisation",
-            "heading_tag": "h4",
-            "text_position": "place-self-end-start text-start",
-            "overlay_opacity": 30
-          }
-        },
-        "c6": {
-          "type": "collection",
-          "settings": {
-            "collection": "pergolas-solaires",
-            "image": "shopify://shop_images/pexels-photo-18861439.jpg",
-            "title": "Pergolas solaires",
-            "heading_tag": "h4",
-            "text_position": "place-self-end-start text-start",
-            "overlay_opacity": 30
-          }
-        }
-      },
-      "block_order": [
-        "c1",
-        "c2",
-        "c3",
-        "c4",
-        "c5",
-        "c6"
-      ],
-      "disabled": true
     },
     "bestsellers": {
       "type": "featured-collection",
@@ -1322,8 +1160,6 @@
     "guides",
     "faq",
     "final",
-    "slideshow",
-    "univers",
     "manifeste",
     "focus",
     "chiffres",
