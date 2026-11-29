@@ -320,12 +320,58 @@ class ClarteConfigurator extends HTMLElement {
     });
     this.props = {};
     this.querySelectorAll('input[data-prop]').forEach((el) => { this.props[el.dataset.prop] = el; });
+    this.rateBox = this.querySelector('[data-rate]');
+    this.buildOptions();
 
     ClarteAddons.register(this);
     this._onReady = () => this.updateCustom(false);
     document.addEventListener('clarte:pricebox:ready', this._onReady);
     this.updateCustom(false);
   }
+
+  /* Options : produits choisis dans le bloc. Étiquette « au m2 » = prix × surface, « au metre » = prix × longueur, sinon forfait */
+  buildOptions() {
+    try { this.optionList = JSON.parse(this.querySelector('script[data-option-list]')?.textContent || '[]'); } catch (e) { this.optionList = []; }
+    this.opts = new Map();
+    if (!this.optionList.length) return;
+    const wrap = document.createElement('div');
+    wrap.className = 'cl-config__opt';
+    const label = document.createElement('p');
+    label.className = 'cl-config__opt-label';
+    label.textContent = this.dataset.optionsLabel || 'Options';
+    const list = document.createElement('div');
+    list.className = 'cl-optlist';
+    wrap.append(label, list);
+    this.optionList.forEach((o) => {
+      const st = { o, on: false, qty: o.unit === 'm' ? 5 : 1 };
+      const el = document.createElement('div');
+      el.className = 'cl-optitem';
+      el.innerHTML = `
+        <label class="cl-optitem__main">
+          <input type="checkbox" class="checkbox">
+          <span class="cl-optitem__text"><strong></strong><small></small></span>
+          <span class="cl-optitem__price"><strong data-amount></strong><small data-unit></small></span>
+        </label>
+        ${o.unit === 'm' ? '<div class="cl-optitem__qty" hidden><span>Longueur à prévoir</span><span class="cl-stepper"><button type="button" data-dec aria-label="Diminuer">−</button><output></output><button type="button" data-inc aria-label="Augmenter">+</button></span></div>' : ''}`;
+      el.querySelector('.cl-optitem__text strong').textContent = o.title;
+      const hint = el.querySelector('.cl-optitem__text small');
+      if (o.hint) hint.textContent = o.hint; else hint.remove();
+      st.el = el; st.input = el.querySelector('input'); st.amount = el.querySelector('[data-amount]'); st.unit = el.querySelector('[data-unit]');
+      st.qtyBox = el.querySelector('.cl-optitem__qty'); st.qtyOut = el.querySelector('output');
+      st.input.addEventListener('change', () => { st.on = st.input.checked; this.updateCustom(true); });
+      if (st.qtyBox) {
+        const bump = (delta) => { st.qty = Math.min(60, Math.max(1, st.qty + delta)); this.updateCustom(true); };
+        el.querySelector('[data-dec]').addEventListener('click', () => bump(-1));
+        el.querySelector('[data-inc]').addEventListener('click', () => bump(1));
+      }
+      this.opts.set(o.id, st);
+      list.appendChild(el);
+    });
+    this.box.appendChild(wrap);
+  }
+
+  /* Quantité facturée d'une option pour la surface en cours */
+  optionQty(st) { return st.o.unit === 'm2' ? (this.billed || 0) : st.o.unit === 'm' ? st.qty : 1; }
 
   /* Dimensions (multiples du pas) dont la surface tombe dans la tranche demandée */
   dimsFor(surface) {
@@ -352,9 +398,12 @@ class ClarteConfigurator extends HTMLElement {
   maxPanels() { const l = this.layout(); return l.cols * l.rows; }
 
   items() {
-    if (!this.custom || !this.cfg.panelVariant || this.state.n < 1) return [];
-    return [{ id: parseInt(this.cfg.panelVariant, 10), quantity: this.state.n,
-      properties: { 'Pour': this.dataset.productTitle || '', 'Dimensions': `${this.fmtM(this.state.w)} × ${this.fmtM(this.state.d)}` } }];
+    if (!this.custom) return [];
+    const properties = { 'Pour': this.dataset.productTitle || '', 'Dimensions': `${this.fmtM(this.state.w)} × ${this.fmtM(this.state.d)}` };
+    const out = [];
+    if (this.cfg.panelVariant && this.state.n > 0) out.push({ id: parseInt(this.cfg.panelVariant, 10), quantity: this.state.n, properties });
+    this.opts.forEach((st) => { if (st.on && this.optionQty(st) > 0) out.push({ id: st.o.id, quantity: this.optionQty(st), properties }); });
+    return out;
   }
 
   updateCustom(propagate) {
@@ -382,6 +431,33 @@ class ClarteConfigurator extends HTMLElement {
     // Variante = première tranche de surface qui couvre la surface demandée
     const bracket = this.brackets.find((x) => x.s >= surface - 1e-6) || this.brackets[this.brackets.length - 1];
     if (bracket && propagate) this.syncTheme(bracket.v);
+    this.billed = bracket ? bracket.s : Math.ceil(surface);
+
+    // Prix au m² : prix de la tranche ÷ surface facturée
+    if (this.rateBox && bracket && bracket.s > 0) {
+      const rate = bracket.v.price / bracket.s;
+      const exact = Math.abs(rate - Math.round(rate / 100) * 100) < 1;
+      this.rateBox.innerHTML = '';
+      const left = document.createElement('span');
+      left.textContent = `${this.dataset.rateLabel || 'Structure posée'} : ${bracket.s} m² × ${exact ? '' : 'environ '}${fmtMoney(Math.round(rate / 100) * 100)} / m²`;
+      const right = document.createElement('strong');
+      right.textContent = fmtMoney(bracket.v.price);
+      this.rateBox.append(left, right);
+    }
+
+    // Options cochées : montant, ligne dans le prix, rappel sur la ligne du panier
+    const names = [];
+    this.opts.forEach((st, id) => {
+      const o = st.o, qty = this.optionQty(st), cents = qty * o.price;
+      st.el.classList.toggle('is-on', st.on);
+      if (st.qtyBox) { st.qtyBox.hidden = !st.on; st.qtyOut.textContent = `${st.qty} m`; }
+      st.amount.textContent = `+ ${fmtMoney(o.unit === 'm' && !st.on ? o.price : cents)}`;
+      st.unit.textContent = o.unit === 'm2' ? `${fmtMoney(o.price)} / m²` : o.unit === 'm' ? (st.on ? `${fmtMoney(o.price)} / mètre` : 'par mètre') : '';
+      const label = o.unit === 'm' ? `${o.title} (${st.qty} m)` : o.title;
+      if (st.on) names.push(label);
+      document.dispatchEvent(new CustomEvent('clarte:extra:change', { detail: { form: this.form, key: `opt-${id}`, label, cents: st.on ? cents : 0 } }));
+    });
+    if (this.props.options) { this.props.options.value = names.join(', '); this.props.options.disabled = !names.length; }
 
     const lay = this.layout();
     const cols = Math.max(1, lay.cols), rws = Math.max(1, lay.rows);

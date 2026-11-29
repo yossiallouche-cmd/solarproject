@@ -111,7 +111,7 @@
             "title": "Composez votre carport",
             "only_tag": "carport",
             "show_preview": true,
-            "note": "<p>Dimensions et nombre de panneaux sont confirmés lors de l'appel technique.</p>",
+            "note": "<p>Adossé ou indépendant, une ou deux pentes, terrain en longueur : chaque carport est fabriqué à vos mesures. Votre conseiller valide la configuration finale avec vous lors de l'appel technique, au même prix au m².</p>",
             "custom_tag": "sur mesure",
             "width_min": 250,
             "width_max": 750,
@@ -123,7 +123,17 @@
             "panel_width": 114,
             "panel_height": 180,
             "panel_wc": 450,
-            "panel_label": "Panneaux solaires posés"
+            "panel_label": "Panneaux solaires posés",
+            "show_rate": true,
+            "rate_label": "Structure bois posée",
+            "options_label": "Options",
+            "options": [
+              "option-carport-bois-classe-3",
+              "option-carport-lasure",
+              "option-carport-hauteur-xl",
+              "option-carport-gouttiere",
+              "option-carport-tranchee-raccordement"
+            ]
           }
         },
         "clim_advisor": {

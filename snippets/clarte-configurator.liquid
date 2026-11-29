@@ -43,8 +43,31 @@
     data-panel-wc="{{ b.panel_wc | default: 450 }}" data-panel-min="{{ b.panel_min }}"
     data-panel-label="{{ b.panel_label | escape }}"
     {% if panel_product != blank and panel_variant.available %}data-panel-variant="{{ panel_variant.id }}" data-panel-price="{{ panel_variant.price }}"{% endif %}
+    data-options-label="{{ b.options_label | escape }}"
+    data-rate-label="{{ b.rate_label | escape }}"
   {% endif %}
 >
+  {%- if is_custom and b.options != blank -%}
+    {%- comment -%} Options : étiquette « au m2 » = prix × surface, « au metre » = prix × longueur, sinon forfait {%- endcomment -%}
+    <script type="application/json" data-option-list>
+      [
+        {%- assign first_option = true -%}
+        {%- for option_product in b.options -%}
+          {%- assign ov = option_product.selected_or_first_available_variant -%}
+          {%- unless ov.available -%}{%- continue -%}{%- endunless -%}
+          {%- assign unit = 'forfait' -%}
+          {%- for tag in option_product.tags -%}
+            {%- assign tag_down = tag | downcase | strip -%}
+            {%- if tag_down == 'au m2' or tag_down == 'au m²' -%}{%- assign unit = 'm2' -%}{%- endif -%}
+            {%- if tag_down == 'au metre' or tag_down == 'au mètre' -%}{%- assign unit = 'm' -%}{%- endif -%}
+          {%- endfor -%}
+          {%- unless first_option -%},{%- endunless -%}
+          {%- assign first_option = false -%}
+          { "id": {{ ov.id }}, "title": {{ option_product.title | json }}, "price": {{ ov.price }}, "unit": {{ unit | json }}, "hint": {{ option_product.description | strip_html | strip | truncate: 130 | json }} }
+        {%- endfor -%}
+      ]
+    </script>
+  {%- endif -%}
   <script type="application/json" data-product>
     {
       "options": [
@@ -73,6 +96,8 @@
     </div>
   {%- endif -%}
 
+  {%- if is_custom and b.show_rate -%}<p class="cl-config__rate" data-rate></p>{%- endif -%}
+
   <div class="cl-config__options" data-options></div>
 
   {%- if is_custom -%}
@@ -80,6 +105,7 @@
     <input type="hidden" form="{{ product_form_id }}" name="properties[Profondeur]" data-prop="depth">
     <input type="hidden" form="{{ product_form_id }}" name="properties[Surface]" data-prop="surface">
     <input type="hidden" form="{{ product_form_id }}" name="properties[Panneaux solaires]" data-prop="panels">
+    <input type="hidden" form="{{ product_form_id }}" name="properties[Options]" data-prop="options" disabled>
   {%- endif -%}
 
   {%- if b.note != blank -%}<p class="cl-config__note">{{ b.note }}</p>{%- endif -%}

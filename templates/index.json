@@ -1146,6 +1146,189 @@
         "note": "<p>Conseil indicatif, confirmé par le technicien lors de l'appel offert.</p>",
         "more_text": "Au-delà, nous étudions votre projet par téléphone."
       }
+    },
+    "chez_vous": {
+      "type": "media-grid",
+      "blocks": {
+        "carport_bois": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/ecolane-chez-vous-carport-bois.jpg",
+            "title": "Carport bois solaire",
+            "heading_tag": "h5",
+            "link_url": "shopify://products/carport-solaire-bois-sur-mesure",
+            "link_text": "",
+            "mobile_text_position": "place-self-end-start text-start",
+            "desktop_column_span": 2,
+            "desktop_row_span": 2,
+            "desktop_text_position": "sm:place-self-end-start sm:text-start",
+            "background": "#16181d",
+            "background_gradient": "",
+            "text_color": "#ffffff",
+            "text_gradient": "",
+            "button_background": "#ffffff",
+            "button_text_color": "#16181d",
+            "overlay_color": "#16181d",
+            "overlay_opacity": 25
+          }
+        },
+        "pergola_double": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/ecolane-chez-vous-pergola-solaire-double-pente.jpg",
+            "title": "Pergola solaire double pente",
+            "heading_tag": "h5",
+            "link_url": "shopify://collections/pergolas-solaires",
+            "link_text": "",
+            "mobile_text_position": "place-self-end-start text-start",
+            "desktop_column_span": 1,
+            "desktop_row_span": 2,
+            "desktop_text_position": "sm:place-self-end-start sm:text-start",
+            "background": "#16181d",
+            "background_gradient": "",
+            "text_color": "#ffffff",
+            "text_gradient": "",
+            "button_background": "#ffffff",
+            "button_text_color": "#16181d",
+            "overlay_color": "#16181d",
+            "overlay_opacity": 25
+          }
+        },
+        "pergola_bio": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/ecolane-chez-vous-pergola-bioclimatique.jpg",
+            "title": "Pergola bioclimatique",
+            "heading_tag": "h5",
+            "link_url": "shopify://collections/pergolas-solaires",
+            "link_text": "",
+            "mobile_text_position": "place-self-end-start text-start",
+            "desktop_column_span": 1,
+            "desktop_row_span": 1,
+            "desktop_text_position": "sm:place-self-end-start sm:text-start",
+            "background": "#16181d",
+            "background_gradient": "",
+            "text_color": "#ffffff",
+            "text_gradient": "",
+            "button_background": "#ffffff",
+            "button_text_color": "#16181d",
+            "overlay_color": "#16181d",
+            "overlay_opacity": 25
+          }
+        },
+        "carport_alu": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/ecolane-chez-vous-carport-alu.jpg",
+            "title": "Carport aluminium",
+            "heading_tag": "h5",
+            "link_url": "shopify://collections/carports-solaires",
+            "link_text": "",
+            "mobile_text_position": "place-self-end-start text-start",
+            "desktop_column_span": 1,
+            "desktop_row_span": 1,
+            "desktop_text_position": "sm:place-self-end-start sm:text-start",
+            "background": "#16181d",
+            "background_gradient": "",
+            "text_color": "#ffffff",
+            "text_gradient": "",
+            "button_background": "#ffffff",
+            "button_text_color": "#16181d",
+            "overlay_color": "#16181d",
+            "overlay_opacity": 25
+          }
+        },
+        "pergola_terrasse": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/ecolane-chez-vous-pergola-bioclimatique-terrasse.jpg",
+            "title": "Pergola sur terrasse",
+            "heading_tag": "h5",
+            "link_url": "shopify://collections/pergolas-solaires",
+            "link_text": "",
+            "mobile_text_position": "place-self-end-start text-start",
+            "desktop_column_span": 1,
+            "desktop_row_span": 1,
+            "desktop_text_position": "sm:place-self-end-start sm:text-start",
+            "background": "#16181d",
+            "background_gradient": "",
+            "text_color": "#ffffff",
+            "text_gradient": "",
+            "button_background": "#ffffff",
+            "button_text_color": "#16181d",
+            "overlay_color": "#16181d",
+            "overlay_opacity": 25
+          }
+        },
+        "pergola_jardin": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/ecolane-chez-vous-pergola-solaire-jardin.jpg",
+            "title": "Pergola solaire au jardin",
+            "heading_tag": "h5",
+            "link_url": "shopify://collections/pergolas-solaires",
+            "link_text": "",
+            "mobile_text_position": "place-self-end-start text-start",
+            "desktop_column_span": 2,
+            "desktop_row_span": 1,
+            "desktop_text_position": "sm:place-self-end-start sm:text-start",
+            "background": "#16181d",
+            "background_gradient": "",
+            "text_color": "#ffffff",
+            "text_gradient": "",
+            "button_background": "#ffffff",
+            "button_text_color": "#16181d",
+            "overlay_color": "#16181d",
+            "overlay_opacity": 25
+          }
+        },
+        "pergola_bois": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/ecolane-chez-vous-pergola-bois-terrasse.jpg",
+            "title": "Pergola bois en terrasse",
+            "heading_tag": "h5",
+            "link_url": "shopify://collections/pergolas-solaires",
+            "link_text": "",
+            "mobile_text_position": "place-self-end-start text-start",
+            "desktop_column_span": 1,
+            "desktop_row_span": 1,
+            "desktop_text_position": "sm:place-self-end-start sm:text-start",
+            "background": "#16181d",
+            "background_gradient": "",
+            "text_color": "#ffffff",
+            "text_gradient": "",
+            "button_background": "#ffffff",
+            "button_text_color": "#16181d",
+            "overlay_color": "#16181d",
+            "overlay_opacity": 25
+          }
+        }
+      },
+      "block_order": [
+        "carport_bois",
+        "pergola_double",
+        "pergola_bio",
+        "carport_alu",
+        "pergola_terrasse",
+        "pergola_jardin",
+        "pergola_bois"
+      ],
+      "settings": {
+        "full_width": true,
+        "reduce_width": false,
+        "text_alignment": "center",
+        "subheading": "Réalisations",
+        "title": "Ecolane chez vous",
+        "content": "<p>Carports, pergolas, panneaux : des installations réelles, posées chez nos clients.</p>",
+        "desktop_row_height": 290,
+        "mobile_row_height": 170,
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": ""
+      }
     }
   },
   "order": [
@@ -1156,6 +1339,7 @@
     "besoins",
     "transparence",
     "bestsellers",
+    "chez_vous",
     "offres",
     "simulateur",
     "conseil_clim",

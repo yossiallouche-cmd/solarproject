@@ -516,6 +516,36 @@
           "id": "panel_label",
           "label": "Libellé de la ligne de prix",
           "default": "Panneaux solaires posés"
+        },
+        {
+          "type": "header",
+          "content": "Sur mesure : prix au m² et options"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_rate",
+          "label": "Afficher le prix au m²",
+          "info": "Calculé à partir du prix de la variante : surface × prix au m².",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "rate_label",
+          "label": "Libellé du prix au m²",
+          "default": "Structure posée"
+        },
+        {
+          "type": "product_list",
+          "id": "options",
+          "label": "Options proposées",
+          "info": "Chaque produit choisi devient une case à cocher. Étiquette « au m2 » sur le produit : prix × surface. Étiquette « au metre » : prix × longueur. Sans étiquette : forfait.",
+          "limit": 12
+        },
+        {
+          "type": "text",
+          "id": "options_label",
+          "label": "Titre des options",
+          "default": "Options"
         }
       ]
     },
