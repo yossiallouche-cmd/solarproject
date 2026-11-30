@@ -279,7 +279,7 @@ class ClarteConfigurator extends HTMLElement {
     const int = (v, f) => { const n = parseInt(v, 10); return isNaN(n) ? f : n; };
     this.cfg = {
       wMin: int(d.widthMin, 250), wMax: int(d.widthMax, 750), dMin: int(d.depthMin, 450), dMax: int(d.depthMax, 700),
-      step: int(d.step, 10), pw: int(d.panelWidth, 114), ph: int(d.panelHeight, 180), wc: int(d.panelWc, 450),
+      step: int(d.step, 10), pw: int(d.panelWidth, 114), ph: int(d.panelHeight, 196), wc: int(d.panelWc, 500),
       pMin: int(d.panelMin, 2), panelVariant: d.panelVariant, panelPrice: int(d.panelPrice, 0), panelLabel: d.panelLabel || 'Panneaux solaires posés'
     };
     // Variantes « Surface » triées par surface croissante
@@ -544,7 +544,7 @@ class ClarteConfigurator extends HTMLElement {
     const cols = Math.max(1, Math.round(width / 1.15));
     const rows = Math.max(1, Math.round(depth / 1.95));
     const panels = v && v.panels ? v.panels : cols * rows;
-    const kwc = v && v.kwc ? v.kwc : Math.round(panels * 0.45 * 10) / 10;
+    const kwc = v && v.kwc ? v.kwc : Math.round(panels * 0.5 * 10) / 10;
     this.drawScene({ width, depth, cars, cols, rows, panels, kwc });
     document.dispatchEvent(new CustomEvent('clarte:solar:change', { detail: { form: this.form, kwc, panels } }));
   }
