@@ -1,12 +1,3 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
     "main": {
@@ -120,7 +111,7 @@
             "title": "Composez votre carport",
             "only_tag": "carport",
             "show_preview": true,
-            "note": "<p>Adossé ou indépendant, une ou deux pentes, terrain en longueur : chaque carport est fabriqué à vos mesures. Votre conseiller valide la configuration finale avec vous lors de l'appel technique, au même prix au m².</p>",
+            "note": "<p>Le modèle et l'emplacement sont confirmés avec votre conseiller lors de l'appel technique.</p>",
             "custom_tag": "sur mesure",
             "width_min": 250,
             "width_max": 750,
@@ -142,7 +133,8 @@
               "option-carport-hauteur-xl",
               "option-carport-gouttiere",
               "option-carport-tranchee-raccordement"
-            ]
+            ],
+            "custom_note": "<p>Adossé ou indépendant, une ou deux pentes, terrain en longueur : chaque carport est fabriqué à vos mesures. Votre conseiller valide la configuration finale avec vous lors de l'appel technique, au même prix au m².</p>"
           }
         },
         "clim_advisor": {

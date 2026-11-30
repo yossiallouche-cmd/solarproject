@@ -108,5 +108,7 @@
     <input type="hidden" form="{{ product_form_id }}" name="properties[Options]" data-prop="options" disabled>
   {%- endif -%}
 
-  {%- if b.note != blank -%}<p class="cl-config__note">{{ b.note }}</p>{%- endif -%}
+  {%- assign config_note = b.note -%}
+  {%- if is_custom and b.custom_note != blank -%}{%- assign config_note = b.custom_note -%}{%- endif -%}
+  {%- if config_note != blank -%}<div class="cl-config__note">{{ config_note }}</div>{%- endif -%}
 </clarte-configurator>
