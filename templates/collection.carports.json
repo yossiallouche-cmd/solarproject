@@ -1,0 +1,112 @@
+{
+  "sections": {
+    "banner": {
+      "type": "collection-banner",
+      "settings": {}
+    },
+    "choix": {
+      "type": "offres-niveaux",
+      "blocks": {
+        "bois": {
+          "type": "offre",
+          "settings": {
+            "product": "carport-solaire-bois-sur-mesure",
+            "image": "shopify://shop_images/ecolane-chez-vous-carport-bois.jpg",
+            "label": "Carport bois sur mesure",
+            "text": "À vos dimensions, au prix au m².",
+            "points": "Largeur de 2,50 à 7,50 m, profondeur de 4,50 à 7 m\nNombre de panneaux solaires au choix\nOptions : bois classe 3, vernissage, hauteur XL, gouttière",
+            "button_text": "Configurer mon carport bois",
+            "highlight": false,
+            "badge": ""
+          }
+        },
+        "alu": {
+          "type": "offre",
+          "settings": {
+            "product": "carport-solaire-metal",
+            "label": "Carport aluminium",
+            "text": "Deux modèles prêts à poser, toiture solaire étanche.",
+            "points": "1 voiture : 9 panneaux, 3,65 m de large\n2 voitures : 15 panneaux, 5,96 m de large\nStructure aluminium, hauteur libre de 2,40 m",
+            "button_text": "Voir le carport aluminium",
+            "highlight": false,
+            "badge": ""
+          }
+        }
+      },
+      "block_order": [
+        "bois",
+        "alu"
+      ],
+      "settings": {
+        "full_width": true,
+        "subheading": "Deux gammes",
+        "title": "Bois sur mesure ou aluminium ?",
+        "content": "<p>Même principe pour les deux : le prix est affiché, la pose est incluse.</p>",
+        "price_prefix": "À partir de",
+        "price_suffix": "posé",
+        "filled_buttons": true
+      }
+    },
+    "realisations": {
+      "type": "media-grid",
+      "blocks": {
+        "r1": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/ecolane-chez-vous-carport-bois-toiture.jpg",
+            "title": "Carport bois, toiture solaire",
+            "heading_tag": "h5",
+            "link_url": "shopify://products/carport-solaire-bois-sur-mesure",
+            "mobile_text_position": "place-self-end-start text-start",
+            "desktop_column_span": 2,
+            "desktop_row_span": 1,
+            "desktop_text_position": "sm:place-self-end-start sm:text-start",
+            "background": "#16181d",
+            "text_color": "#ffffff",
+            "button_background": "#ffffff",
+            "button_text_color": "#16181d",
+            "overlay_color": "#16181d",
+            "overlay_opacity": 25
+          }
+        },
+        "r2": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/ecolane-chez-vous-carport-alu.jpg",
+            "title": "Carport aluminium",
+            "heading_tag": "h5",
+            "link_url": "shopify://products/carport-solaire-metal",
+            "mobile_text_position": "place-self-end-start text-start",
+            "desktop_column_span": 2,
+            "desktop_row_span": 1,
+            "desktop_text_position": "sm:place-self-end-start sm:text-start",
+            "background": "#16181d",
+            "text_color": "#ffffff",
+            "button_background": "#ffffff",
+            "button_text_color": "#16181d",
+            "overlay_color": "#16181d",
+            "overlay_opacity": 25
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2"
+      ],
+      "settings": {
+        "full_width": true,
+        "reduce_width": false,
+        "text_alignment": "center",
+        "subheading": "Réalisations",
+        "title": "Ecolane chez vous",
+        "desktop_row_height": 360,
+        "mobile_row_height": 170
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "choix",
+    "realisations"
+  ]
+}

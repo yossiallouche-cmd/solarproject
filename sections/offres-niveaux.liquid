@@ -12,9 +12,10 @@
           {%- assign product = block.settings.product -%}
           {%- assign url = product.url | default: block.settings.link -%}
           <div class="cl-offer {% if block.settings.highlight %}cl-offer--highlight{% endif %}" {{ block.shopify_attributes }}>
-            {%- if product.featured_media != blank -%}
+            {%- assign offer_image = block.settings.image | default: product.featured_media -%}
+            {%- if offer_image != blank -%}
               <a href="{{ url }}" class="cl-offer__media" tabindex="-1" aria-hidden="true">
-                {{- product.featured_media | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(max-width: 699px) 100vw, 420px', widths: '300,450,600,900', alt: '' -}}
+                {{- offer_image | image_url: width: 1200 | image_tag: loading: 'lazy', sizes: '(max-width: 699px) 100vw, 620px', widths: '300,450,600,900,1200', alt: '' -}}
               </a>
             {%- endif -%}
 
@@ -46,7 +47,7 @@
                   </p>
                 {%- endif -%}
                 {%- if block.settings.button_text != blank and url != blank -%}
-                  {%- if block.settings.highlight -%}
+                  {%- if block.settings.highlight or section.settings.filled_buttons -%}
                     {%- render 'button', content: block.settings.button_text, href: url, stretch: true -%}
                   {%- else -%}
                     {%- render 'button', content: block.settings.button_text, href: url, stretch: true, style: 'outline' -%}
@@ -75,6 +76,7 @@
     { "type": "richtext", "id": "content", "label": "Texte" },
     { "type": "text", "id": "price_prefix", "label": "Avant le prix", "default": "À partir de" },
     { "type": "text", "id": "price_suffix", "label": "Après le prix", "default": "posé" },
+    { "type": "checkbox", "id": "filled_buttons", "label": "Boutons pleins sur toutes les cartes", "default": false },
     { "type": "header", "content": "Couleurs" },
     { "type": "color", "id": "background", "label": "Arrière-plan", "default": "rgba(0,0,0,0)" },
     { "type": "color_background", "id": "background_gradient", "label": "Dégradé d'arrière-plan" },
@@ -86,6 +88,7 @@
       "name": "Offre",
       "settings": [
         { "type": "product", "id": "product", "label": "Produit", "info": "La photo et le prix « à partir de » viennent du produit." },
+        { "type": "image_picker", "id": "image", "label": "Photo", "info": "Facultatif. Sans photo, celle du produit est utilisée." },
         { "type": "text", "id": "label", "label": "Nom de l'offre", "default": "Essentiel" },
         { "type": "text", "id": "text", "label": "Phrase d'accroche" },
         { "type": "textarea", "id": "points", "label": "Points forts", "info": "Un par ligne." },

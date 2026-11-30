@@ -4,6 +4,7 @@
   Source 1 : métachamps de variante custom.fourniture / custom.pose / custom.panneaux / custom.kwc (saisie manuelle).
   Source 2 : métachamp produit custom.grille_pose (texte multiligne, importable par CSV), une ligne par SKU :
              SKU|fourniture|pose|panneaux|kWc   (montants en euros, champs vides autorisés)
+             Facultatif à la suite : |largeur|profondeur en mètres (schéma du configurateur carport).
 
   Rend une chaîne "fourniture_cents|pose_cents|panneaux|kwc" à découper par l'appelant :
     {%- capture vp -%}{%- render 'clarte-variant-prices', product: product, variant: v -%}{%- endcapture -%}
@@ -11,6 +12,8 @@
 {%- endcomment -%}
 
 {%- liquid
+  assign w = ''
+  assign d = ''
   assign f = variant.metafields.custom.fourniture.value
   assign p = variant.metafields.custom.pose.value
   assign n = variant.metafields.custom.panneaux.value
@@ -38,6 +41,8 @@
             if k == blank
               assign k = parts[4]
             endif
+            assign w = parts[5]
+            assign d = parts[6]
             break
           endif
         endif
@@ -50,4 +55,4 @@
   assign n = n | default: 0
   assign k = k | default: 0
 -%}
-{{- f_cents }}|{{ p_cents }}|{{ n | strip }}|{{ k | strip -}}
+{{- f_cents }}|{{ p_cents }}|{{ n | strip }}|{{ k | strip }}|{{ w | strip }}|{{ d | strip -}}

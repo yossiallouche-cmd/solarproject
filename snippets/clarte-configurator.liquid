@@ -80,7 +80,7 @@
           {%- capture vpv -%}{%- render 'clarte-variant-prices', product: product, variant: v -%}{%- endcapture -%}
           {%- assign vpv = vpv | split: '|' -%}
           { "id": {{ v.id }}, "options": {{ v.options | json }}, "price": {{ v.price }}, "available": {{ v.available }},
-            "f": {{ vpv[0] | plus: 0 }}, "p": {{ vpv[1] | plus: 0 }}, "panels": {{ vpv[2] | default: 0 | plus: 0 }}, "kwc": {{ vpv[3] | default: 0 | plus: 0.0 }} }{% unless forloop.last %},{% endunless %}
+            "f": {{ vpv[0] | plus: 0 }}, "p": {{ vpv[1] | plus: 0 }}, "panels": {{ vpv[2] | default: 0 | plus: 0 }}, "kwc": {{ vpv[3] | default: 0 | plus: 0.0 }}, "w": {{ vpv[4] | default: 0 | plus: 0.0 }}, "d": {{ vpv[5] | default: 0 | plus: 0.0 }} }{% unless forloop.last %},{% endunless %}
         {%- endfor -%}
       ],
       "selected": {{ product.selected_or_first_available_variant.options | json }}

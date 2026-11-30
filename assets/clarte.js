@@ -538,7 +538,9 @@ class ClarteConfigurator extends HTMLElement {
   }
 
   draw(v) {
-    const { width, depth, cars } = this.dims();
+    const dims = this.dims();
+    // Dimensions réelles de la variante si la grille les donne, sinon estimation d'après les options
+    const width = v && v.w ? v.w : dims.width, depth = v && v.d ? v.d : dims.depth, cars = dims.cars;
     const cols = Math.max(1, Math.round(width / 1.15));
     const rows = Math.max(1, Math.round(depth / 1.95));
     const panels = v && v.panels ? v.panels : cols * rows;
