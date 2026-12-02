@@ -1155,7 +1155,7 @@
         "transition_type": "fade_with_text",
         "autoplay": true,
         "cycle_speed": 6,
-        "background": "#16181d",
+        "background": "#ffffff",
         "background_gradient": ""
       }
     },
@@ -1251,7 +1251,7 @@
       ],
       "settings": {
         "full_width": true,
-        "block_size": "medium",
+        "block_size": "small",
         "subheading": "",
         "title": "",
         "content": "",
