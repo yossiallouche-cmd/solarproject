@@ -67,7 +67,8 @@
         "background": "rgba(0,0,0,0)",
         "background_gradient": "",
         "text_color": "rgba(0,0,0,0)"
-      }
+      },
+      "disabled": true
     },
     "barre": {
       "type": "barre-reassurance",
@@ -183,7 +184,8 @@
         "background": "rgba(0,0,0,0)",
         "background_gradient": "",
         "text_color": "rgba(0,0,0,0)"
-      }
+      },
+      "disabled": true
     },
     "besoins": {
       "type": "besoins",
@@ -280,7 +282,8 @@
         "background": "rgba(0,0,0,0)",
         "background_gradient": "",
         "text_color": "rgba(0,0,0,0)"
-      }
+      },
+      "disabled": true
     },
     "transparence": {
       "type": "prix-transparent",
@@ -326,7 +329,8 @@
         "background": "#16181d",
         "background_gradient": "",
         "text_color": "#ffffff"
-      }
+      },
+      "disabled": true
     },
     "bestsellers": {
       "type": "featured-collection",
@@ -594,7 +598,8 @@
         "background": "rgba(0,0,0,0)",
         "background_gradient": "",
         "text_color": "rgba(0,0,0,0)"
-      }
+      },
+      "disabled": true
     },
     "simulateur": {
       "type": "simulateur-economies",
@@ -692,7 +697,8 @@
         "background": "rgba(0,0,0,0)",
         "background_gradient": "",
         "text_color": "rgba(0,0,0,0)"
-      }
+      },
+      "disabled": true
     },
     "reassurance": {
       "type": "text-with-icons",
@@ -940,139 +946,8 @@
         "background": "#16181d",
         "background_gradient": "",
         "text_color": "#ffffff"
-      }
-    },
-    "manifeste": {
-      "type": "rich-text",
-      "blocks": {
-        "a": {
-          "type": "subheading",
-          "settings": {
-            "text": "Notre parti pris"
-          }
-        },
-        "b": {
-          "type": "heading",
-          "settings": {
-            "text": "Le prix d’abord.",
-            "heading_tag": "h1",
-            "text_color": "",
-            "gradient": ""
-          }
-        },
-        "c": {
-          "type": "richtext",
-          "settings": {
-            "content": "<p>Dans ce métier, il faut souvent laisser son numéro et attendre un devis pour connaître un prix. Ici, il est écrit sur chaque page, pose comprise. Vous comparez tranquillement et vous commandez en ligne quand vous êtes prêt.</p><p>Envie d’en parler, ou d’un devis écrit pour réfléchir ? Un conseiller vous accompagne.</p>"
-          }
-        },
-        "d": {
-          "type": "button",
-          "settings": {
-            "style": "fill",
-            "size": "xl",
-            "text": "Voir comment ça marche",
-            "url": "/pages/comment-ca-marche",
-            "background": "#e8590c",
-            "text_color": "#ffffff"
-          }
-        },
-        "e": {
-          "type": "button",
-          "settings": {
-            "style": "outline",
-            "size": "xl",
-            "text": "Parler à un conseiller",
-            "url": "/pages/contact",
-            "background": "#ffffff",
-            "text_color": "#ffffff"
-          }
-        }
       },
-      "block_order": [
-        "a",
-        "b",
-        "c",
-        "d",
-        "e"
-      ],
-      "disabled": true,
-      "settings": {
-        "full_width": true,
-        "content_width": "medium",
-        "text_position": "center",
-        "background": "#16181d",
-        "background_gradient": "",
-        "text_color": "#ffffff"
-      }
-    },
-    "focus": {
-      "type": "media-with-text",
-      "blocks": {
-        "m1": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/clarte-carport-solaire.jpg",
-            "media_width": 50,
-            "media_position": "start",
-            "text_position": "place-self-center-start text-start",
-            "icon": "none",
-            "icon_width": 48,
-            "subheading": "Produit phare",
-            "title": "Un toit pour la voiture. Du courant pour la maison.",
-            "content": "<p>Structure aluminium pour une ou deux voitures, ou bois sur mesure. Panneaux, onduleur, raccordement et déclaration en mairie compris. Vous choisissez les dimensions, le prix posé s’affiche.</p>",
-            "link_text": "Je configure mon carport",
-            "link_url": "shopify://products/carport-solaire-bois-sur-mesure",
-            "background": "#16181d",
-            "background_gradient": "",
-            "text_color": "#ffffff",
-            "text_gradient": "",
-            "button_background": "#e8590c",
-            "button_text_color": "#ffffff"
-          }
-        },
-        "m2": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/clarte-technicien-pose.jpg",
-            "media_width": 50,
-            "media_position": "start",
-            "text_position": "place-self-center-start text-start",
-            "icon": "none",
-            "icon_width": 48,
-            "subheading": "Notre règle",
-            "title": "Le prix affiché est le prix payé. Point.",
-            "content": "<p>Matériel, pose par un installateur certifié RGE, raccordement électrique, démarches (mairie, Consuel, Enedis) et mise en service. Rien n’est ajouté le jour de l’installation.</p>",
-            "link_text": "Comment ça marche",
-            "link_url": "/pages/comment-ca-marche",
-            "background": "#f5f5f3",
-            "background_gradient": "",
-            "text_color": "#16181d",
-            "text_gradient": "",
-            "button_background": "#16181d",
-            "button_text_color": "#ffffff"
-          }
-        }
-      },
-      "block_order": [
-        "m1",
-        "m2"
-      ],
-      "disabled": true,
-      "settings": {
-        "full_width": false,
-        "alternate_media_position": true,
-        "spacing": "small",
-        "text_alignment": "center",
-        "subheading": "",
-        "title": "",
-        "content": "",
-        "background": "",
-        "background_gradient": "",
-        "text_color": "",
-        "heading_color": "",
-        "heading_gradient": ""
-      }
+      "disabled": true
     },
     "chiffres": {
       "type": "impact-text",
@@ -1119,7 +994,6 @@
         "n2",
         "n3"
       ],
-      "disabled": true,
       "settings": {
         "full_width": true,
         "stack_mobile": true,
@@ -1138,7 +1012,6 @@
     },
     "solaire": {
       "type": "featured-collection",
-      "disabled": true,
       "settings": {
         "collection": "panneaux-solaires",
         "products": [],
@@ -1148,8 +1021,8 @@
         "products_count": 8,
         "products_per_row_mobile": "2",
         "products_per_row_desktop": 4,
-        "subheading": "Prix posés, démarches comprises",
-        "title": "Kits solaires",
+        "subheading": "Solaire",
+        "title": "Kits solaires posés",
         "content": "",
         "link_url": "shopify://collections/panneaux-solaires",
         "link_text": "Tout voir",
@@ -1164,7 +1037,6 @@
     },
     "clim": {
       "type": "featured-collection",
-      "disabled": true,
       "settings": {
         "collection": "climatisation",
         "products": [],
@@ -1174,8 +1046,8 @@
         "products_count": 8,
         "products_per_row_mobile": "2",
         "products_per_row_desktop": 4,
-        "subheading": "Posée et mise en service",
-        "title": "Climatisation",
+        "subheading": "Chaud et froid",
+        "title": "Climatisation posée",
         "content": "",
         "link_url": "shopify://collections/climatisation",
         "link_text": "Tout voir",
@@ -1186,118 +1058,6 @@
         "heading_gradient": "",
         "product_card_background": "",
         "product_card_text_color": ""
-      }
-    },
-    "parcours": {
-      "type": "timeline",
-      "blocks": {
-        "t1": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/clarte-famille-maison.jpg",
-            "navigation_label": "Commande",
-            "subheading": "01",
-            "title": "Vous cliquez.",
-            "content": "<p>Vous choisissez votre installation et ses options. Le prix posé est affiché : c’est celui que vous payez.</p>"
-          }
-        },
-        "t2": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/pexels-photo-9875405.jpg",
-            "navigation_label": "Appel technique",
-            "subheading": "02",
-            "title": "On vous appelle.",
-            "content": "<p>Sous 48 h, un technicien regarde avec vous la toiture, le tableau électrique, l’accès. Il fixe la date de pose.</p>"
-          }
-        },
-        "t3": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/clarte-technicien-pose.jpg",
-            "navigation_label": "Pose",
-            "subheading": "03",
-            "title": "On pose.",
-            "content": "<p>Sous 14 jours, l’équipe vérifie sur place puis installe dans la journée. Une seule visite, aucun supplément.</p>"
-          }
-        },
-        "t4": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/clarte-hero-toiture-solaire.jpg",
-            "navigation_label": "Production",
-            "subheading": "04",
-            "title": "Vous produisez.",
-            "content": "<p>Consuel, Enedis, mairie : on s’occupe des démarches jusqu’à la mise en service.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "t1",
-        "t2",
-        "t3",
-        "t4"
-      ],
-      "disabled": true,
-      "settings": {
-        "full_width": true,
-        "background": "",
-        "background_gradient": "",
-        "text_color": ""
-      }
-    },
-    "zone": {
-      "type": "image-with-text-overlay",
-      "blocks": {
-        "z1": {
-          "type": "subheading",
-          "settings": {
-            "text": "Île-de-France"
-          }
-        },
-        "z2": {
-          "type": "heading",
-          "settings": {
-            "text": "On pose près de chez vous.",
-            "heading_tag": "h2"
-          }
-        },
-        "z3": {
-          "type": "richtext",
-          "settings": {
-            "content": "<p>Paris, Hauts-de-Seine, Seine-Saint-Denis, Val-de-Marne, Yvelines, Essonne, Val-d’Oise et Seine-et-Marne.</p>"
-          }
-        },
-        "z4": {
-          "type": "button",
-          "settings": {
-            "style": "fill",
-            "size": "lg",
-            "text": "Nous contacter",
-            "url": "/pages/contact",
-            "background": "",
-            "text_color": ""
-          }
-        }
-      },
-      "block_order": [
-        "z1",
-        "z2",
-        "z3",
-        "z4"
-      ],
-      "disabled": true,
-      "settings": {
-        "full_width": true,
-        "allow_transparent_header": false,
-        "enable_parallax": false,
-        "image_size": "md",
-        "image": "shopify://shop_images/guide-dimensionnement-panneaux.jpg",
-        "mobile_text_position": "place-self-center text-center",
-        "desktop_text_position": "sm:place-self-center sm:text-center",
-        "text_color": "#ffffff",
-        "overlay_color": "#000000",
-        "overlay_opacity": 45
       }
     },
     "testimonials": {
@@ -1319,31 +1079,213 @@
         "testimonial_card_background": "",
         "testimonial_card_text_color": ""
       }
+    },
+    "diaporama": {
+      "type": "slideshow",
+      "blocks": {
+        "s1": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/clarte-hero-toiture-solaire.jpg",
+            "content_max_width": 720,
+            "mobile_text_position": "place-self-end-start text-start",
+            "desktop_text_position": "sm:place-self-center-start sm:text-start",
+            "subheading": "Solaire, carports, clim, pompes à chaleur",
+            "title": "Votre énergie, au prix affiché. Pose incluse.",
+            "heading_tag": "h0",
+            "button_text": "Voir les prix posés",
+            "button_link": "shopify://collections/meilleures-ventes",
+            "text_color": "#ffffff",
+            "button_background": "#e8590c",
+            "button_text_color": "#ffffff",
+            "overlay_color": "#16181d",
+            "overlay_opacity": 40
+          }
+        },
+        "s2": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/ecolane-chez-vous-carport-alu.jpg",
+            "content_max_width": 720,
+            "mobile_text_position": "place-self-end-start text-start",
+            "desktop_text_position": "sm:place-self-center-start sm:text-start",
+            "subheading": "Carports solaires",
+            "title": "Votre carport solaire, en bois ou en aluminium.",
+            "heading_tag": "h0",
+            "button_text": "Choisir mon carport",
+            "button_link": "shopify://collections/carports-solaires",
+            "text_color": "#ffffff",
+            "button_background": "#e8590c",
+            "button_text_color": "#ffffff",
+            "overlay_color": "#16181d",
+            "overlay_opacity": 40
+          }
+        },
+        "s3": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/pexels-photo-39318564.jpg",
+            "content_max_width": 720,
+            "mobile_text_position": "place-self-end-start text-start",
+            "desktop_text_position": "sm:place-self-center-start sm:text-start",
+            "subheading": "Climatisation réversible",
+            "title": "Votre clim, posée et mise en service.",
+            "heading_tag": "h0",
+            "button_text": "Voir les climatisations",
+            "button_link": "shopify://collections/climatisation",
+            "text_color": "#ffffff",
+            "button_background": "#e8590c",
+            "button_text_color": "#ffffff",
+            "overlay_color": "#16181d",
+            "overlay_opacity": 40
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "settings": {
+        "full_width": false,
+        "allow_transparent_header": false,
+        "show_initial_transition": false,
+        "image_size": "md",
+        "controls_type": "dots",
+        "transition_type": "fade_with_text",
+        "autoplay": true,
+        "cycle_speed": 6,
+        "background": "#16181d",
+        "background_gradient": ""
+      }
+    },
+    "categories": {
+      "type": "image-link-blocks",
+      "blocks": {
+        "c1": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/ecolane-chez-vous-carport-bois.jpg",
+            "stretch_image": true,
+            "link_text": "Carports solaires",
+            "link_url": "shopify://collections/carports-solaires",
+            "background": "#16181d",
+            "text_color": "#ffffff",
+            "overlay_color": "#16181d",
+            "overlay_opacity": 35
+          }
+        },
+        "c2": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/guide-aides-etat-solaire.jpg",
+            "stretch_image": true,
+            "link_text": "Panneaux solaires",
+            "link_url": "shopify://collections/panneaux-solaires",
+            "background": "#16181d",
+            "text_color": "#ffffff",
+            "overlay_color": "#16181d",
+            "overlay_opacity": 35
+          }
+        },
+        "c3": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/pexels-photo-39057090.jpg",
+            "stretch_image": true,
+            "link_text": "Solaire + batterie",
+            "link_url": "shopify://collections/solaire-batterie",
+            "background": "#16181d",
+            "text_color": "#ffffff",
+            "overlay_color": "#16181d",
+            "overlay_opacity": 35
+          }
+        },
+        "c4": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/pexels-photo-39318564.jpg",
+            "stretch_image": true,
+            "link_text": "Climatisation",
+            "link_url": "shopify://collections/climatisation",
+            "background": "#16181d",
+            "text_color": "#ffffff",
+            "overlay_color": "#16181d",
+            "overlay_opacity": 35
+          }
+        },
+        "c5": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/pexels-photo-20046692.jpg",
+            "stretch_image": true,
+            "link_text": "Pompes à chaleur",
+            "link_url": "shopify://collections/pompes-a-chaleur",
+            "background": "#16181d",
+            "text_color": "#ffffff",
+            "overlay_color": "#16181d",
+            "overlay_opacity": 35
+          }
+        },
+        "c6": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/ecolane-chez-vous-pergola-bioclimatique.jpg",
+            "stretch_image": true,
+            "link_text": "Pergolas",
+            "link_url": "shopify://collections/pergolas-solaires",
+            "background": "#16181d",
+            "text_color": "#ffffff",
+            "overlay_color": "#16181d",
+            "overlay_opacity": 35
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6"
+      ],
+      "settings": {
+        "full_width": true,
+        "block_size": "medium",
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "link_url": "",
+        "link_text": "",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": ""
+      }
     }
   },
   "order": [
-    "accroche",
+    "diaporama",
     "barre",
+    "categories",
+    "bestsellers",
+    "solaire",
+    "chez_vous",
+    "clim",
+    "chiffres",
+    "simulateur",
+    "conseil_clim",
+    "guides",
+    "faq",
+    "reassurance",
+    "testimonials",
+    "accroche",
     "phare",
     "besoins",
     "transparence",
-    "bestsellers",
-    "chez_vous",
     "offres",
-    "simulateur",
-    "conseil_clim",
     "etapes",
-    "reassurance",
-    "guides",
-    "faq",
-    "final",
-    "manifeste",
-    "focus",
-    "chiffres",
-    "solaire",
-    "clim",
-    "parcours",
-    "zone",
-    "testimonials"
+    "final"
   ]
 }
