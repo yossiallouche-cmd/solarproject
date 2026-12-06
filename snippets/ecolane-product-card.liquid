@@ -26,7 +26,20 @@
     {%- if card_spec != blank -%}<span class="eco-pcard__spec">{{ card_spec }}</span>{%- endif -%}
     <span class="eco-pcard__price">
       <span class="eco-t">{%- if product.price_varies -%}{{ prefix }} {% endif -%}{{ product.price_min | money_without_trailing_zeros }}</span>
-      {%- if badge != blank -%}<span class="eco-inc">{{ badge }}</span>{%- endif -%}
+      {%- liquid
+        assign show_badge = true
+        assign badge_tag = settings.eco_badge_tag | downcase | strip
+        if badge_tag != blank
+          assign show_badge = false
+          for tag in product.tags
+            assign tg = tag | downcase | strip
+            if tg == badge_tag
+              assign show_badge = true
+            endif
+          endfor
+        endif
+      -%}
+      {%- if badge != blank and show_badge -%}<span class="eco-inc">{{ badge }}</span>{%- endif -%}
     </span>
   </span>
 </a>

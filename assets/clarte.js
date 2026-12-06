@@ -185,6 +185,61 @@ class ClarteInstallation extends HTMLElement {
 }
 if (!customElements.get('clarte-installation')) customElements.define('clarte-installation', ClarteInstallation);
 
+/* ---------- Accessoires compatibles (fiche produit) --------------------- */
+class EcolaneAccessoires extends HTMLElement {
+  connectedCallback() {
+    this.form = document.forms[this.getAttribute('form')];
+    this.rows = Array.from(this.querySelectorAll('[data-acc]'));
+    this.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-step]');
+      if (!btn) return;
+      const row = btn.closest('[data-acc]');
+      this.set(row, this.qty(row) + parseInt(btn.dataset.step, 10));
+    });
+    this.addEventListener('change', (e) => {
+      if (!e.target.matches('[data-acc-check]')) return;
+      this.set(e.target.closest('[data-acc]'), e.target.checked ? 1 : 0);
+    });
+    ClarteAddons.register(this);
+    this._onReady = () => this.rows.forEach((row) => this.publish(row));
+    document.addEventListener('clarte:pricebox:ready', this._onReady);
+  }
+
+  disconnectedCallback() { ClarteAddons.unregister(this); document.removeEventListener('clarte:pricebox:ready', this._onReady); }
+
+  qty(row) { return parseInt(row.dataset.qty || '0', 10); }
+
+  set(row, n) {
+    const max = parseInt(row.dataset.max || '1', 10);
+    n = Math.max(0, Math.min(max, n));
+    row.dataset.qty = n;
+    row.toggleAttribute('data-selected', n > 0);
+    const out = row.querySelector('output'); if (out) out.textContent = n;
+    const minus = row.querySelector('[data-step="-1"]'); if (minus) minus.disabled = n <= 0;
+    const plus = row.querySelector('[data-step="1"]'); if (plus) plus.disabled = n >= max;
+    const check = row.querySelector('[data-acc-check]'); if (check) check.checked = n > 0;
+    this.publish(row);
+  }
+
+  /* Ligne supplémentaire dans le bloc prix de la fiche */
+  publish(row) {
+    const n = this.qty(row);
+    document.dispatchEvent(new CustomEvent('clarte:extra:change', { detail: {
+      form: this.form, key: `acc-${row.dataset.variant}`,
+      label: n > 1 ? `${row.dataset.title} × ${n}` : row.dataset.title,
+      cents: n * parseInt(row.dataset.price || '0', 10)
+    } }));
+  }
+
+  items() {
+    return this.rows.filter((row) => this.qty(row) > 0).map((row) => ({
+      id: parseInt(row.dataset.variant, 10), quantity: this.qty(row),
+      properties: { 'Accessoire pour': this.dataset.productTitle || '' }
+    }));
+  }
+}
+if (!customElements.get('ecolane-accessoires')) customElements.define('ecolane-accessoires', EcolaneAccessoires);
+
 /* ---------- Panier : rendez-vous --------------------------------------- */
 class ClarteRdv extends HTMLElement {
   connectedCallback() {

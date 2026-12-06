@@ -5,7 +5,9 @@
       "settings": {
         "fallback": "ecolane-tmp-pergola.jpg",
         "text": "Vivre dehors, plus longtemps.",
-        "title": "Pergolas"
+        "title": "Pergolas",
+        "badge": "",
+        "note": "Prix provisoires, pose à chiffrer"
       }
     },
     "parcours": {
@@ -14,7 +16,7 @@
         "title": "Commander un modèle, ou être conseillé.",
         "a_kicker": "Achat direct",
         "a_title": "Un modèle, un prix affiché.",
-        "a_text": "Bioclimatique, bois ou aluminium : chaque pergola affiche ses dimensions et son prix installé.",
+        "a_text": "Bioclimatique ou solaire : chaque pergola affiche ses dimensions et son prix.",
         "a_steps": "Choisir le modèle\nCommander en ligne\nValidation du technicien\nPose",
         "a_btn": "Voir les pergolas",
         "a_link": "#gamme",
@@ -30,32 +32,32 @@
           "type": "ligne",
           "settings": {
             "card": "a",
-            "label": "Bioclimatique",
-            "product": "pergola-bioclimatique-soleil-bleu"
+            "label": "Howard adossée 3 × 4 m",
+            "product": "pergola-bioclimatique-adossee-howard-3-x-4-m-gris"
           }
         },
         "b2": {
           "type": "ligne",
           "settings": {
             "card": "a",
-            "label": "Solaire aluminium",
-            "product": "pergola-solaire-ecoya"
+            "label": "Windsor 3 × 4 m",
+            "product": "pergola-bioclimatique-windsor-3-x-4-m-taupe"
           }
         },
         "b3": {
           "type": "ligne",
           "settings": {
             "card": "a",
-            "label": "Solaire bois, une pente",
-            "product": "pergola-solaire-bois-mono-pente"
+            "label": "Kensington 3 × 5 m",
+            "product": "pergola-bioclimatique-autoportante-en-aluminium-kensington-3-x-5-m-gris"
           }
         },
         "b4": {
           "type": "ligne",
           "settings": {
             "card": "a",
-            "label": "Solaire bois, deux pentes",
-            "product": "pergola-solaire-bois-double-pente"
+            "label": "Solaire aluminium",
+            "product": "pergola-solaire-ecoya"
           }
         }
       },
@@ -112,17 +114,25 @@
           "type": "ligne",
           "settings": {
             "label": "Dimensions",
-            "a": "De 3 × 3 m à 3 × 6 m",
+            "a": "De 3 × 4 m à 4 × 8 m",
             "b": "Jusqu'à 50 m² de toit"
           }
         },
         "b4": {
           "type": "ligne",
           "settings": {
-            "label": "Prix installé",
+            "label": "Accessoires",
+            "a": "Stores, rideaux, persiennes selon le modèle",
+            "b": "Sans"
+          }
+        },
+        "b5": {
+          "type": "ligne",
+          "settings": {
+            "label": "Prix",
             "a": "",
             "b": "",
-            "product_a": "pergola-bioclimatique-soleil-bleu",
+            "product_a": "pergola-bioclimatique-adossee-howard-3-x-4-m-gris",
             "product_b": "pergola-solaire-ecoya"
           }
         }
@@ -131,7 +141,8 @@
         "b1",
         "b2",
         "b3",
-        "b4"
+        "b4",
+        "b5"
       ]
     },
     "chez_vous": {
@@ -167,7 +178,7 @@
           "type": "question",
           "settings": {
             "question": "Peut-on fermer les côtés ?",
-            "answer": "<p>Les pergolas proposées en ligne sont ouvertes sur les côtés. Si vous souhaitez une fermeture latérale, parlez-en à un conseiller avant de commander.</p>"
+            "answer": "<p>Oui, sur les pergolas bioclimatiques : stores, rideaux avec moustiquaire ou persiennes, selon le modèle. Les accessoires compatibles sont proposés sur la fiche de chaque pergola.</p>"
           }
         }
       },

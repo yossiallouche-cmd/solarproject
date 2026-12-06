@@ -50,7 +50,8 @@
     "sim_inflation": 3,
     "sim_panel_wc": 500,
     "clarte_card_facts": true,
-    "eco_univers_views": "climatisation,pompes-a-chaleur,panneaux-solaires,pergolas-solaires"
+    "eco_univers_views": "climatisation,pompes-a-chaleur,panneaux-solaires,pergolas-solaires",
+    "eco_badge_tag": "pose incluse"
   },
   "installed_preset_name": "Impact",
   "presets": {

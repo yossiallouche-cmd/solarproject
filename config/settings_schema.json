@@ -1176,7 +1176,7 @@
     ]
   },
   {
-    "name": "Ecolane · pages univers",
+    "name": "Ecolane · catalogue",
     "settings": [
       {
         "type": "paragraph",
@@ -1187,6 +1187,17 @@
         "id": "eco_univers_views",
         "label": "Collections à ouvrir sur leur page univers",
         "info": "Identifiants des collections, séparés par des virgules. À vider une fois les modèles attribués."
+      },
+      {
+        "type": "header",
+        "content": "Pose incluse"
+      },
+      {
+        "type": "text",
+        "id": "eco_badge_tag",
+        "label": "Étiquette des produits vendus pose incluse",
+        "info": "La pastille « Installation incluse » des cartes et les mentions de pose de la fiche produit ne s'affichent que sur les produits portant cette étiquette. Vide : sur tous les produits.",
+        "default": "pose incluse"
       }
     ]
   }

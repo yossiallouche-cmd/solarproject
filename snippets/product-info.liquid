@@ -30,6 +30,21 @@
     endfor
   -%}
 
+  {%- comment -%} Ecolane : les mentions de pose ne s'affichent que sur les produits portant l'étiquette « pose incluse » (réglage du thème). {%- endcomment -%}
+  {%- liquid
+    assign eco_pose = true
+    assign eco_pose_tag = settings.eco_badge_tag | downcase | strip
+    if eco_pose_tag != blank
+      assign eco_pose = false
+      for tag in product.tags
+        assign tg = tag | downcase | strip
+        if tg == eco_pose_tag
+          assign eco_pose = true
+        endif
+      endfor
+    endif
+  -%}
+
   {%- for block in section.blocks -%}
     {%- liquid
       assign previous_block_index = forloop.index0 | minus: 1
@@ -409,12 +424,17 @@
 
         {%- when 'clarte_price' -%}
           {%- if product.selected_or_first_available_variant != nil -%}
-            {%- render 'clarte-pricebox', product: product, product_form_id: product_form_id, block: block -%}
+            {%- render 'clarte-pricebox', product: product, product_form_id: product_form_id, block: block, eco_pose: eco_pose -%}
           {%- endif -%}
 
         {%- when 'clarte_installation' -%}
-          {%- if product.available -%}
+          {%- if product.available and eco_pose -%}
             {%- render 'clarte-installation', product: product, product_form_id: product_form_id, block: block -%}
+          {%- endif -%}
+
+        {%- when 'ecolane_accessoires' -%}
+          {%- if product.available -%}
+            {%- render 'ecolane-accessoires', product: product, product_form_id: product_form_id, block: block -%}
           {%- endif -%}
 
         {%- when 'clarte_configurator' -%}
@@ -430,10 +450,10 @@
           {%- endif -%}
 
         {%- when 'clarte_key_facts' -%}
-          {%- render 'clarte-key-facts', product: product, layout: 'product', show_warranty: block.settings.show_warranty, text_pose: block.settings.text_pose, text_delay: block.settings.text_delay, text_warranty: block.settings.text_warranty -%}
+          {%- if eco_pose -%}{%- render 'clarte-key-facts', product: product, layout: 'product', show_warranty: block.settings.show_warranty, text_pose: block.settings.text_pose, text_delay: block.settings.text_delay, text_warranty: block.settings.text_warranty -%}{%- endif -%}
 
         {%- when 'clarte_includes' -%}
-          {%- if block.settings.items != blank -%}
+          {%- if block.settings.items != blank and eco_pose -%}
             <div class="product-info__text v-stack gap-3">
               {%- if block.settings.title != blank -%}<p class="h6">{{ block.settings.title | escape }}</p>{%- endif -%}
               <ul class="cl-includes" role="list">

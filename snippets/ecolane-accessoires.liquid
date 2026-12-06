@@ -1,0 +1,67 @@
+{%- comment -%}
+  Accessoires compatibles (fiche produit).
+  Les accessoires d'un produit sont désignés par ses étiquettes « acc:identifiant-du-produit-accessoire ».
+  Un accessoire portant l'étiquette « quantité unique » (réglable) ne s'ajoute qu'une fois ; les autres se
+  commandent en plusieurs pièces. Les accessoires choisis partent au panier avec le produit.
+
+  * product, product_form_id, block
+{%- endcomment -%}
+{%- liquid
+  assign b = block.settings
+  assign prefix = b.tag_prefix | default: 'acc:' | downcase
+  assign single_tag = b.single_tag | downcase | strip
+  assign prefix_size = prefix | size
+-%}
+{%- capture rows -%}
+  {%- for tag in product.tags -%}
+    {%- liquid
+      assign t = tag | downcase | strip
+      assign head = t | slice: 0, prefix_size
+      if head != prefix
+        continue
+      endif
+      assign handle = t | remove_first: prefix | strip
+      assign acc = all_products[handle]
+      if acc.id == blank or acc.available == false
+        continue
+      endif
+      assign v = acc.selected_or_first_available_variant
+      assign single = false
+      for at in acc.tags
+        assign atd = at | downcase | strip
+        if single_tag != blank and atd == single_tag
+          assign single = true
+        endif
+      endfor
+      assign max = b.max_qty
+      if single
+        assign max = 1
+      endif
+    -%}
+    <li class="eco-acc__row" data-acc data-variant="{{ v.id }}" data-price="{{ v.price }}" data-max="{{ max }}" data-title="{{ acc.title | escape }}" data-qty="0">
+      <a class="eco-acc__img" href="{{ acc.url }}" target="_blank" rel="noopener" aria-label="{{ acc.title | escape }}">
+        {%- if acc.featured_media -%}{{ acc.featured_media | image_url: width: 240 | image_tag: loading: 'lazy', alt: '', sizes: '72px', widths: '120,240' }}{%- endif -%}
+      </a>
+      <span class="eco-acc__txt">
+        <span class="eco-acc__name">{{ acc.title }}</span>
+        <span class="eco-acc__meta"><strong>{{ v.price | money_without_trailing_zeros }}</strong>{% if single %} · {{ b.single_text | escape }}{% else %} · {{ b.multi_text | escape }}{% endif %}</span>
+      </span>
+      {%- if single -%}
+        <label class="eco-acc__toggle"><input type="checkbox" data-acc-check><span data-off>{{ b.add_text | escape }}</span><span data-on>{{ b.added_text | escape }}</span></label>
+      {%- else -%}
+        <span class="eco-acc__step">
+          <button type="button" data-step="-1" aria-label="Retirer une pièce : {{ acc.title | escape }}" disabled>−</button>
+          <output aria-live="polite">0</output>
+          <button type="button" data-step="1" aria-label="Ajouter une pièce : {{ acc.title | escape }}">+</button>
+        </span>
+      {%- endif -%}
+    </li>
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if rows != blank -%}
+  <ecolane-accessoires class="eco-acc" form="{{ product_form_id }}" data-product-title="{{ product.title | escape }}" {{ block.shopify_attributes }}>
+    <p class="eco-acc__title">{{ b.title | escape }}</p>
+    {%- if b.text != blank -%}<p class="eco-acc__sub">{{ b.text | escape }}</p>{%- endif -%}
+    <ul class="eco-acc__list">{{ rows }}</ul>
+  </ecolane-accessoires>
+{%- endif -%}

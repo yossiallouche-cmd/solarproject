@@ -252,3 +252,28 @@ html:root{--eco-pet:#0E3B43;--eco-pet2:#17505A;--eco-line-d:#2B5E67;--eco-lime:#
 }
 .eco-cmp-clair{padding-bottom:120px}
 @media(max-width:900px){.eco-cmp-clair{padding-bottom:56px}}
+/* Accessoires compatibles (fiche produit) */
+.eco-acc{display:block;border:1px solid var(--eco-line);border-radius:16px;padding:18px;background:#fff;color:var(--eco-pet)}
+.eco-acc__title{margin:0;font-weight:600;font-size:16px}
+.eco-acc__sub{margin:2px 0 0;font-size:14px;color:var(--eco-mut)}
+.eco-acc__list{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column}
+.eco-acc__row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--eco-line)}
+.eco-acc__img{flex:none;width:56px;height:56px;border-radius:10px;overflow:hidden;background:var(--eco-bg);display:block}
+.eco-acc__img img{width:100%;height:100%;object-fit:cover;display:block}
+.eco-acc__txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.eco-acc__name{font-size:14px;line-height:1.3;font-weight:500}
+.eco-acc__meta{font-size:13px;color:var(--eco-mut)}
+.eco-acc__meta strong{color:var(--eco-pet);font-weight:600}
+.eco-acc__step{flex:none;display:inline-flex;align-items:center;border:1.5px solid var(--eco-pet);border-radius:12px;overflow:hidden}
+.eco-acc__step button{width:40px;height:40px;border:0;background:transparent;color:var(--eco-pet);font-size:20px;line-height:1;cursor:pointer}
+.eco-acc__step button:disabled{opacity:.3;cursor:default}
+.eco-acc__step output{min-width:26px;text-align:center;font-weight:600;font-size:15px}
+.eco-acc__toggle{flex:none;position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:92px;height:40px;padding:0 14px;border:1.5px solid var(--eco-pet);border-radius:12px;font-weight:600;font-size:14px;cursor:pointer}
+.eco-acc__toggle input{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0}
+.eco-acc__toggle [data-on]{display:none}
+.eco-acc__row[data-selected] .eco-acc__toggle{background:var(--eco-pet);color:#fff}
+.eco-acc__row[data-selected] .eco-acc__toggle [data-on]{display:inline}
+.eco-acc__row[data-selected] .eco-acc__toggle [data-off]{display:none}
+.eco-acc__row[data-selected] .eco-acc__step{background:var(--eco-lime)}
+.eco-acc__toggle:has(input:focus-visible){outline:2px solid var(--eco-pet);outline-offset:2px}
+.eco-prov{margin:0;padding:10px 14px;border-radius:12px;background:#FFF4D6;color:#5B4300;font-size:14px}

@@ -31,14 +31,14 @@
 
   <div class="cl-pricebox__head">
     <strong>{{ b.title | escape }}</strong>
-    {%- if b.badge != blank -%}<span class="cl-chip cl-chip--amber">{{ b.badge | escape }}</span>{%- endif -%}
+    {%- if b.badge != blank and eco_pose != false -%}<span class="cl-chip cl-chip--amber">{{ b.badge | escape }}</span>{%- endif -%}
   </div>
 
   {%- if fourniture > 0 or pose > 0 -%}
     <div class="cl-price-line"><span>{{ b.label_fourniture | escape }}</span><span class="cl-amount" data-out="fourniture">{{ fourniture | money_without_trailing_zeros }}</span></div>
     <div class="cl-price-line"><span>{{ b.label_pose | escape }}</span><span class="cl-amount" data-out="pose">{{ pose | money_without_trailing_zeros }}</span></div>
   {%- endif -%}
-  {%- if b.show_call_line -%}
+  {%- if b.show_call_line and eco_pose != false -%}
     <div class="cl-price-line"><span>{{ b.label_call | replace: '[appel]', call_hours | escape }}</span><span class="cl-free">{{ b.label_free | escape }}</span></div>
   {%- endif -%}
   <div data-extras></div>

@@ -15,15 +15,11 @@
               assign b = block.settings.b | escape
               if block.settings.product_a != blank
                 assign a = block.settings.product_a.price_min | money_without_trailing_zeros
-                if block.settings.product_a.price_varies
-                  assign a = section.settings.from_label | append: ' ' | append: a
-                endif
+                assign a = section.settings.from_label | append: ' ' | append: a
               endif
               if block.settings.product_b != blank
                 assign b = block.settings.product_b.price_min | money_without_trailing_zeros
-                if block.settings.product_b.price_varies
-                  assign b = section.settings.from_label | append: ' ' | append: b
-                endif
+                assign b = section.settings.from_label | append: ' ' | append: b
               endif
             -%}
             <tr {{ block.shopify_attributes }}><th scope="row">{{ block.settings.label | escape }}</th><td>{{ a }}</td><td>{{ b }}</td></tr>

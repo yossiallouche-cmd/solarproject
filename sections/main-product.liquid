@@ -261,6 +261,75 @@
       ]
     },
     {
+      "type": "ecolane_accessoires",
+      "name": "Ecolane · Accessoires",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Affiche les accessoires compatibles du produit. Pour en relier un, ajoutez au produit l'étiquette « acc: » suivie de l'identifiant de l'accessoire (la fin de son adresse). Exemple : acc:rideau-pour-pergola. Les accessoires choisis partent au panier avec le produit."
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Titre",
+          "default": "Accessoires compatibles"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Texte",
+          "default": "Ajoutés au panier avec votre commande."
+        },
+        {
+          "type": "text",
+          "id": "tag_prefix",
+          "label": "Début de l'étiquette de liaison",
+          "default": "acc:"
+        },
+        {
+          "type": "text",
+          "id": "single_tag",
+          "label": "Étiquette des accessoires limités à une pièce",
+          "info": "À poser sur l'accessoire lui-même, par exemple un kit de rideaux complet.",
+          "default": "quantité unique"
+        },
+        {
+          "type": "range",
+          "id": "max_qty",
+          "label": "Quantité maximale des autres accessoires",
+          "min": 2,
+          "max": 30,
+          "step": 1,
+          "default": 12
+        },
+        {
+          "type": "text",
+          "id": "single_text",
+          "label": "Mention, accessoire limité à une pièce",
+          "default": "un seul par commande"
+        },
+        {
+          "type": "text",
+          "id": "multi_text",
+          "label": "Mention, accessoire en plusieurs pièces",
+          "default": "à la pièce"
+        },
+        {
+          "type": "text",
+          "id": "add_text",
+          "label": "Bouton",
+          "default": "Ajouter"
+        },
+        {
+          "type": "text",
+          "id": "added_text",
+          "label": "Bouton, accessoire choisi",
+          "default": "Ajouté"
+        }
+      ]
+    },
+    {
       "type": "clarte_installation",
       "name": "Délai de pose",
       "limit": 1,
