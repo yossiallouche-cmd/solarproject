@@ -1,0 +1,39 @@
+﻿champ;libellé;type;obligatoire;confidentiel;destination Shopify
+sku;Référence Ecolane;texte;oui;non;Variante > SKU
+ean;Code EAN-13;ean13;non;non;Variante > Code-barres
+ref_fabricant;Référence fabricant;texte;oui;non;Métachamp ecolane.ref_fabricant
+univers;Univers;liste:climatisation|pompe-a-chaleur|solaire|carports|pergolas;oui;non;Collection + métachamp ecolane.univers
+famille;Famille de produit;texte;oui;non;Type de produit
+marque;Marque;texte;oui;non;Fournisseur Shopify (= marque) + métaobjet Marque
+gamme;Gamme;texte;non;non;Métaobjet Gamme
+fournisseur;Fournisseur (achat);texte;oui;OUI;Aucune (interne)
+titre;Titre;texte;oui;non;Titre
+puissance_kw;Puissance (kW);nombre;non;non;Métachamp ecolane.puissance_kw (filtre)
+puissance_kwc;Puissance crête (kWc);nombre;non;non;Métachamp ecolane.puissance_kwc (filtre)
+capacite_kwh;Capacité batterie (kWh);nombre;non;non;Métachamp ecolane.capacite_kwh (filtre)
+surface_max_m2;Surface conseillée max (m²);nombre;non;non;Métachamp ecolane.surface_max_m2 (filtre)
+nb_unites_int;Nombre d'unités intérieures;entier;non;non;Métachamp ecolane.nb_unites_int (filtre)
+alimentation;Alimentation;liste:monophasé|triphasé|;non;non;Métachamp ecolane.alimentation (filtre)
+largeur_cm;Largeur (cm);entier;non;non;Métachamp ecolane.largeur_cm
+profondeur_cm;Profondeur (cm);entier;non;non;Métachamp ecolane.profondeur_cm
+materiau;Matériau;texte;non;non;Métachamp ecolane.materiau (filtre)
+couleur;Couleur;texte;non;non;Métachamp ecolane.couleur (filtre)
+implantation;Implantation;liste:adossée|autoportante|;non;non;Métachamp ecolane.implantation (filtre)
+forfait_pose;Forfait de pose;texte;oui;non;Métaobjet Forfait de pose
+prix_achat_ht;Prix d'achat HT;euro;oui;OUI;Aucune (interne)
+cout_transport_ht;Coût de transport HT;euro;oui;OUI;Aucune (interne)
+cout_pose_ht;Coût de pose HT;euro;oui;OUI;Aucune (interne)
+cout_accessoires_ht;Coût des accessoires inclus HT;euro;oui;OUI;Aucune (interne)
+prix_vente_ttc;Prix de vente TTC installé;euro;oui;non;Variante > Prix
+tva_taux;Taux de TVA appliqué au prix affiché (%);liste:20|10|5.5;oui;non;Métachamp ecolane.tva_taux
+tva_reduite_possible;Taux réduit possible (%);liste:10|5.5|;non;non;Métachamp ecolane.tva_reduite
+tva_condition;Condition d'éligibilité au taux réduit;texte;non;non;Métachamp ecolane.tva_condition
+marge_eur;Marge (€ HT);calculé;non;OUI;Aucune (interne)
+marge_pct;Marge (% du prix HT);calculé;non;OUI;Aucune (interne)
+prix_min_interne_ttc;Prix minimum interne TTC;euro;oui;OUI;Aucune (interne)
+promo_prix_ttc;Prix promotionnel TTC;euro;non;non;Variante > Prix (l'ancien prix passe en prix barré)
+promo_debut;Début de promotion;date;non;non;Métachamp ecolane.promo_debut
+promo_fin;Fin de promotion;date;non;non;Métachamp ecolane.promo_fin
+disponibilite;Disponibilité;liste:en-stock|sur-commande|rupture;oui;non;Métachamp ecolane.disponibilite (filtre)
+delai_appro_jours;Délai d'approvisionnement (jours);entier;oui;non;Métachamp ecolane.delai_appro_jours
+statut_donnee;Statut de la donnée;liste:PROVISOIRE|VALIDEE;oui;non;Étiquette donnees-provisoires si PROVISOIRE

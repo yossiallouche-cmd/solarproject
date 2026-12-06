@@ -1,0 +1,11 @@
+﻿ligne;sku;champ;erreur
+2;CLI-A1-M20;sku;référence en double
+3;CLI-A1-M20;sku;référence en double
+4;CLI-A1-M35;ean;EAN-13 invalide
+5;CLI-A1-M50;marge_eur;marge négative (-1242 €)
+5;CLI-A1-M50;prix_vente_ttc;inférieur au prix minimum interne
+6;CLI-A1-M70;tva_taux;valeur « 7 » hors liste
+7;CLI-A2-M20;puissance_kw;puissance obligatoire pour cet univers
+8;CLI-A2-M25;promo_prix_ttc;promotion supérieure ou égale au prix
+8;CLI-A2-M25;promo_debut;dates de promotion manquantes
+9;CLI-A2-M35;titre;obligatoire, vide
