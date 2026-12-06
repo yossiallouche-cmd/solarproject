@@ -145,6 +145,7 @@ html:root{--eco-pet:#0E3B43;--eco-pet2:#17505A;--eco-line-d:#2B5E67;--eco-lime:#
  .eco-stack{gap:22px}
  .eco-hero{min-height:700px}
  .eco-hero__in{gap:16px;padding-bottom:84px;padding-top:120px}
+ .eco-hero h1{font-size:clamp(38px,12.2vw,84px)}
  .eco-hero p{font-size:17px}
  .eco-btns{flex-direction:column}
  .eco-btn{min-height:54px}
