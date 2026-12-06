@@ -7,25 +7,35 @@ var $=function(s){return root.querySelector(s)};
 function eur(c){return Math.round(c/100).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' €'}
 function fr(v,k){return v.toFixed(k).replace('.',',')}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-// modèles : produits dont une option indique le nombre de pièces
+// modèles : produits dont une option indique le nombre de pièces ; une option « puissance » fixe celle de la pièce principale
+function numOf(t){var m=String(t).replace(',','.').match(/[\d.]+/);return m?parseFloat(m[0]):NaN}
 var models=CFG.products.map(function(p){
- var idx=-1;p.options.forEach(function(n,i){if(n.toLowerCase().indexOf(CFG.roomsOption.toLowerCase())>-1)idx=i});
- if(idx<0)return null; var by={},n=0;
- p.variants.forEach(function(v){var k=parseInt(v.o[idx],10);if(k>0&&(!by[k]||v.price<by[k].price)){by[k]={id:v.id,price:v.price,label:v.o[idx]}}});
- for(var k in by)n++; return n?{p:p,by:by}:null;
+ var ri=-1,pi=-1;p.options.forEach(function(n,i){var l=n.toLowerCase();if(l.indexOf(CFG.roomsOption.toLowerCase())>-1)ri=i;else if(l.indexOf(CFG.powerOption.toLowerCase())>-1)pi=i});
+ if(ri<0)return null; var sizes={},n=0;
+ p.variants.forEach(function(v){var k=parseInt(v.o[ri],10);if(!(k>0))return;if(!sizes[k]){sizes[k]=[];n++}sizes[k].push({id:v.id,price:v.price,label:v.o[ri],kw:pi<0?null:numOf(v.o[pi]),plabel:pi<0?'':v.o[pi]})});
+ for(var k in sizes)sizes[k].sort(function(x,y){return (x.kw||0)-(y.kw||0)||x.price-y.price});
+ return n?{p:p,sizes:sizes}:null;
 }).filter(Boolean);
-function combo(m,n){var best=[{price:0,units:[]}];for(var i=1;i<=n;i++){best[i]=null;for(var k in m.by){k=+k;if(k<=i&&best[i-k]){var c=best[i-k].price+m.by[k].price;if(!best[i]||c<best[i].price)best[i]={price:c,units:best[i-k].units.concat([k])}}}}return best[n]}
+function parts(n,ks){var out=[];(function go(rest,max,cur){if(rest===0){out.push(cur);return}ks.forEach(function(k){if(k<=max&&k<=rest)go(rest-k,k,cur.concat([k]))})})(n,99,[]);return out}
+function pick(m,k,need){var L=m.sizes[k],ok=L.filter(function(v){return v.kw==null||isNaN(v.kw)||v.kw>=need-0.05});if(ok.length)return {v:ok.reduce(function(x,y){return y.price<x.price?y:x}),enough:true};return {v:L[L.length-1],enough:false}}
+// chaque groupe extérieur reçoit une des pièces les plus exigeantes comme pièce principale
+function offer(m,needs){
+ var ks=Object.keys(m.sizes).map(Number).sort(function(x,y){return y-x}),best=null;
+ parts(needs.length,ks).forEach(function(pt){var price=0,units=[],ok=true;pt.forEach(function(k,i){var u=pick(m,k,needs[i]);price+=u.v.price;units.push({k:k,v:u.v});if(!u.enough)ok=false});
+  if(!best||(ok&&!best.ok)||(ok===best.ok&&price<best.price))best={price:price,units:units,ok:ok}});
+ return best;
+}
 var NAMES=CFG.roomNames, DEF=[30,12,12,12,10,12,12,12];
 var S={step:0,q:0,iso:'mid',rooms:[]};
 function setRooms(n){while(S.rooms.length<n)S.rooms.push({m2:DEF[S.rooms.length]||12,exp:'eo'});S.rooms.length=n}
 function kw(r){return r.m2*CFG.wpm[S.iso]*({n:1-CFG.expo/100,eo:1,s:1+CFG.expo/100}[r.exp])/1000}
 function calc(){
- var n=S.rooms.length,total=S.rooms.reduce(function(t,r){return t+kw(r)},0);
- var offers=models.map(function(m){var c=combo(m,n);return c?{m:m,c:c}:null}).filter(Boolean).sort(function(a,b){return a.c.price-b.c.price});
+ var n=S.rooms.length,needs=S.rooms.map(kw).sort(function(x,y){return y-x}),total=needs.reduce(function(t,v){return t+v},0);
+ var offers=n?models.map(function(m){var c=offer(m,needs);return c?{m:m,c:c}:null}).filter(Boolean).sort(function(a,b){return a.c.price-b.c.price}):[];
  var big=S.rooms.filter(function(r){return r.m2>CFG.roomMax}).length;
  return {n:n,total:total,offers:offers,big:big};
 }
-function unitsText(m,units){var cnt={};units.forEach(function(k){cnt[k]=(cnt[k]||0)+1});return Object.keys(cnt).map(function(k){return cnt[k]+' × '+m.by[k].label}).join(' + ')}
+function unitsText(m,units){var cnt={},ord=[];units.forEach(function(u){var t=u.v.label+(u.v.plabel?' · '+u.v.plabel:'');if(!cnt[t]){cnt[t]=0;ord.push(t)}cnt[t]++});return ord.map(function(t){return cnt[t]+' × '+t}).join(' + ')}
 function tiers(offers){if(offers.length<=3)return offers;return [offers[0],offers[Math.floor((offers.length-1)/2)],offers[offers.length-1]]}
 function render(){
  var d=calc(), main=$('.clim__main'), h='';
@@ -48,7 +58,7 @@ function render(){
   var tl=tiers(d.offers);
   if(!tl.length)h+='<div class="warn">'+esc(CFG.t.none)+'</div>';
   h+='<div class="tiers">'+tl.map(function(o,i){var p=o.m.p,g=o.c.units.length;return '<article class="tier"><div class="tier__im">'+(p.image?'<img src="'+esc(p.image)+'" alt="" loading="lazy">':'')+'</div><div class="tier__in"><span class="k">'+esc(tl.length===3?CFG.tierNames[i]:p.vendor)+'</span><h3 class="t">'+esc(p.title)+'</h3><span class="tier__u">'+esc(unitsText(o.m,o.c.units))+(g>1?' · '+g+' groupes extérieurs':'')+'</span><div class="tier__p"><span class="t">'+eur(o.c.price)+'</span><span class="inc">'+esc(CFG.t.badge)+'</span></div><div class="tier__a"><button type="button" class="b bd" data-cart="'+i+'">'+esc(CFG.t.cart)+'</button><a class="b bo" href="'+esc(p.url)+'">'+esc(CFG.t.see)+'</a></div></div></article>'}).join('')+'</div>'+
-   (d.big?'<div class="warn">'+esc(CFG.t.big)+'</div>':'')+'<p class="note" data-err role="alert"></p><p class="note">'+esc(CFG.t.note)+'</p>';
+   ((d.big||tl.some(function(o){return !o.c.ok}))?'<div class="warn">'+esc(CFG.t.big)+'</div>':'')+'<p class="note" data-err role="alert"></p><p class="note">'+esc(CFG.t.note)+'</p>';
  }
  main.innerHTML=h; side(d);
 }
@@ -68,9 +78,9 @@ root.addEventListener('click',function(e){
  else if('add' in ds){setRooms(S.rooms.length+1);render()}
  else if('result' in ds){S.step=2;render();window.scrollTo(0,0)}
  else if(ds.cart){
-  var d=calc(),o=tiers(d.offers)[+ds.cart]; if(!o)return; var q={};o.c.units.forEach(function(k){q[k]=(q[k]||0)+1});
+  var d=calc(),o=tiers(d.offers)[+ds.cart]; if(!o)return; var q={};o.c.units.forEach(function(u){q[u.v.id]=(q[u.v.id]||0)+1});
   var props={'Pièces':S.rooms.map(function(r,i){return (NAMES[i]||'Pièce')+' '+r.m2+' m²'}).join(', '),'Besoin estimé':fr(d.total,1)+' kW','Isolation':{good:CFG.t.isoGood,mid:CFG.t.isoMid,low:CFG.t.isoLow}[S.iso]};
-  var items=Object.keys(q).map(function(k){return {id:o.m.by[k].id,quantity:q[k],properties:props}});
+  var items=Object.keys(q).map(function(k){return {id:+k,quantity:q[k],properties:props}});
   b.disabled=true;
   fetch(CFG.root+'cart/add.js',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},body:JSON.stringify({items:items})})
    .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.description||'');return j})}).then(function(){location.href=CFG.root+'cart'})
