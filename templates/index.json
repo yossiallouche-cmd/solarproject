@@ -191,7 +191,7 @@
             "title": "Assistant climatisation",
             "text": "Décrivez vos pièces. Trois solutions tirées du catalogue, du plus économique au plus confortable.",
             "btn": "Trouver ma climatisation",
-            "link": "/pages/assistant-climatisation"
+            "link": "/pages/assistant-climatisation?view=assistant-climatisation"
           }
         },
         "b2": {
@@ -200,7 +200,7 @@
             "title": "Simulateur solaire",
             "text": "Production, autoconsommation, batterie : comparez les installations et leur prix installé.",
             "btn": "Simuler mon installation",
-            "link": "/pages/simulateur-solaire"
+            "link": "/pages/simulateur-solaire?view=simulateur-solaire"
           }
         }
       },
