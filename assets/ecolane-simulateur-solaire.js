@@ -7,7 +7,9 @@ var $=function(s){return root.querySelector(s)};
 function eur(v){return Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' €'}
 function num(v){return Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function kits(list){return (list||[]).map(function(v){var p=parseInt(v.o,10),m=String(v.o).replace(',','.').match(/([\d.]+)\s*kWc/i);if(!(p>0))return null;return {id:v.id,price:v.price/100,panels:p,kwc:m?parseFloat(m[1]):p*CFG.wc/1000,url:v.url}}).filter(Boolean).sort(function(a,b){return a.kwc-b.kwc})}
+function kits(list){var all=(list||[]).map(function(v){var p=parseInt(v.o,10),m=String(v.o).replace(',','.').match(/([\d.]+)\s*kWc/i);if(!(p>0))return null;return {id:v.id,price:v.price/100,panels:p,kwc:m?parseFloat(m[1]):p*CFG.wc/1000,url:v.url}}).filter(Boolean),by={};
+ all.forEach(function(k){if(!by[k.kwc]||k.price<by[k.kwc].price)by[k.kwc]=k}); // une seule ligne par puissance : la variante la moins chère
+ return Object.keys(by).map(function(x){return by[x]}).sort(function(a,b){return a.kwc-b.kwc})}
 var K0=kits(CFG.kit), K1=kits(CFG.kitBattery);
 var S={cp:'',asp:0,tilt:30,conso:CFG.conso,home:1,bat:0,price:CFG.kwh,sel:1};
 function dep(){var c=S.cp;if(!/^\d{5}$/.test(c))return null;if(/^9[78]/.test(c))return 'x';if(c.slice(0,2)==='20')return +c<20200?'2A':'2B';return c.slice(0,2)}
