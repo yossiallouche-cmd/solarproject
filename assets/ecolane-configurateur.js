@@ -319,7 +319,9 @@ function prices(d){
  $('#pnote').textContent=small.matches?CFG.labels.priceNoteMobile:CFG.labels.priceNote;
  var nx=$('#next');nx.textContent=S.step<4?'Continuer':CFG.labels.cart;nx.disabled=d.bad.length>0;
  var s=$('#surf');if(s)s.textContent=fr(S.w*S.d,1)+' m²';
+ fit();
 }
+function fit(){var pn=$('#panel');if(small.matches){pn.style.maxHeight='';return}pn.style.maxHeight='calc(100% - '+(92+$('#price').offsetHeight+24+12)+'px)'}
 function refresh(full){build();persist();if(full)panel();else prices(derived())}
 function savePop(){
  var p=$('#pop');if(!p.hidden){p.hidden=true;return}
@@ -341,7 +343,7 @@ $('#save').addEventListener('click',savePop);$('#msave').addEventListener('click
 $('#grab').addEventListener('click',function(){app.classList.toggle('min');size()});
 $('#mode').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S.view=b.dataset.v;[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',String(x===b))});refresh(false)});
 Object.keys(VIEWS).forEach(function(n){var b=el('button',{type:'button'},n);b.addEventListener('click',function(){setView(n)});$('#views').appendChild(b)});
-window.addEventListener('resize',size);
+window.addEventListener('resize',function(){size();fit()});
 if(renderer){initScene();size();build();setView('3/4',true);loop()}else{cv.insertAdjacentHTML('afterend','<p style="position:absolute;left:24px;top:100px;max-width:420px">La 3D n\'est pas disponible sur cet appareil. Les réglages et le prix restent utilisables.</p>')}
 panel();
 
