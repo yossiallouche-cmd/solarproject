@@ -216,7 +216,8 @@
         "disclosures"
       ],
       "settings": {
-        "show_fixed_add_to_cart": false
+        "show_fixed_add_to_cart": false,
+        "desktop_media_layout": "grid_highlight"
       }
     },
     "related-products": {

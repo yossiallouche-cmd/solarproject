@@ -166,6 +166,17 @@
       {%- if eco_gallery -%}
         <style>
           @media screen and (min-width: 1000px) { #shopify-section-{{ section.id }} .product-gallery { position: sticky; top: calc(var(--sticky-area-height, 0px) + 20px); } }
+          {%- if section.settings.desktop_media_layout contains 'grid' -%}
+            {%- comment -%} Défilé de photos : une grande, deux côte à côte, une grande… sans recadrage. {%- endcomment -%}
+            @media screen and (min-width: 1000px) {
+              #shopify-section-{{ section.id }} .product-gallery .product-gallery__media-list > :not([hidden]):nth-child(3n+1),
+              #shopify-section-{{ section.id }} .product-gallery .product-gallery__media-list > :not([hidden]):nth-child(3n+2):last-child { grid-column: span 2; }
+              #shopify-section-{{ section.id }} .product-gallery .product-gallery__media-list > :not([hidden]):nth-child(3n+2):not(:last-child),
+              #shopify-section-{{ section.id }} .product-gallery .product-gallery__media-list > :not([hidden]):nth-child(3n) { grid-column: span 1; }
+              #shopify-section-{{ section.id }} .eco-gal__nav, #shopify-section-{{ section.id }} .eco-gal__count { display: none; }
+              #shopify-section-{{ section.id }} .product-gallery__media img { border-radius: 14px; }
+            }
+          {%- endif -%}
           #shopify-section-{{ section.id }} .product-gallery__cursor { display: none; }
         </style>
         <button type="button" is="prev-button" class="eco-gal__nav eco-gal__nav--prev" aria-controls="{{ product_gallery_id }}" aria-label="{{ 'general.accessibility.previous' | t }}">{%- render 'icon' with 'chevron-left' -%}</button>
