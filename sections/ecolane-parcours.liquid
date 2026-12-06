@@ -1,0 +1,119 @@
+{%- comment -%} Deux façons d'avancer : achat direct et projet accompagné. Les prix des lignes sont lus dans les fiches produit. {%- endcomment -%}
+<section class="eco eco-sec">
+  <div class="eco-w eco-stack" style="gap: 40px">
+    <div class="eco-head">
+      {%- if section.settings.kicker != blank -%}<p class="eco-k">{{ section.settings.kicker | escape }}</p>{%- endif -%}
+      <h2 class="eco-t eco-h2">{{ section.settings.title | escape }}</h2>
+    </div>
+    <div class="eco-paths">
+      {%- assign sides = 'a,b' | split: ',' -%}
+      {%- for side in sides -%}
+        {%- liquid
+          assign k_kicker = side | append: '_kicker'
+          assign k_title = side | append: '_title'
+          assign k_text = side | append: '_text'
+          assign k_steps = side | append: '_steps'
+          assign k_btn = side | append: '_btn'
+          assign k_link = side | append: '_link'
+          assign steps = section.settings[k_steps] | newline_to_br | split: '<br />'
+        -%}
+        <div class="eco-path{% if side == 'b' %} eco-path--dark{% endif %}">
+          {%- if section.settings[k_kicker] != blank -%}<p class="eco-k">{{ section.settings[k_kicker] | escape }}</p>{%- endif -%}
+          <h3 class="eco-t">{{ section.settings[k_title] | escape }}</h3>
+          {%- if section.settings[k_text] != blank -%}<p class="eco-path__txt">{{ section.settings[k_text] | escape }}</p>{%- endif -%}
+          {%- if section.settings[k_steps] != blank -%}
+            <ol class="eco-path__steps">
+              {%- for step in steps -%}{%- assign s = step | strip -%}{%- if s != blank -%}<li>{{ forloop.index }} · {{ s | escape }}</li>{%- endif -%}{%- endfor -%}
+            </ol>
+          {%- endif -%}
+          {%- capture rows -%}
+            {%- for block in section.blocks -%}
+              {%- if block.settings.card != side -%}{%- continue -%}{%- endif -%}
+              {%- liquid
+                assign p = block.settings.product
+                assign label = block.settings.label | default: p.title
+                assign value = block.settings.value | escape
+                if p != blank
+                  assign price = p.price_min
+                  assign varies = p.price_varies
+                  if block.settings.variant != blank
+                    assign found = 0
+                    for v in p.variants
+                      if v.title contains block.settings.variant
+                        if found == 0 or v.price < price
+                          assign price = v.price
+                        endif
+                        assign found = found | plus: 1
+                      endif
+                    endfor
+                    if found == 1
+                      assign varies = false
+                    endif
+                  endif
+                  if block.settings.per_unit
+                    assign qty = 0
+                    for v in p.variants
+                      if v.price == price
+                        assign qty = v.title | split: ' ' | first | plus: 0
+                        break
+                      endif
+                    endfor
+                    if qty > 0
+                      assign price = price | divided_by: qty
+                      assign varies = true
+                    endif
+                  endif
+                  assign value = price | money_without_trailing_zeros | append: block.settings.suffix
+                  if varies
+                    assign value = section.settings.from_label | append: ' ' | append: value
+                  endif
+                endif
+              -%}
+              {%- if label != blank -%}<div {{ block.shopify_attributes }}><span>{{ label | escape }}</span><strong>{{ value }}</strong></div>{%- endif -%}
+            {%- endfor -%}
+          {%- endcapture -%}
+          {%- if rows != blank -%}<div class="eco-path__rows">{{ rows }}</div>{%- endif -%}
+          {%- if section.settings[k_btn] != blank -%}<a href="{{ section.settings[k_link] }}" class="eco-btn {% if side == 'b' %}eco-btn--lime{% else %}eco-btn--dark{% endif %}">{{ section.settings[k_btn] | escape }}</a>{%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Ecolane · Deux parcours",
+  "max_blocks": 10,
+  "settings": [
+    {"type": "text", "id": "kicker", "label": "Surtitre", "default": "Deux façons d'avancer"},
+    {"type": "text", "id": "title", "label": "Titre", "default": "Commander tout de suite, ou être accompagné."},
+    {"type": "text", "id": "from_label", "label": "Mot avant un prix de départ", "default": "Dès"},
+    {"type": "header", "content": "Carte claire · achat direct"},
+    {"type": "text", "id": "a_kicker", "label": "Surtitre", "default": "Achat direct"},
+    {"type": "text", "id": "a_title", "label": "Titre", "default": "Prêt à commander."},
+    {"type": "textarea", "id": "a_text", "label": "Texte"},
+    {"type": "textarea", "id": "a_steps", "label": "Étapes", "info": "Une étape par ligne.", "default": "Choisir le modèle\nCommander en ligne\nPose"},
+    {"type": "text", "id": "a_btn", "label": "Bouton", "default": "Voir les modèles"},
+    {"type": "url", "id": "a_link", "label": "Lien du bouton"},
+    {"type": "header", "content": "Carte pétrole · projet accompagné"},
+    {"type": "text", "id": "b_kicker", "label": "Surtitre", "default": "Projet accompagné"},
+    {"type": "text", "id": "b_title", "label": "Titre", "default": "Avec un outil qui vous guide."},
+    {"type": "textarea", "id": "b_text", "label": "Texte"},
+    {"type": "textarea", "id": "b_steps", "label": "Étapes", "info": "Une étape par ligne.", "default": "Décrire votre projet\nValidation du technicien\nPose"},
+    {"type": "text", "id": "b_btn", "label": "Bouton", "default": "Être guidé"},
+    {"type": "url", "id": "b_link", "label": "Lien du bouton"}
+  ],
+  "blocks": [{
+    "type": "ligne", "name": "Ligne de prix",
+    "settings": [
+      {"type": "select", "id": "card", "label": "Carte", "default": "a", "options": [{"value": "a", "label": "Achat direct"}, {"value": "b", "label": "Projet accompagné"}]},
+      {"type": "text", "id": "label", "label": "Libellé", "info": "Vide : nom du produit."},
+      {"type": "product", "id": "product", "label": "Produit", "info": "Son prix s'affiche à droite et suit le catalogue."},
+      {"type": "text", "id": "variant", "label": "Variante précise", "info": "Quelques mots du nom de la variante, par exemple « 2 voitures ». Si plusieurs variantes correspondent, la moins chère s'affiche. Vide : prix le plus bas du produit."},
+      {"type": "checkbox", "id": "per_unit", "label": "Ramener le prix à l'unité", "info": "Divise le prix par le nombre lu au début du nom de la variante. Exemple : « 12 m² » donne un prix au m².", "default": false},
+      {"type": "text", "id": "suffix", "label": "Texte après le prix", "info": "Exemple : « / m² »."},
+      {"type": "text", "id": "value", "label": "Texte à droite sans produit"}
+    ]
+  }],
+  "presets": [{"name": "Ecolane · Deux parcours"}]
+}
+{% endschema %}

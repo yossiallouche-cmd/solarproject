@@ -1,0 +1,233 @@
+{
+  "sections": {
+    "tete": {
+      "type": "ecolane-univers-tete",
+      "settings": {
+        "fallback": "ecolane-tmp-solaire.jpg",
+        "text": "Produire sa propre électricité.",
+        "title": "Solaire"
+      }
+    },
+    "parcours": {
+      "type": "ecolane-parcours",
+      "settings": {
+        "title": "Commander un kit, ou simuler d'abord.",
+        "a_kicker": "Achat direct",
+        "a_title": "Un kit en toiture, prêt à commander.",
+        "a_text": "Plusieurs puissances au prix fixe, panneaux de 500 Wc posés sur votre toit.",
+        "a_steps": "Choisir la puissance\nCommander en ligne\nPose",
+        "a_btn": "Voir les kits solaires",
+        "a_link": "#gamme",
+        "b_kicker": "Projet accompagné",
+        "b_title": "Simuler avant de choisir.",
+        "b_text": "Lieu, orientation, pente, consommation : le simulateur compare trois installations. Estimation indicative.",
+        "b_steps": "Simuler\nValidation du technicien\nPose",
+        "b_btn": "Simuler mes économies",
+        "b_link": "/pages/simulateur-solaire?view=simulateur-solaire"
+      },
+      "blocks": {
+        "b1": {
+          "type": "ligne",
+          "settings": {
+            "card": "a",
+            "label": "3 kWc · 6 panneaux",
+            "product": "kit-solaire-toiture",
+            "variant": "· 3 kWc"
+          }
+        },
+        "b2": {
+          "type": "ligne",
+          "settings": {
+            "card": "a",
+            "label": "6 kWc · 12 panneaux",
+            "product": "kit-solaire-toiture",
+            "variant": "· 6 kWc"
+          }
+        },
+        "b3": {
+          "type": "ligne",
+          "settings": {
+            "card": "a",
+            "label": "9 kWc · 18 panneaux",
+            "product": "kit-solaire-toiture",
+            "variant": "· 9 kWc"
+          }
+        },
+        "b4": {
+          "type": "ligne",
+          "settings": {
+            "card": "b",
+            "label": "Simulation",
+            "value": "Gratuite, sans engagement"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ]
+    },
+    "gamme": {
+      "type": "ecolane-titre",
+      "settings": {
+        "kicker": "La gamme",
+        "title": "Chaque kit, son prix installé.",
+        "anchor": "gamme"
+      }
+    },
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "eco_cards": true,
+        "products_per_row_desktop": 3,
+        "products_per_row_mobile": "1",
+        "filter_layout": "horizontal"
+      }
+    },
+    "extra": {
+      "type": "ecolane-selections",
+      "settings": {
+        "kicker": "Stockage",
+        "title": "Avec batterie, pour consommer le soir.",
+        "link_label": "",
+        "count": 4
+      },
+      "blocks": {
+        "b1": {
+          "type": "onglet",
+          "settings": {
+            "collection": "solaire-batterie",
+            "title": "Solaire + batterie"
+          }
+        },
+        "b2": {
+          "type": "onglet",
+          "settings": {
+            "collection": "batteries",
+            "title": "Batterie seule"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2"
+      ]
+    },
+    "comparatif": {
+      "type": "ecolane-comparatif",
+      "settings": {
+        "title": "Sur le toit ou sur un carport ?",
+        "col_a": "En toiture",
+        "col_b": "Sur carport",
+        "note": "Un technicien vérifie la toiture et le raccordement avant la pose.",
+        "background": "clair"
+      },
+      "blocks": {
+        "b1": {
+          "type": "ligne",
+          "settings": {
+            "label": "Support",
+            "a": "Votre toit existant",
+            "b": "Un carport neuf"
+          }
+        },
+        "b2": {
+          "type": "ligne",
+          "settings": {
+            "label": "Panneaux",
+            "a": "500 Wc",
+            "b": "500 Wc"
+          }
+        },
+        "b3": {
+          "type": "ligne",
+          "settings": {
+            "label": "Prix installé",
+            "a": "",
+            "b": "",
+            "product_a": "kit-solaire-toiture",
+            "product_b": "carport-solaire-metal"
+          }
+        },
+        "b4": {
+          "type": "ligne",
+          "settings": {
+            "label": "Pour choisir",
+            "a": "Le simulateur",
+            "b": "Le configurateur 3D"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ]
+    },
+    "chez_vous": {
+      "type": "ecolane-chez-vous",
+      "settings": {
+        "layout": "univers",
+        "title": "Des panneaux posés près de chez vous."
+      }
+    },
+    "questions": {
+      "type": "ecolane-faq",
+      "settings": {
+        "background": "clair",
+        "kicker": "Questions",
+        "title": "Avant de vous lancer."
+      },
+      "blocks": {
+        "b1": {
+          "type": "question",
+          "settings": {
+            "question": "Mon toit est-il bien orienté ?",
+            "answer": "<p>Le plein sud est l'orientation qui produit le plus. L'est et l'ouest produisent moins, mais restent souvent intéressants. Le simulateur estime la production selon votre département, l'orientation et la pente de votre toit.</p>"
+          }
+        },
+        "b2": {
+          "type": "question",
+          "settings": {
+            "question": "Que devient l'électricité non consommée ?",
+            "answer": "<p>Elle part sur le réseau public. Elle peut être vendue dans le cadre d'un contrat d'obligation d'achat, ou stockée dans une batterie pour être consommée le soir.</p>"
+          }
+        },
+        "b3": {
+          "type": "question",
+          "settings": {
+            "question": "Quelles démarches faut-il prévoir ?",
+            "answer": "<p>Une déclaration préalable de travaux en mairie, une demande de raccordement auprès du gestionnaire du réseau électrique et une attestation de conformité de l'installation (Consuel).</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    "final": {
+      "type": "ecolane-final",
+      "settings": {
+        "title": "Votre toit peut produire.",
+        "btn": "Simuler mes économies",
+        "link": "/pages/simulateur-solaire?view=simulateur-solaire"
+      }
+    }
+  },
+  "order": [
+    "tete",
+    "parcours",
+    "gamme",
+    "main",
+    "extra",
+    "comparatif",
+    "chez_vous",
+    "questions",
+    "final"
+  ]
+}

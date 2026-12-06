@@ -189,3 +189,66 @@ html:root{--eco-pet:#0E3B43;--eco-pet2:#17505A;--eco-line-d:#2B5E67;--eco-lime:#
  .eco-final{padding-block:48px 26px}
  .eco-final__in{flex-direction:column;align-items:stretch;padding-bottom:30px}
 }
+/* Pages univers */
+.eco-uhero{min-height:min(660px,92vh)}
+.eco-uhero .eco-hero__in{flex-direction:row;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;padding-bottom:56px}
+.eco-uhero__txt{display:flex;flex-direction:column;gap:14px;min-width:0}
+.eco-uhero .eco-k{color:var(--eco-lime)}
+.eco-uhero h1{font-size:clamp(46px,8vw,116px);line-height:.92}
+.eco-uhero__price{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.eco-uhero__price .eco-t{font-size:36px;color:#fff}
+.eco-uhero__price small{font-size:15px;color:#E8F0ED}
+.eco-uhero .eco-tmp{top:calc(var(--header-height,80px) + 12px);bottom:auto}
+.eco-paths{display:flex;flex-wrap:wrap;gap:16px}
+.eco-path{flex:1 1 420px;min-width:0;background:#fff;border-radius:20px;padding:36px;display:flex;flex-direction:column;gap:18px}
+.eco-path h3{font-size:clamp(28px,3vw,40px);line-height:1.05}
+.eco-path__txt{margin:0;color:var(--eco-mut)}
+.eco-path__steps{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;font-size:14px}
+.eco-path__steps li{border:1px solid var(--eco-line);border-radius:999px;padding:6px 12px}
+.eco-path__rows{border-top:1px solid var(--eco-line);padding-top:16px;display:flex;flex-direction:column;gap:6px}
+.eco-path__rows>div{display:flex;justify-content:space-between;gap:16px}
+.eco-path__rows strong{font-weight:600;text-align:right;white-space:nowrap}
+.eco-path .eco-btn{align-self:flex-start;margin-top:auto}
+.eco-path--dark{background:var(--eco-pet);color:#fff}
+.eco-path--dark .eco-k{color:var(--eco-lime)}
+.eco-path--dark .eco-path__txt{color:var(--eco-soft)}
+.eco-path--dark .eco-path__steps li{border-color:#3A6E77}
+.eco-path--dark .eco-path__rows{border-color:var(--eco-line-d)}
+.eco-cmp{background:#fff;border-radius:20px;overflow-x:auto}
+.eco-cmp table{width:100%;min-width:520px;border-collapse:collapse;table-layout:fixed}
+.eco-cmp th,.eco-cmp td{padding:18px 24px;text-align:left;vertical-align:baseline;font-weight:400;border:0}
+.eco-cmp thead th{font-size:26px;font-weight:500}
+.eco-cmp tbody tr{border-top:1px solid var(--eco-line)}
+.eco-cmp tbody th{color:var(--eco-mut)}
+.eco-home--flush{margin-top:0;min-height:560px}
+.eco-home--flush .eco-home__in{padding-bottom:56px}
+.eco-home--flush h2{font-size:clamp(32px,4.2vw,60px)}
+.eco-faq-clair{padding-block:120px}
+.eco-faq-clair .eco-chips a{background:var(--eco-brume)}
+/* Catalogue d'une page univers : grille du thème, cartes Ecolane */
+.container.eco-cat{max-width:1320px;margin-inline:auto;padding-inline:60px;box-sizing:border-box}
+.eco-cat .collection{margin-block:40px 0}
+.eco-cat .product-list{gap:16px}
+.eco-pcard{color:var(--eco-pet);text-decoration:none}
+.eco-cat .eco-pcard .eco-im{height:260px}
+@media(max-width:900px){
+ .eco-uhero{min-height:560px}
+ .eco-uhero .eco-hero__in{flex-direction:column;align-items:flex-start;gap:18px;padding-bottom:32px}
+ .eco-uhero__price .eco-t{font-size:30px}
+ .eco-path{padding:24px 20px;flex-basis:100%}
+ .eco-path .eco-btn{align-self:stretch}
+ .eco-cmp table,.eco-cmp thead,.eco-cmp tbody{display:block;min-width:0}
+ .eco-cmp tr{display:grid;grid-template-columns:1fr 1fr}
+ .eco-cmp th,.eco-cmp td{padding:6px 16px 14px}
+ .eco-cmp thead td{display:none}
+ .eco-cmp thead th{font-size:21px;padding:16px 16px 14px}
+ .eco-cmp tbody th{grid-column:1/-1;padding:12px 16px 0;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+ .eco-home--flush{min-height:420px}
+ .eco-home--flush .eco-home__in{padding-bottom:26px}
+ .eco-faq-clair{padding-block:56px}
+ .container.eco-cat{padding-inline:20px}
+ .eco-cat .collection{margin-block-start:22px}
+ .eco-cat .eco-pcard .eco-im{height:210px}
+}
+.eco-cmp-clair{padding-bottom:120px}
+@media(max-width:900px){.eco-cmp-clair{padding-bottom:56px}}

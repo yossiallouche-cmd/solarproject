@@ -1,0 +1,62 @@
+{%- comment -%} Bien choisir : deux solutions comparées ligne à ligne. Une cellule peut afficher le prix de départ d'un produit. {%- endcomment -%}
+<section class="eco {% if section.settings.background == 'clair' %}eco-sec--lg eco-cmp-clair{% else %}eco-brume eco-band{% endif %}">
+  <div class="eco-w eco-stack" style="gap: 40px">
+    <div class="eco-head">
+      {%- if section.settings.kicker != blank -%}<p class="eco-k">{{ section.settings.kicker | escape }}</p>{%- endif -%}
+      <h2 class="eco-t eco-h2">{{ section.settings.title | escape }}</h2>
+    </div>
+    <div class="eco-cmp">
+      <table>
+        <thead><tr><td></td><th scope="col" class="eco-t">{{ section.settings.col_a | escape }}</th><th scope="col" class="eco-t">{{ section.settings.col_b | escape }}</th></tr></thead>
+        <tbody>
+          {%- for block in section.blocks -%}
+            {%- liquid
+              assign a = block.settings.a | escape
+              assign b = block.settings.b | escape
+              if block.settings.product_a != blank
+                assign a = block.settings.product_a.price_min | money_without_trailing_zeros
+                if block.settings.product_a.price_varies
+                  assign a = section.settings.from_label | append: ' ' | append: a
+                endif
+              endif
+              if block.settings.product_b != blank
+                assign b = block.settings.product_b.price_min | money_without_trailing_zeros
+                if block.settings.product_b.price_varies
+                  assign b = section.settings.from_label | append: ' ' | append: b
+                endif
+              endif
+            -%}
+            <tr {{ block.shopify_attributes }}><th scope="row">{{ block.settings.label | escape }}</th><td>{{ a }}</td><td>{{ b }}</td></tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+    </div>
+    {%- if section.settings.note != blank -%}<p class="eco-note" style="font-size: 15px">{{ section.settings.note | escape }}</p>{%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Ecolane · Comparatif",
+  "max_blocks": 10,
+  "settings": [
+    {"type": "select", "id": "background", "label": "Fond", "default": "brume", "options": [{"value": "brume", "label": "Bande brume"}, {"value": "clair", "label": "Fond clair de la page"}]},
+    {"type": "text", "id": "kicker", "label": "Surtitre", "default": "Bien choisir"},
+    {"type": "text", "id": "title", "label": "Titre", "default": "Quelle solution pour vous ?"},
+    {"type": "text", "id": "col_a", "label": "Première colonne", "default": "Solution A"},
+    {"type": "text", "id": "col_b", "label": "Seconde colonne", "default": "Solution B"},
+    {"type": "text", "id": "from_label", "label": "Mot avant un prix de départ", "default": "Dès"},
+    {"type": "text", "id": "note", "label": "Note sous le tableau"}
+  ],
+  "blocks": [{
+    "type": "ligne", "name": "Ligne",
+    "settings": [
+      {"type": "text", "id": "label", "label": "Critère", "default": "Critère"},
+      {"type": "text", "id": "a", "label": "Première colonne"},
+      {"type": "text", "id": "b", "label": "Seconde colonne"},
+      {"type": "product", "id": "product_a", "label": "Prix d'un produit, première colonne", "info": "Remplace le texte par le prix de départ du produit."},
+      {"type": "product", "id": "product_b", "label": "Prix d'un produit, seconde colonne"}
+    ]
+  }],
+  "presets": [{"name": "Ecolane · Comparatif"}]
+}
+{% endschema %}

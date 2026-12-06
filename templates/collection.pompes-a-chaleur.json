@@ -1,0 +1,181 @@
+{
+  "sections": {
+    "tete": {
+      "type": "ecolane-univers-tete",
+      "settings": {
+        "fallback": "ecolane-tmp-pac.jpg",
+        "text": "Le chauffage de la maison, repensé.",
+        "title": "Pompe à chaleur"
+      }
+    },
+    "parcours": {
+      "type": "ecolane-parcours",
+      "settings": {
+        "title": "Commander un modèle, ou être conseillé.",
+        "a_kicker": "Achat direct",
+        "a_title": "Un modèle, un prix affiché.",
+        "a_text": "Chaque pompe à chaleur air/eau affiche sa puissance et son prix installé. Vous choisissez, vous commandez en ligne.",
+        "a_steps": "Choisir le modèle\nCommander en ligne\nValidation du technicien\nPose",
+        "a_btn": "Voir les pompes à chaleur",
+        "a_link": "#gamme",
+        "b_kicker": "Projet accompagné",
+        "b_title": "Un conseiller vous aide à choisir.",
+        "b_text": "Vous décrivez votre maison et votre chauffage actuel. Un conseiller vous oriente vers la bonne puissance.",
+        "b_steps": "Décrire votre maison\nConseil personnalisé\nValidation du technicien\nPose",
+        "b_btn": "Être rappelé",
+        "b_link": "/pages/contact"
+      },
+      "blocks": {
+        "b1": {
+          "type": "ligne",
+          "settings": {
+            "card": "a",
+            "label": "Atlantic Alfea",
+            "product": "pac-air-eau-atlantic-alfea"
+          }
+        },
+        "b2": {
+          "type": "ligne",
+          "settings": {
+            "card": "a",
+            "label": "Chappée ERIA-S Plus",
+            "product": "pac-air-eau-chappee-eria-s"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2"
+      ]
+    },
+    "gamme": {
+      "type": "ecolane-titre",
+      "settings": {
+        "kicker": "La gamme",
+        "title": "Une pompe à chaleur à la mesure de la maison.",
+        "anchor": "gamme"
+      }
+    },
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "eco_cards": true,
+        "products_per_row_desktop": 3,
+        "products_per_row_mobile": "1",
+        "filter_layout": "horizontal"
+      }
+    },
+    "comparatif": {
+      "type": "ecolane-comparatif",
+      "settings": {
+        "title": "Air/eau ou air/air ?",
+        "col_a": "Air/eau",
+        "col_b": "Air/air",
+        "note": "Un technicien confirme toujours la solution avant la pose."
+      },
+      "blocks": {
+        "b1": {
+          "type": "ligne",
+          "settings": {
+            "label": "Ce qu'elle chauffe",
+            "a": "Radiateurs ou plancher chauffant",
+            "b": "L'air de chaque pièce"
+          }
+        },
+        "b2": {
+          "type": "ligne",
+          "settings": {
+            "label": "Rafraîchit l'été",
+            "a": "Selon le modèle",
+            "b": "Oui"
+          }
+        },
+        "b3": {
+          "type": "ligne",
+          "settings": {
+            "label": "Où la trouver",
+            "a": "Cet univers",
+            "b": "Univers Climatisation"
+          }
+        },
+        "b4": {
+          "type": "ligne",
+          "settings": {
+            "label": "Prix installé",
+            "a": "",
+            "b": "",
+            "product_a": "pac-air-eau-chappee-eria-s",
+            "product_b": "clim-reversible-airwell"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ]
+    },
+    "chez_vous": {
+      "type": "ecolane-chez-vous",
+      "settings": {
+        "layout": "univers",
+        "title": "Une maison bien chauffée, près de chez vous."
+      }
+    },
+    "questions": {
+      "type": "ecolane-faq",
+      "settings": {
+        "background": "clair",
+        "kicker": "Questions",
+        "title": "Avant de vous lancer."
+      },
+      "blocks": {
+        "b1": {
+          "type": "question",
+          "settings": {
+            "question": "Ma maison est-elle compatible ?",
+            "answer": "<p>Une pompe à chaleur air/eau se raccorde à un chauffage central à eau, avec des radiateurs ou un plancher chauffant. Avant la pose, un technicien vérifie la puissance nécessaire, l'installation de chauffage existante et le compteur électrique.</p>"
+          }
+        },
+        "b2": {
+          "type": "question",
+          "settings": {
+            "question": "Peut-on garder mes radiateurs ?",
+            "answer": "<p>Le plus souvent, oui : la pompe à chaleur prend la place de la chaudière et alimente le circuit existant. Le technicien vérifie que vos radiateurs conviennent ; le remplacement d'un radiateur est proposé en option.</p>"
+          }
+        },
+        "b3": {
+          "type": "question",
+          "settings": {
+            "question": "Où placer l'unité extérieure ?",
+            "answer": "<p>À l'extérieur, sur un sol stable ou contre un mur, dans un endroit dégagé et accessible pour l'entretien. Si elle modifie l'aspect extérieur de la maison, une déclaration préalable de travaux est à déposer en mairie. L'emplacement est arrêté avec le technicien.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    "final": {
+      "type": "ecolane-final",
+      "settings": {
+        "title": "Parlons de votre maison.",
+        "btn": "Être rappelé",
+        "link": "/pages/contact"
+      }
+    }
+  },
+  "order": [
+    "tete",
+    "parcours",
+    "gamme",
+    "main",
+    "comparatif",
+    "chez_vous",
+    "questions",
+    "final"
+  ]
+}

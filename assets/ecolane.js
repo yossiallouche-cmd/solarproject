@@ -19,3 +19,26 @@ document.addEventListener('submit', (e) => {
   const ok = list.length ? list.includes(dep) : metro;
   out.textContent = ok ? form.dataset.yes : form.dataset.no;
 });
+// Pages univers : tant que le modèle de page n'est pas attribué à la collection dans l'administration,
+// les liens vers les collections listées dans les réglages du thème ouvrent la page univers (?view=).
+(() => {
+  const list = window.EcolaneUnivers || [];
+  const fix = (a) => {
+    const href = a.getAttribute('href');
+    if (!href || !href.includes('/collections/')) return;
+    let u;
+    try { u = new URL(href, location.origin); } catch (e) { return; }
+    if (u.origin !== location.origin || u.searchParams.has('view')) return;
+    const m = u.pathname.match(/\/collections\/([^/]+)\/?$/);
+    if (!m || !list.includes(m[1])) return;
+    u.searchParams.set('view', m[1]);
+    a.setAttribute('href', u.pathname + u.search + u.hash);
+  };
+  if (list.length) {
+    document.querySelectorAll('a[href*="/collections/"]').forEach(fix);
+    document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a[href*="/collections/"]'); if (a) fix(a); }, true);
+  }
+  // Filtres, tri et pagination gardent la page univers ouverte.
+  const view = new URLSearchParams(location.search).get('view');
+  if (view) document.addEventListener('facet:update', (e) => { if (e.detail && e.detail.url) e.detail.url.searchParams.set('view', view); }, true);
+})();

@@ -1,4 +1,4 @@
-<section class="eco eco-im eco-home">
+<section class="eco eco-im eco-home{% if section.settings.layout == 'univers' %} eco-home--flush{% endif %}">
   {%- render 'ecolane-image', image: section.settings.image, fallback: 'ecolane-tmp-maison.jpg', label: section.settings.tmp_label, alt: '', sizes: '100vw' -%}
   <div class="eco-home__veil"></div>
   <div class="eco-w eco-home__in">
@@ -14,6 +14,7 @@
 {
   "name": "Ecolane · Chez vous",
   "settings": [
+    {"type": "select", "id": "layout", "label": "Présentation", "default": "accueil", "options": [{"value": "accueil", "label": "Grande, détachée de la section précédente"}, {"value": "univers", "label": "Compacte, collée à la section précédente"}]},
     {"type": "image_picker", "id": "image", "label": "Photo d'une réalisation réelle"},
     {"type": "text", "id": "tmp_label", "label": "Étiquette de l'image temporaire", "default": "Photo temporaire · pas une réalisation Ecolane"},
     {"type": "text", "id": "kicker", "label": "Surtitre", "default": "Ecolane chez vous"},

@@ -49,7 +49,8 @@
     "sim_rate_battery": 75,
     "sim_inflation": 3,
     "sim_panel_wc": 500,
-    "clarte_card_facts": true
+    "clarte_card_facts": true,
+    "eco_univers_views": "climatisation,pompes-a-chaleur,panneaux-solaires,pergolas-solaires"
   },
   "installed_preset_name": "Impact",
   "presets": {

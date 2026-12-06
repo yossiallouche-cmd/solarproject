@@ -1174,5 +1174,20 @@
         "info": "180 x 180px .png recommended"
       }
     ]
+  },
+  {
+    "name": "Ecolane · pages univers",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Chaque univers a son modèle de page (collection.nom-de-la-collection). Tant que ce modèle n'est pas attribué à la collection dans l'administration, listez ici la collection : ses liens ouvriront la page univers."
+      },
+      {
+        "type": "text",
+        "id": "eco_univers_views",
+        "label": "Collections à ouvrir sur leur page univers",
+        "info": "Identifiants des collections, séparés par des virgules. À vider une fois les modèles attribués."
+      }
+    ]
   }
 ]

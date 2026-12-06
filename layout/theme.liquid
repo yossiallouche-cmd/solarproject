@@ -74,6 +74,7 @@
     {{- 'theme.css' | asset_url | stylesheet_tag: preload: true -}}
     {{- 'clarte.css' | asset_url | stylesheet_tag -}}
     {{- 'ecolane.css' | asset_url | stylesheet_tag -}}
+    {%- if settings.eco_univers_views != blank -%}<script>window.EcolaneUnivers = {{ settings.eco_univers_views | remove: ' ' | split: ',' | json }};</script>{%- endif -%}
     <script src="{{ 'ecolane.js' | asset_url }}" defer></script>
     <script type="module" src="{{ 'clarte.js' | asset_url }}"></script>
   </head>

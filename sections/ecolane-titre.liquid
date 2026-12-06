@@ -1,0 +1,22 @@
+{%- comment -%} Titre de rubrique, posé au-dessus du catalogue d'une page univers. {%- endcomment -%}
+<section class="eco eco-sec--lg" {% if section.settings.anchor != blank %}id="{{ section.settings.anchor | handleize }}"{% endif %}>
+  <div class="eco-w">
+    <div class="eco-head">
+      {%- if section.settings.kicker != blank -%}<p class="eco-k">{{ section.settings.kicker | escape }}</p>{%- endif -%}
+      <h2 class="eco-t eco-h2">{{ section.settings.title | escape }}</h2>
+      {%- if section.settings.text != blank -%}<p class="eco-m">{{ section.settings.text | escape }}</p>{%- endif -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Ecolane · Titre",
+  "settings": [
+    {"type": "text", "id": "kicker", "label": "Surtitre", "default": "La gamme"},
+    {"type": "text", "id": "title", "label": "Titre", "default": "Tous les modèles, au prix installé."},
+    {"type": "textarea", "id": "text", "label": "Texte"},
+    {"type": "text", "id": "anchor", "label": "Ancre", "info": "Nom court pour pointer un bouton vers ce titre, par exemple « gamme » pour le lien #gamme.", "default": "gamme"}
+  ],
+  "presets": [{"name": "Ecolane · Titre"}]
+}
+{% endschema %}

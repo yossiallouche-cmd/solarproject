@@ -60,7 +60,7 @@
   }
 </style>
 
-<div class="container">
+<div class="container{% if section.settings.eco_cards %} eco-cat{% endif %}">
   {%- if collection.all_products_count == 0 -%}
     <div class="empty-state">
       <div class="empty-state__icon-wrapper">
@@ -280,7 +280,11 @@
                       </div>
                     {%- endfor -%}
 
-                    {%- render 'product-card', product: product, stacked: true, position: forloop.index, show_badges: true -%}
+                    {%- if section.settings.eco_cards -%}
+                      {%- render 'ecolane-product-card', product: product, badge: section.settings.eco_badge, prefix: section.settings.eco_from, spec: 'option' -%}
+                    {%- else -%}
+                      {%- render 'product-card', product: product, stacked: true, position: forloop.index, show_badges: true -%}
+                    {%- endif -%}
                   {%- endfor -%}
                 </product-list>
               </reveal-items>
@@ -514,7 +518,10 @@
         {
           "type": "video_url",
           "id": "external_video_url",
-          "accept": ["vimeo", "youtube"],
+          "accept": [
+            "vimeo",
+            "youtube"
+          ],
           "label": "External video URL",
           "default": "https://www.youtube.com/watch?v=_9VUPq3SxOc"
         },
@@ -735,6 +742,29 @@
       "id": "open_first_filter_group",
       "label": "Open first group by default",
       "default": false
+    },
+    {
+      "type": "header",
+      "content": "Ecolane"
+    },
+    {
+      "type": "checkbox",
+      "id": "eco_cards",
+      "label": "Cartes produit Ecolane",
+      "info": "Cartes de la charte Pétrole & Lime, alignées sur les autres sections Ecolane.",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "eco_badge",
+      "label": "Pastille sur les cartes",
+      "default": "Installation incluse"
+    },
+    {
+      "type": "text",
+      "id": "eco_from",
+      "label": "Mot avant un prix variable",
+      "default": "Dès"
     }
   ]
 }

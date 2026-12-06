@@ -1,4 +1,4 @@
-<section class="eco eco-brume eco-band">
+<section class="eco {% if section.settings.background == 'clair' %}eco-faq-clair{% else %}eco-brume eco-band{% endif %}">
   <div class="eco-w eco-faq">
     <div class="eco-faq__left">
       <div class="eco-head">
@@ -21,6 +21,7 @@
   "name": "Ecolane · Questions",
   "max_blocks": 16,
   "settings": [
+    {"type": "select", "id": "background", "label": "Fond", "default": "brume", "options": [{"value": "brume", "label": "Bande brume"}, {"value": "clair", "label": "Fond clair de la page"}]},
     {"type": "text", "id": "kicker", "label": "Surtitre", "default": "En confiance"},
     {"type": "text", "id": "title", "label": "Titre", "default": "Tout savoir avant de commander."}
   ],

@@ -1,0 +1,69 @@
+{%- comment -%} Tête d'une page univers : photo, nom de la collection, phrase d'accroche, prix d'entrée lu dans le catalogue. {%- endcomment -%}
+{%- liquid
+  assign u_title = section.settings.title | default: collection.title
+  assign u_image = section.settings.image | default: collection.image
+  assign u_price = ''
+  if section.settings.price_mode == 'auto'
+    assign u_min = 0
+    for product in collection.products
+      if u_min == 0 or product.price_min < u_min
+        assign u_min = product.price_min
+      endif
+    endfor
+    if u_min > 0
+      assign u_money = u_min | money_without_trailing_zeros
+      assign u_price = section.settings.from_label | append: ' ' | append: u_money
+    endif
+  elsif section.settings.price_mode == 'text'
+    assign u_price = section.settings.price_text
+  endif
+-%}
+<div class="eco eco-hero eco-uhero" {% if section.settings.transparent_header %}allow-transparent-header{% endif %} style="--eco-veil: {{ section.settings.veil | divided_by: 100.0 }}">
+  {%- render 'ecolane-image', image: u_image, fallback: section.settings.fallback, label: section.settings.tmp_label, alt: '', sizes: '100vw', loading: 'eager' -%}
+  <div class="eco-hero__veil"></div>
+  <div class="eco-w eco-hero__in">
+    <div class="eco-uhero__txt">
+      {%- if section.settings.kicker != blank -%}<p class="eco-k">{{ section.settings.kicker | escape }}</p>{%- endif -%}
+      <h1 class="eco-t">{{ u_title | escape }}</h1>
+      {%- if section.settings.text != blank -%}<p>{{ section.settings.text | escape }}</p>{%- endif -%}
+    </div>
+    {%- if u_price != blank -%}
+      <div class="eco-uhero__price">
+        <span class="eco-t">{{ u_price }}</span>
+        {%- if section.settings.badge != blank -%}<span class="eco-inc">{{ section.settings.badge | escape }}</span>{%- endif -%}
+        {%- if section.settings.note != blank -%}<small>{{ section.settings.note | escape }}</small>{%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Ecolane · Tête d'univers",
+  "class": "shopify-section--ecolane",
+  "settings": [
+    {"type": "image_picker", "id": "image", "label": "Photo", "info": "Vide : image de la collection, sinon image temporaire avec son étiquette."},
+    {"type": "select", "id": "fallback", "label": "Image temporaire", "default": "ecolane-tmp-maison.jpg", "options": [
+      {"value": "ecolane-tmp-clim.jpg", "label": "Climatisation"},
+      {"value": "ecolane-tmp-pac.jpg", "label": "Pompe à chaleur"},
+      {"value": "ecolane-tmp-solaire.jpg", "label": "Solaire"},
+      {"value": "ecolane-tmp-carport.jpg", "label": "Carport"},
+      {"value": "ecolane-tmp-pergola.jpg", "label": "Pergola"},
+      {"value": "ecolane-tmp-maison.jpg", "label": "Maison"}]},
+    {"type": "text", "id": "tmp_label", "label": "Étiquette de l'image temporaire", "default": "Photo temporaire"},
+    {"type": "range", "id": "veil", "label": "Voile sombre sur la photo", "min": 0, "max": 80, "step": 5, "unit": "%", "default": 50},
+    {"type": "checkbox", "id": "transparent_header", "label": "Menu posé sur la photo", "default": true},
+    {"type": "text", "id": "kicker", "label": "Surtitre", "default": "Univers"},
+    {"type": "text", "id": "title", "label": "Titre", "info": "Vide : nom de la collection."},
+    {"type": "text", "id": "text", "label": "Phrase d'accroche"},
+    {"type": "select", "id": "price_mode", "label": "Prix d'entrée", "default": "auto", "options": [
+      {"value": "auto", "label": "Prix le plus bas de la collection"},
+      {"value": "text", "label": "Texte libre"},
+      {"value": "none", "label": "Aucun"}]},
+    {"type": "text", "id": "from_label", "label": "Mot avant le prix", "default": "Dès"},
+    {"type": "text", "id": "price_text", "label": "Texte libre"},
+    {"type": "text", "id": "badge", "label": "Pastille", "default": "Installation incluse"},
+    {"type": "text", "id": "note", "label": "Note sous le prix"}
+  ],
+  "presets": [{"name": "Ecolane · Tête d'univers"}]
+}
+{% endschema %}
