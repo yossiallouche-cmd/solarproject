@@ -5,7 +5,8 @@
       "type": "ecolane-simulateur-solaire",
       "settings": {
         "kit_product": "kit-solaire-toiture",
-        "kit_battery_product": "kit-solaire-batterie-ucanpower-monophase"
+        "kit_battery_product": "kit-solaire-batterie-ucanpower-monophase",
+        "conso": 5000
       }
     }
   },
