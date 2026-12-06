@@ -6,15 +6,15 @@
         "a1": {
           "type": "accroche",
           "settings": {
-            "subheading": "Carports solaires · Panneaux · Batteries · Pompes à chaleur · Climatisation",
-            "title": "Votre énergie,\nau prix affiché.",
-            "title_accent": "Pose incluse.",
-            "content": "<p>Choisissez votre installation, voyez le prix exact, commandez en ligne. Un technicien valide votre projet par téléphone, puis l’équipe vérifie et installe le même jour. Et si vous préférez un conseiller ou un devis écrit, il suffit de demander.</p>",
-            "button_text": "Voir les prix posés",
-            "button_link": "shopify://collections/meilleures-ventes",
+            "subheading": "Climatisation · Pompes à chaleur · Solaire et batteries · Carports · Pergolas",
+            "title": "Le juste prix.",
+            "title_accent": "La pose incluse.",
+            "content": "<p>Choisissez votre équipement, voyez son prix installé, commandez en ligne. Sans devis, sans négociation, sans rendez-vous commercial obligatoire.</p>",
+            "button_text": "Découvrir nos solutions",
+            "button_link": "shopify://collections",
             "button2_text": "Configurer mon carport",
             "button2_link": "shopify://products/carport-solaire-bois-sur-mesure",
-            "checks": "Installateurs certifiés RGE\nGarantie décennale\nÉquipes en Île-de-France",
+            "checks": "Même prix pour tous\nCommande en ligne\nValidation technique avant la pose",
             "image": "shopify://shop_images/clarte-hero-toiture-solaire.jpg",
             "product": "kit-solaire-toiture",
             "card_title": "Kit 6 panneaux · 3 kWc"
@@ -42,13 +42,13 @@
           "settings": {
             "subheading": "Panneaux solaires",
             "title": "Votre toit,\nvotre électricité.",
-            "title_accent": "Posé en une journée.",
+            "title_accent": "Au juste prix.",
             "content": "<p>De 6 à 18 panneaux, avec ou sans batterie, démarches comprises. Faites vos comptes avec le simulateur, puis commandez au prix affiché.</p>",
             "button_text": "Calculer mes économies",
             "button_link": "/#simulateur",
             "button2_text": "Voir les kits solaires",
             "button2_link": "shopify://collections/panneaux-solaires",
-            "checks": "Panneaux garantis 25 ans\nMairie, Consuel, Enedis : on s’en occupe\nAvec ou sans batterie",
+            "checks": "Avec ou sans batterie\nPrix installé affiché\nSimulation gratuite",
             "image": "shopify://shop_images/guide-dimensionnement-panneaux.jpg",
             "product": "kit-solaire-batterie-ecoflow",
             "card_title": "Kit 6 panneaux + batterie 5 kWh"
@@ -76,40 +76,48 @@
           "type": "item",
           "settings": {
             "icon": "picto-money",
-            "text": "Prix posé affiché",
+            "text": "Le juste prix",
             "link": "/pages/comment-ca-marche"
           }
         },
         "b": {
           "type": "item",
           "settings": {
-            "icon": "picto-phone",
-            "text": "Appel technique offert sous 48 h",
+            "icon": "picto-validation",
+            "text": "Pose incluse",
             "link": "/pages/comment-ca-marche"
           }
         },
         "c": {
           "type": "item",
           "settings": {
-            "icon": "picto-timer",
-            "text": "Posé sous 72 h*",
+            "icon": "picto-credit-card",
+            "text": "Commande en ligne",
             "link": "/pages/comment-ca-marche"
           }
         },
         "d": {
           "type": "item",
           "settings": {
-            "icon": "picto-shield",
-            "text": "Garantie décennale",
-            "link": ""
+            "icon": "picto-star",
+            "text": "Même prix pour tous",
+            "link": "/pages/comment-ca-marche"
           }
         },
         "e": {
           "type": "item",
           "settings": {
-            "icon": "picto-operator",
-            "text": "Conseiller et devis sur demande",
-            "link": "/pages/contact"
+            "icon": "picto-pin",
+            "text": "100 équipes de pose en France",
+            "link": "/pages/comment-ca-marche"
+          }
+        },
+        "f": {
+          "type": "item",
+          "settings": {
+            "icon": "picto-document",
+            "text": "Validation technique",
+            "link": "/pages/comment-ca-marche"
           }
         }
       },
@@ -118,7 +126,8 @@
         "b",
         "c",
         "d",
-        "e"
+        "e",
+        "f"
       ],
       "settings": {
         "background": "rgba(0,0,0,0)",
@@ -178,7 +187,7 @@
         "button2_link": "shopify://collections/carports-solaires",
         "note": "Pose incluse · posé sur plots béton · déclaration préalable en mairie comprise",
         "image": "shopify://shop_images/clarte-carport-solaire.jpg",
-        "card_background": "#16181d",
+        "card_background": "#0E3B43",
         "card_text_color": "#ffffff",
         "background": "rgba(0,0,0,0)",
         "background_gradient": "",
@@ -323,7 +332,7 @@
         "product": "pac-air-eau-chappee-eria-s",
         "card_title": "Pompe à chaleur air-eau 6 kW",
         "card_note": "Prix visible avant de commander. Devis écrit sur demande.",
-        "background": "#16181d",
+        "background": "#0E3B43",
         "background_gradient": "",
         "text_color": "#ffffff"
       }
@@ -368,13 +377,13 @@
             "desktop_column_span": 2,
             "desktop_row_span": 2,
             "desktop_text_position": "sm:place-self-end-start sm:text-start",
-            "background": "#16181d",
+            "background": "#0E3B43",
             "background_gradient": "",
             "text_color": "#ffffff",
             "text_gradient": "",
             "button_background": "#ffffff",
-            "button_text_color": "#16181d",
-            "overlay_color": "#16181d",
+            "button_text_color": "#0E3B43",
+            "overlay_color": "#0E3B43",
             "overlay_opacity": 25
           }
         },
@@ -390,13 +399,13 @@
             "desktop_column_span": 1,
             "desktop_row_span": 2,
             "desktop_text_position": "sm:place-self-end-start sm:text-start",
-            "background": "#16181d",
+            "background": "#0E3B43",
             "background_gradient": "",
             "text_color": "#ffffff",
             "text_gradient": "",
             "button_background": "#ffffff",
-            "button_text_color": "#16181d",
-            "overlay_color": "#16181d",
+            "button_text_color": "#0E3B43",
+            "overlay_color": "#0E3B43",
             "overlay_opacity": 25
           }
         },
@@ -412,13 +421,13 @@
             "desktop_column_span": 1,
             "desktop_row_span": 1,
             "desktop_text_position": "sm:place-self-end-start sm:text-start",
-            "background": "#16181d",
+            "background": "#0E3B43",
             "background_gradient": "",
             "text_color": "#ffffff",
             "text_gradient": "",
             "button_background": "#ffffff",
-            "button_text_color": "#16181d",
-            "overlay_color": "#16181d",
+            "button_text_color": "#0E3B43",
+            "overlay_color": "#0E3B43",
             "overlay_opacity": 25
           }
         },
@@ -434,13 +443,13 @@
             "desktop_column_span": 1,
             "desktop_row_span": 1,
             "desktop_text_position": "sm:place-self-end-start sm:text-start",
-            "background": "#16181d",
+            "background": "#0E3B43",
             "background_gradient": "",
             "text_color": "#ffffff",
             "text_gradient": "",
             "button_background": "#ffffff",
-            "button_text_color": "#16181d",
-            "overlay_color": "#16181d",
+            "button_text_color": "#0E3B43",
+            "overlay_color": "#0E3B43",
             "overlay_opacity": 25
           }
         },
@@ -456,13 +465,13 @@
             "desktop_column_span": 1,
             "desktop_row_span": 1,
             "desktop_text_position": "sm:place-self-end-start sm:text-start",
-            "background": "#16181d",
+            "background": "#0E3B43",
             "background_gradient": "",
             "text_color": "#ffffff",
             "text_gradient": "",
             "button_background": "#ffffff",
-            "button_text_color": "#16181d",
-            "overlay_color": "#16181d",
+            "button_text_color": "#0E3B43",
+            "overlay_color": "#0E3B43",
             "overlay_opacity": 25
           }
         },
@@ -478,13 +487,13 @@
             "desktop_column_span": 2,
             "desktop_row_span": 1,
             "desktop_text_position": "sm:place-self-end-start sm:text-start",
-            "background": "#16181d",
+            "background": "#0E3B43",
             "background_gradient": "",
             "text_color": "#ffffff",
             "text_gradient": "",
             "button_background": "#ffffff",
-            "button_text_color": "#16181d",
-            "overlay_color": "#16181d",
+            "button_text_color": "#0E3B43",
+            "overlay_color": "#0E3B43",
             "overlay_opacity": 25
           }
         },
@@ -500,13 +509,13 @@
             "desktop_column_span": 1,
             "desktop_row_span": 1,
             "desktop_text_position": "sm:place-self-end-start sm:text-start",
-            "background": "#16181d",
+            "background": "#0E3B43",
             "background_gradient": "",
             "text_color": "#ffffff",
             "text_gradient": "",
             "button_background": "#ffffff",
-            "button_text_color": "#16181d",
-            "overlay_color": "#16181d",
+            "button_text_color": "#0E3B43",
+            "overlay_color": "#0E3B43",
             "overlay_opacity": 25
           }
         }
@@ -705,7 +714,7 @@
             "icon_width": 32,
             "icon_background_type": "none",
             "icon_background": "",
-            "icon_color": "#e8590c",
+            "icon_color": "#0E3B43",
             "title": "Garantie décennale",
             "content": "<p>Chaque pose est couverte dix ans.</p>"
           }
@@ -718,7 +727,7 @@
             "icon_width": 32,
             "icon_background_type": "none",
             "icon_background": "",
-            "icon_color": "#e8590c",
+            "icon_color": "#0E3B43",
             "title": "Aides : on s’en occupe",
             "content": "<p>MaPrimeRénov’ et CEE pour les pompes à chaleur : nous montons le dossier avec vous.</p>"
           }
@@ -731,7 +740,7 @@
             "icon_width": 32,
             "icon_background_type": "none",
             "icon_background": "",
-            "icon_color": "#e8590c",
+            "icon_color": "#0E3B43",
             "title": "Un conseiller si vous voulez",
             "content": "<p>Par téléphone ou par écrit, devis sur demande.</p>"
           }
@@ -744,7 +753,7 @@
             "icon_width": 32,
             "icon_background_type": "none",
             "icon_background": "",
-            "icon_color": "#e8590c",
+            "icon_color": "#0E3B43",
             "title": "Équipes en Île-de-France",
             "content": "<p>Des installateurs certifiés RGE près de chez vous.</p>"
           }
@@ -911,8 +920,8 @@
             "size": "xl",
             "text": "Voir les prix",
             "url": "shopify://collections/meilleures-ventes",
-            "background": "#e8590c",
-            "text_color": "#ffffff"
+            "background": "#B5E048",
+            "text_color": "#0E3B43"
           }
         },
         "d": {
@@ -937,7 +946,7 @@
         "full_width": false,
         "content_width": "medium",
         "text_position": "center",
-        "background": "#16181d",
+        "background": "#0E3B43",
         "background_gradient": "",
         "text_color": "#ffffff"
       }
@@ -973,8 +982,8 @@
             "size": "xl",
             "text": "Voir comment ça marche",
             "url": "/pages/comment-ca-marche",
-            "background": "#e8590c",
-            "text_color": "#ffffff"
+            "background": "#B5E048",
+            "text_color": "#0E3B43"
           }
         },
         "e": {
@@ -1001,7 +1010,7 @@
         "full_width": true,
         "content_width": "medium",
         "text_position": "center",
-        "background": "#16181d",
+        "background": "#0E3B43",
         "background_gradient": "",
         "text_color": "#ffffff"
       }
@@ -1023,12 +1032,12 @@
             "content": "<p>Structure aluminium pour une ou deux voitures, ou bois sur mesure. Panneaux, onduleur, raccordement et déclaration en mairie compris. Vous choisissez les dimensions, le prix posé s’affiche.</p>",
             "link_text": "Je configure mon carport",
             "link_url": "shopify://products/carport-solaire-bois-sur-mesure",
-            "background": "#16181d",
+            "background": "#0E3B43",
             "background_gradient": "",
             "text_color": "#ffffff",
             "text_gradient": "",
-            "button_background": "#e8590c",
-            "button_text_color": "#ffffff"
+            "button_background": "#B5E048",
+            "button_text_color": "#0E3B43"
           }
         },
         "m2": {
@@ -1045,11 +1054,11 @@
             "content": "<p>Matériel, pose par un installateur certifié RGE, raccordement électrique, démarches (mairie, Consuel, Enedis) et mise en service. Rien n’est ajouté le jour de l’installation.</p>",
             "link_text": "Comment ça marche",
             "link_url": "/pages/comment-ca-marche",
-            "background": "#f5f5f3",
+            "background": "#DCE8E3",
             "background_gradient": "",
-            "text_color": "#16181d",
+            "text_color": "#0E3B43",
             "text_gradient": "",
-            "button_background": "#16181d",
+            "button_background": "#0E3B43",
             "button_text_color": "#ffffff"
           }
         }
@@ -1129,7 +1138,7 @@
         "impact_text_size_ratio": 1,
         "background": "",
         "background_gradient": "",
-        "heading_text_color": "#e8590c",
+        "heading_text_color": "#0E3B43",
         "heading_gradient": "",
         "text_color": "",
         "button_background": "",

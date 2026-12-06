@@ -61,11 +61,11 @@
             "desktop_column_span": 2,
             "desktop_row_span": 1,
             "desktop_text_position": "sm:place-self-end-start sm:text-start",
-            "background": "#16181d",
+            "background": "#0E3B43",
             "text_color": "#ffffff",
             "button_background": "#ffffff",
-            "button_text_color": "#16181d",
-            "overlay_color": "#16181d",
+            "button_text_color": "#0E3B43",
+            "overlay_color": "#0E3B43",
             "overlay_opacity": 25
           }
         },
@@ -80,11 +80,11 @@
             "desktop_column_span": 2,
             "desktop_row_span": 1,
             "desktop_text_position": "sm:place-self-end-start sm:text-start",
-            "background": "#16181d",
+            "background": "#0E3B43",
             "text_color": "#ffffff",
             "button_background": "#ffffff",
-            "button_text_color": "#16181d",
-            "overlay_color": "#16181d",
+            "button_text_color": "#0E3B43",
+            "overlay_color": "#0E3B43",
             "overlay_opacity": 25
           }
         }

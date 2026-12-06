@@ -222,7 +222,7 @@ clarte-simulator { display: grid; gap: var(--spacing-8); align-items: stretch; }
 /* ---------- Accueil : accroche ------------------------------------------------ */
 .cl-hero { display: grid; gap: var(--spacing-10); align-items: center; }
 @media screen and (min-width: 1000px) { .cl-hero { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: var(--spacing-16); } }
-.cl-hero__accent { color: rgb(var(--button-background-primary)); }
+.cl-hero__accent { color: inherit; background: linear-gradient(transparent 64%, #B5E048 64%, #B5E048 92%, transparent 92%); padding: 0 .08em; }
 .cl-hero__lead { max-width: 34rem; font-size: 1.1rem; color: rgb(var(--text-color) / .75); }
 .cl-hero__buttons { display: flex; flex-wrap: wrap; gap: var(--spacing-3); }
 .cl-hero__checks { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; padding: 0; margin: 0; list-style: none; font-size: .88rem; color: rgb(var(--text-color) / .7); }
