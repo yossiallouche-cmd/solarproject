@@ -1,0 +1,46 @@
+<section class="eco eco-w eco-sec--lg eco-net-wrap">
+  <div class="eco-net">
+    <div class="eco-net__txt">
+      {%- if section.settings.kicker != blank -%}<p class="eco-k">{{ section.settings.kicker | escape }}</p>{%- endif -%}
+      <h2 class="eco-t">{{ section.settings.title | escape }}</h2>
+      {%- if section.settings.text != blank -%}<p>{{ section.settings.text | escape }}</p>{%- endif -%}
+      {%- if section.settings.show_cp -%}
+        <form class="eco-cp" data-zones="{{ section.settings.zones | escape }}" data-yes="{{ section.settings.msg_yes | escape }}" data-no="{{ section.settings.msg_no | escape }}" data-invalid="{{ section.settings.msg_invalid | escape }}">
+          <label for="eco-cp-{{ section.id }}">{{ section.settings.cp_label | escape }}</label>
+          <div class="eco-cp__row">
+            <input id="eco-cp-{{ section.id }}" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="{{ section.settings.cp_placeholder | escape }}">
+            <button type="submit" class="eco-btn eco-btn--dark">{{ section.settings.cp_btn | escape }}</button>
+          </div>
+          <output aria-live="polite"></output>
+        </form>
+      {%- endif -%}
+    </div>
+    <div class="eco-net__map">
+      <div>
+        <svg role="img" aria-label="Schéma de la France" viewBox="0 0 200 184"><path d="M118 12L150 30L182 50L172 90L180 120L176 150L150 162L128 158L112 172L80 168L52 160L58 120L50 96L30 82L6 70L10 58L40 56L46 36L56 44L80 34L100 20Z" fill="#17505A" stroke="#B5E048" stroke-width="1.5" stroke-linejoin="round"/><circle cx="104" cy="52" r="3" fill="#B5E048"/><circle cx="140" cy="118" r="3" fill="#B5E048"/><circle cx="74" cy="128" r="3" fill="#B5E048"/><circle cx="52" cy="76" r="3" fill="#B5E048"/><circle cx="150" cy="60" r="3" fill="#B5E048"/><circle cx="118" cy="150" r="3" fill="#B5E048"/></svg>
+      </div>
+      {%- if section.settings.map_note != blank -%}<span class="eco-note" style="font-size: 13px">{{ section.settings.map_note | escape }}</span>{%- endif -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Ecolane · Réseau national",
+  "settings": [
+    {"type": "text", "id": "kicker", "label": "Surtitre", "default": "Notre réseau national"},
+    {"type": "text", "id": "title", "label": "Titre", "default": "100 équipes d'installation, partout en France."},
+    {"type": "textarea", "id": "text", "label": "Présentation du réseau", "info": "Formulation à valider. N'afficher que des qualifications justifiées."},
+    {"type": "header", "content": "Vérification par code postal"},
+    {"type": "checkbox", "id": "show_cp", "label": "Afficher la vérification", "default": true},
+    {"type": "text", "id": "cp_label", "label": "Libellé", "default": "Vérifier la couverture de ma commune"},
+    {"type": "text", "id": "cp_placeholder", "label": "Texte d'aide", "default": "Code postal"},
+    {"type": "text", "id": "cp_btn", "label": "Bouton", "default": "Vérifier"},
+    {"type": "textarea", "id": "zones", "label": "Départements couverts", "info": "Numéros séparés par des virgules (ex. 75, 77, 78). Vide : toute la France métropolitaine."},
+    {"type": "text", "id": "msg_yes", "label": "Réponse si couvert", "default": "Nous intervenons dans votre commune."},
+    {"type": "text", "id": "msg_no", "label": "Réponse si non couvert", "default": "Nous n'intervenons pas encore dans votre commune."},
+    {"type": "text", "id": "msg_invalid", "label": "Réponse si code incorrect", "default": "Saisissez un code postal à cinq chiffres."},
+    {"type": "text", "id": "map_note", "label": "Note sous la carte", "default": "Schéma d'illustration."}
+  ],
+  "presets": [{"name": "Ecolane · Réseau national"}]
+}
+{% endschema %}

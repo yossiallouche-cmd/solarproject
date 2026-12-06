@@ -1,0 +1,27 @@
+<section class="eco eco-im eco-home">
+  {%- render 'ecolane-image', image: section.settings.image, fallback: 'ecolane-tmp-maison.jpg', label: section.settings.tmp_label, alt: '', sizes: '100vw' -%}
+  <div class="eco-home__veil"></div>
+  <div class="eco-w eco-home__in">
+    <div>
+      {%- if section.settings.kicker != blank -%}<p class="eco-k">{{ section.settings.kicker | escape }}</p>{%- endif -%}
+      <h2 class="eco-t">{{ section.settings.title | escape }}</h2>
+      {%- if section.settings.caption != blank -%}<span style="color: #DCE8E3">{{ section.settings.caption | escape }}</span>{%- endif -%}
+    </div>
+    {%- if section.settings.btn != blank -%}<a href="{{ section.settings.link }}" class="eco-btn eco-btn--lime">{{ section.settings.btn | escape }}</a>{%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Ecolane · Chez vous",
+  "settings": [
+    {"type": "image_picker", "id": "image", "label": "Photo d'une réalisation réelle"},
+    {"type": "text", "id": "tmp_label", "label": "Étiquette de l'image temporaire", "default": "Photo temporaire · pas une réalisation Ecolane"},
+    {"type": "text", "id": "kicker", "label": "Surtitre", "default": "Ecolane chez vous"},
+    {"type": "text", "id": "title", "label": "Titre", "default": "Des installations réelles, chez de vrais clients."},
+    {"type": "text", "id": "caption", "label": "Légende de la photo", "info": "Ville, type de réalisation, année. À remplir avec une vraie réalisation."},
+    {"type": "text", "id": "btn", "label": "Bouton"},
+    {"type": "url", "id": "link", "label": "Lien"}
+  ],
+  "presets": [{"name": "Ecolane · Chez vous"}]
+}
+{% endschema %}

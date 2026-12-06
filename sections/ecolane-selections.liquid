@@ -1,0 +1,51 @@
+<section class="eco eco-brume eco-band" data-eco-tabs>
+  <div class="eco-w eco-stack" style="gap: 32px">
+    <div class="eco-sel__top">
+      <div class="eco-head">
+        {%- if section.settings.kicker != blank -%}<p class="eco-k">{{ section.settings.kicker | escape }}</p>{%- endif -%}
+        <h2 class="eco-t eco-h2">{{ section.settings.title | escape }}</h2>
+      </div>
+      {%- if section.settings.link_label != blank -%}<a href="{{ section.settings.link | default: routes.collections_url }}">{{ section.settings.link_label | escape }}</a>{%- endif -%}
+    </div>
+    <div class="eco-tabs" role="tablist">
+      {%- for block in section.blocks -%}
+        <button type="button" class="eco-tab" role="tab" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" aria-controls="eco-sel-{{ block.id }}" {{ block.shopify_attributes }}>{{ block.settings.title | default: block.settings.collection.title | escape }}</button>
+      {%- endfor -%}
+    </div>
+    {%- for block in section.blocks -%}
+      <div class="eco-cards" role="tabpanel" id="eco-sel-{{ block.id }}" {% unless forloop.first %}hidden{% endunless %}>
+        {%- for product in block.settings.collection.products limit: section.settings.count -%}
+          {%- render 'ecolane-product-card', product: product, badge: section.settings.badge, prefix: section.settings.from_label -%}
+        {%- else -%}
+          <p class="eco-note">{{ section.settings.empty | escape }}</p>
+        {%- endfor -%}
+      </div>
+    {%- endfor -%}
+    {%- if section.settings.note != blank -%}<p class="eco-note">{{ section.settings.note | escape }}</p>{%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Ecolane · Sélections",
+  "max_blocks": 6,
+  "settings": [
+    {"type": "text", "id": "kicker", "label": "Surtitre", "default": "Sélections"},
+    {"type": "text", "id": "title", "label": "Titre", "default": "Les plus choisis en ce moment."},
+    {"type": "text", "id": "link_label", "label": "Lien à droite", "default": "Tout le catalogue"},
+    {"type": "url", "id": "link", "label": "Adresse du lien"},
+    {"type": "range", "id": "count", "label": "Produits par onglet", "min": 3, "max": 12, "step": 1, "default": 4},
+    {"type": "text", "id": "badge", "label": "Pastille sur les cartes", "default": "Installation incluse"},
+    {"type": "text", "id": "from_label", "label": "Mot avant un prix variable", "default": "Dès"},
+    {"type": "text", "id": "empty", "label": "Message si la collection est vide", "default": "Cette sélection sera bientôt disponible."},
+    {"type": "text", "id": "note", "label": "Note sous les produits"}
+  ],
+  "blocks": [{
+    "type": "onglet", "name": "Onglet",
+    "settings": [
+      {"type": "collection", "id": "collection", "label": "Collection"},
+      {"type": "text", "id": "title", "label": "Nom de l'onglet", "info": "Vide : nom de la collection."}
+    ]
+  }],
+  "presets": [{"name": "Ecolane · Sélections"}]
+}
+{% endschema %}

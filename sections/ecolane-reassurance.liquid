@@ -1,0 +1,28 @@
+<div class="eco eco-w eco-reass">
+  <div class="eco-reass__card">
+    {%- for block in section.blocks -%}
+      <div class="eco-reass__item" {{ block.shopify_attributes }}>
+        <span class="eco-reass__ic">{%- render 'ecolane-picto', icon: block.settings.icon -%}</span>
+        <span><strong>{{ block.settings.title | escape }}</strong><span>{{ block.settings.text | escape }}</span></span>
+      </div>
+    {%- endfor -%}
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Ecolane · Réassurance",
+  "max_blocks": 6,
+  "blocks": [{
+    "type": "item", "name": "Engagement",
+    "settings": [
+      {"type": "select", "id": "icon", "label": "Pictogramme", "default": "prix", "options": [
+        {"value": "prix", "label": "Étiquette de prix"}, {"value": "pose", "label": "Outil de pose"}, {"value": "commande", "label": "Panier"},
+        {"value": "egalite", "label": "Balance"}, {"value": "reseau", "label": "Repère de carte"}, {"value": "validation", "label": "Bouclier validé"},
+        {"value": "paiement", "label": "Carte bancaire"}, {"value": "assistance", "label": "Assistance"}]},
+      {"type": "text", "id": "title", "label": "Titre", "default": "Le juste prix"},
+      {"type": "text", "id": "text", "label": "Précision", "default": "Affiché avant la commande"}
+    ]
+  }],
+  "presets": [{"name": "Ecolane · Réassurance"}]
+}
+{% endschema %}

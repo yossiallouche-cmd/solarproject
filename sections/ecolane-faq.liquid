@@ -1,0 +1,37 @@
+<section class="eco eco-brume eco-band">
+  <div class="eco-w eco-faq">
+    <div class="eco-faq__left">
+      <div class="eco-head">
+        {%- if section.settings.kicker != blank -%}<p class="eco-k">{{ section.settings.kicker | escape }}</p>{%- endif -%}
+        <h2 class="eco-t">{{ section.settings.title | escape }}</h2>
+      </div>
+      <div class="eco-chips">
+        {%- for block in section.blocks -%}{%- if block.type == 'theme' and block.settings.link != blank -%}<a href="{{ block.settings.link }}" {{ block.shopify_attributes }}>{{ block.settings.label | escape }}</a>{%- endif -%}{%- endfor -%}
+      </div>
+    </div>
+    <div class="eco-faq__list">
+      {%- for block in section.blocks -%}{%- if block.type == 'question' -%}
+        <details {{ block.shopify_attributes }}><summary>{{ block.settings.question | escape }}</summary><div class="eco-faq__a">{{ block.settings.answer }}</div></details>
+      {%- endif -%}{%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Ecolane · Questions",
+  "max_blocks": 16,
+  "settings": [
+    {"type": "text", "id": "kicker", "label": "Surtitre", "default": "En confiance"},
+    {"type": "text", "id": "title", "label": "Titre", "default": "Tout savoir avant de commander."}
+  ],
+  "blocks": [
+    {"type": "question", "name": "Question", "settings": [
+      {"type": "text", "id": "question", "label": "Question", "default": "Question"},
+      {"type": "richtext", "id": "answer", "label": "Réponse"}]},
+    {"type": "theme", "name": "Thème (lien)", "settings": [
+      {"type": "text", "id": "label", "label": "Libellé", "default": "Garanties"},
+      {"type": "url", "id": "link", "label": "Lien", "info": "Sans lien, le thème n'est pas affiché."}]}
+  ],
+  "presets": [{"name": "Ecolane · Questions"}]
+}
+{% endschema %}

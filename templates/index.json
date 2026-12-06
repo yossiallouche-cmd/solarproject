@@ -1,1358 +1,338 @@
 {
   "sections": {
     "accroche": {
-      "type": "accueil-accroche",
-      "blocks": {
-        "a1": {
-          "type": "accroche",
-          "settings": {
-            "subheading": "Climatisation · Pompes à chaleur · Solaire et batteries · Carports · Pergolas",
-            "title": "Le juste prix.",
-            "title_accent": "La pose incluse.",
-            "content": "<p>Choisissez votre équipement, voyez son prix installé, commandez en ligne. Sans devis, sans négociation, sans rendez-vous commercial obligatoire.</p>",
-            "button_text": "Découvrir nos solutions",
-            "button_link": "shopify://collections",
-            "button2_text": "Configurer mon carport",
-            "button2_link": "shopify://products/carport-solaire-bois-sur-mesure",
-            "checks": "Même prix pour tous\nCommande en ligne\nValidation technique avant la pose",
-            "image": "shopify://shop_images/clarte-hero-toiture-solaire.jpg",
-            "product": "kit-solaire-toiture",
-            "card_title": "Kit 6 panneaux · 3 kWc"
-          }
-        },
-        "a2": {
-          "type": "accroche",
-          "settings": {
-            "subheading": "Climatisation réversible",
-            "title": "Votre clim,\nposée et réglée.",
-            "title_accent": "Prix affiché.",
-            "content": "<p>Indiquez le nombre de pièces et la surface : on vous dit combien de splits et quelle puissance il vous faut, avec le prix posé. Chaud l’hiver, frais l’été.</p>",
-            "button_text": "Trouver ma clim",
-            "button_link": "/#conseil-clim",
-            "button2_text": "Voir les climatisations",
-            "button2_link": "shopify://collections/climatisation",
-            "checks": "Chaud et froid\nPose et mise en service incluses\nDe 1 à 3 pièces",
-            "image": "shopify://shop_images/pexels-photo-39318564.jpg",
-            "product": "clim-reversible-airwell",
-            "card_title": "Climatisation 1 pièce · 2,5 kW"
-          }
-        },
-        "a3": {
-          "type": "accroche",
-          "settings": {
-            "subheading": "Panneaux solaires",
-            "title": "Votre toit,\nvotre électricité.",
-            "title_accent": "Au juste prix.",
-            "content": "<p>De 6 à 18 panneaux, avec ou sans batterie, démarches comprises. Faites vos comptes avec le simulateur, puis commandez au prix affiché.</p>",
-            "button_text": "Calculer mes économies",
-            "button_link": "/#simulateur",
-            "button2_text": "Voir les kits solaires",
-            "button2_link": "shopify://collections/panneaux-solaires",
-            "checks": "Avec ou sans batterie\nPrix installé affiché\nSimulation gratuite",
-            "image": "shopify://shop_images/guide-dimensionnement-panneaux.jpg",
-            "product": "kit-solaire-batterie-ecoflow",
-            "card_title": "Kit 6 panneaux + batterie 5 kWh"
-          }
-        }
-      },
-      "block_order": [
-        "a1",
-        "a2",
-        "a3"
-      ],
+      "type": "ecolane-hero",
       "settings": {
-        "full_width": true,
-        "autoplay": true,
-        "speed": 7,
-        "background": "rgba(0,0,0,0)",
-        "background_gradient": "",
-        "text_color": "rgba(0,0,0,0)"
-      }
-    },
-    "barre": {
-      "type": "barre-reassurance",
-      "blocks": {
-        "a": {
-          "type": "item",
-          "settings": {
-            "icon": "picto-money",
-            "text": "Le juste prix",
-            "link": "/pages/comment-ca-marche"
-          }
-        },
-        "b": {
-          "type": "item",
-          "settings": {
-            "icon": "picto-validation",
-            "text": "Pose incluse",
-            "link": "/pages/comment-ca-marche"
-          }
-        },
-        "c": {
-          "type": "item",
-          "settings": {
-            "icon": "picto-credit-card",
-            "text": "Commande en ligne",
-            "link": "/pages/comment-ca-marche"
-          }
-        },
-        "d": {
-          "type": "item",
-          "settings": {
-            "icon": "picto-star",
-            "text": "Même prix pour tous",
-            "link": "/pages/comment-ca-marche"
-          }
-        },
-        "e": {
-          "type": "item",
-          "settings": {
-            "icon": "picto-pin",
-            "text": "100 équipes de pose en France",
-            "link": "/pages/comment-ca-marche"
-          }
-        },
-        "f": {
-          "type": "item",
-          "settings": {
-            "icon": "picto-document",
-            "text": "Validation technique",
-            "link": "/pages/comment-ca-marche"
-          }
-        }
-      },
-      "block_order": [
-        "a",
-        "b",
-        "c",
-        "d",
-        "e",
-        "f"
-      ],
-      "settings": {
-        "background": "rgba(0,0,0,0)",
-        "text_color": "rgba(0,0,0,0)"
-      }
-    },
-    "phare": {
-      "type": "produit-phare",
-      "blocks": {
-        "l1": {
-          "type": "ligne",
-          "settings": {
-            "product": "carport-solaire-metal",
-            "filter": "1 voiture",
-            "title": "Carport aluminium · 1 voiture",
-            "text": "9 panneaux",
-            "price_text": "",
-            "link": ""
-          }
-        },
-        "l2": {
-          "type": "ligne",
-          "settings": {
-            "product": "carport-solaire-metal",
-            "filter": "2 voitures",
-            "title": "Carport aluminium · 2 voitures",
-            "text": "15 panneaux",
-            "price_text": "",
-            "link": ""
-          }
-        },
-        "l3": {
-          "type": "ligne",
-          "settings": {
-            "product": "carport-solaire-bois-sur-mesure",
-            "filter": "",
-            "title": "Carport bois · sur mesure",
-            "text": "Largeur, profondeur et nombre de panneaux au choix",
-            "price_text": "prix instantané",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "l1",
-        "l2",
-        "l3"
-      ],
-      "settings": {
-        "full_width": true,
-        "subheading": "Produit phare",
-        "title": "Votre parking devient une centrale.",
-        "content": "<p>Un abri pour une ou deux voitures sous un toit de panneaux solaires. Aluminium en deux modèles, bois sur mesure au pas de 10 cm : vous réglez, le prix s’affiche.</p>",
-        "button_text": "Configurer mon carport",
-        "button_link": "shopify://products/carport-solaire-bois-sur-mesure",
-        "button2_text": "Voir les carports",
-        "button2_link": "shopify://collections/carports-solaires",
-        "note": "Pose incluse · posé sur plots béton · déclaration préalable en mairie comprise",
-        "image": "shopify://shop_images/clarte-carport-solaire.jpg",
-        "card_background": "#0E3B43",
-        "card_text_color": "#ffffff",
-        "background": "rgba(0,0,0,0)",
-        "background_gradient": "",
-        "text_color": "rgba(0,0,0,0)"
-      }
-    },
-    "besoins": {
-      "type": "besoins",
-      "blocks": {
-        "n1": {
-          "type": "besoin",
-          "settings": {
-            "collection": "carports-solaires",
-            "image": "shopify://shop_images/pexels-photo-9800008.jpg",
-            "badge": "Produit phare",
-            "title": "M’abriter et produire",
-            "text": "Carport solaire aluminium ou bois, 1 ou 2 voitures.",
-            "price_prefix": "posé, dès",
-            "link": ""
-          }
-        },
-        "n2": {
-          "type": "besoin",
-          "settings": {
-            "collection": "panneaux-solaires",
-            "image": "shopify://shop_images/guide-aides-etat-solaire.jpg",
-            "badge": "",
-            "title": "Produire mon électricité",
-            "text": "Panneaux en toiture, de 6 à 18 panneaux.",
-            "price_prefix": "posé, dès",
-            "link": ""
-          }
-        },
-        "n3": {
-          "type": "besoin",
-          "settings": {
-            "collection": "solaire-batterie",
-            "image": "shopify://shop_images/pexels-photo-39057090.jpg",
-            "badge": "",
-            "title": "Stocker pour le soir",
-            "text": "Panneaux et batterie, pour consommer le soleil après 18 h.",
-            "price_prefix": "posé, dès",
-            "link": ""
-          }
-        },
-        "n4": {
-          "type": "besoin",
-          "settings": {
-            "collection": "pompes-a-chaleur",
-            "image": "shopify://shop_images/pexels-photo-20046692.jpg",
-            "badge": "",
-            "title": "Chauffer sans fioul ni gaz",
-            "text": "Pompes à chaleur air-eau, éligibles aux aides.",
-            "price_prefix": "posée, dès",
-            "link": ""
-          }
-        },
-        "n5": {
-          "type": "besoin",
-          "settings": {
-            "collection": "climatisation",
-            "image": "shopify://shop_images/pexels-photo-39318564.jpg",
-            "badge": "",
-            "title": "Rafraîchir et chauffer",
-            "text": "Climatisation réversible, de 1 à 3 pièces.",
-            "price_prefix": "posée, dès",
-            "link": ""
-          }
-        },
-        "n6": {
-          "type": "besoin",
-          "settings": {
-            "collection": "pergolas-solaires",
-            "image": "shopify://shop_images/pexels-photo-18861439.jpg",
-            "badge": "",
-            "title": "Profiter de la terrasse",
-            "text": "Pergolas bioclimatiques ou solaires.",
-            "price_prefix": "posée, dès",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "n1",
-        "n2",
-        "n3",
-        "n4",
-        "n5",
-        "n6"
-      ],
-      "settings": {
-        "full_width": true,
-        "subheading": "Par où commencer",
-        "title": "Qu’est-ce que vous voulez changer chez vous ?",
-        "content": "",
-        "link_text": "Tout le catalogue",
-        "link_url": "/collections",
-        "columns": 3,
-        "background": "rgba(0,0,0,0)",
-        "background_gradient": "",
-        "text_color": "rgba(0,0,0,0)"
-      }
-    },
-    "transparence": {
-      "type": "prix-transparent",
-      "blocks": {
-        "c1": {
-          "type": "chiffre",
-          "settings": {
-            "figure": "0 €",
-            "label": "de supplément le jour de la pose"
-          }
-        },
-        "c2": {
-          "type": "chiffre",
-          "settings": {
-            "figure": "48 h",
-            "label": "pour l’appel technique"
-          }
-        },
-        "c3": {
-          "type": "chiffre",
-          "settings": {
-            "figure": "14 j",
-            "label": "pour la pose, en une visite"
-          }
-        }
-      },
-      "block_order": [
-        "c1",
-        "c2",
-        "c3"
-      ],
-      "settings": {
-        "full_width": true,
-        "subheading": "Notre différence",
-        "title": "Le prix que vous voyez est le prix que vous payez.",
-        "content": "<p>Chaque produit affiche son prix de fourniture, son prix de pose et son total. Un appel technique offert confirme la faisabilité ; si une contrainte apparaît, vous êtes prévenu avant toute intervention et vous pouvez annuler sans frais.</p>",
-        "other_label": "Ailleurs",
-        "other_text": "Un rendez-vous, une visite, puis un devis. Le prix arrive à la fin.",
-        "here_label": "Ici",
-        "product": "pac-air-eau-chappee-eria-s",
-        "card_title": "Pompe à chaleur air-eau 6 kW",
-        "card_note": "Prix visible avant de commander. Devis écrit sur demande.",
-        "background": "#0E3B43",
-        "background_gradient": "",
-        "text_color": "#ffffff"
-      }
-    },
-    "bestsellers": {
-      "type": "featured-collection",
-      "settings": {
-        "collection": "meilleures-ventes",
-        "products": [],
-        "full_width": true,
-        "stack_products": false,
-        "show_progress_bar": false,
-        "products_count": 8,
-        "products_per_row_mobile": "2",
-        "products_per_row_desktop": 4,
-        "subheading": "Prix posés",
-        "title": "Les incontournables",
-        "content": "",
-        "link_url": "shopify://collections/meilleures-ventes",
-        "link_text": "Tout voir",
-        "background": "",
-        "background_gradient": "",
-        "text_color": "",
-        "heading_color": "",
-        "heading_gradient": "",
-        "product_card_background": "",
-        "product_card_text_color": ""
-      }
-    },
-    "chez_vous": {
-      "type": "media-grid",
-      "blocks": {
-        "carport_bois": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/ecolane-chez-vous-carport-bois.jpg",
-            "title": "Carport bois solaire",
-            "heading_tag": "h5",
-            "link_url": "shopify://products/carport-solaire-bois-sur-mesure",
-            "link_text": "",
-            "mobile_text_position": "place-self-end-start text-start",
-            "desktop_column_span": 2,
-            "desktop_row_span": 2,
-            "desktop_text_position": "sm:place-self-end-start sm:text-start",
-            "background": "#0E3B43",
-            "background_gradient": "",
-            "text_color": "#ffffff",
-            "text_gradient": "",
-            "button_background": "#ffffff",
-            "button_text_color": "#0E3B43",
-            "overlay_color": "#0E3B43",
-            "overlay_opacity": 25
-          }
-        },
-        "pergola_double": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/ecolane-chez-vous-pergola-solaire-double-pente.jpg",
-            "title": "Pergola solaire double pente",
-            "heading_tag": "h5",
-            "link_url": "shopify://collections/pergolas-solaires",
-            "link_text": "",
-            "mobile_text_position": "place-self-end-start text-start",
-            "desktop_column_span": 1,
-            "desktop_row_span": 2,
-            "desktop_text_position": "sm:place-self-end-start sm:text-start",
-            "background": "#0E3B43",
-            "background_gradient": "",
-            "text_color": "#ffffff",
-            "text_gradient": "",
-            "button_background": "#ffffff",
-            "button_text_color": "#0E3B43",
-            "overlay_color": "#0E3B43",
-            "overlay_opacity": 25
-          }
-        },
-        "pergola_bio": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/ecolane-chez-vous-pergola-bioclimatique.jpg",
-            "title": "Pergola bioclimatique",
-            "heading_tag": "h5",
-            "link_url": "shopify://collections/pergolas-solaires",
-            "link_text": "",
-            "mobile_text_position": "place-self-end-start text-start",
-            "desktop_column_span": 1,
-            "desktop_row_span": 1,
-            "desktop_text_position": "sm:place-self-end-start sm:text-start",
-            "background": "#0E3B43",
-            "background_gradient": "",
-            "text_color": "#ffffff",
-            "text_gradient": "",
-            "button_background": "#ffffff",
-            "button_text_color": "#0E3B43",
-            "overlay_color": "#0E3B43",
-            "overlay_opacity": 25
-          }
-        },
-        "carport_alu": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/ecolane-chez-vous-carport-alu.jpg",
-            "title": "Carport aluminium",
-            "heading_tag": "h5",
-            "link_url": "shopify://collections/carports-solaires",
-            "link_text": "",
-            "mobile_text_position": "place-self-end-start text-start",
-            "desktop_column_span": 1,
-            "desktop_row_span": 1,
-            "desktop_text_position": "sm:place-self-end-start sm:text-start",
-            "background": "#0E3B43",
-            "background_gradient": "",
-            "text_color": "#ffffff",
-            "text_gradient": "",
-            "button_background": "#ffffff",
-            "button_text_color": "#0E3B43",
-            "overlay_color": "#0E3B43",
-            "overlay_opacity": 25
-          }
-        },
-        "pergola_terrasse": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/ecolane-chez-vous-pergola-bioclimatique-terrasse.jpg",
-            "title": "Pergola sur terrasse",
-            "heading_tag": "h5",
-            "link_url": "shopify://collections/pergolas-solaires",
-            "link_text": "",
-            "mobile_text_position": "place-self-end-start text-start",
-            "desktop_column_span": 1,
-            "desktop_row_span": 1,
-            "desktop_text_position": "sm:place-self-end-start sm:text-start",
-            "background": "#0E3B43",
-            "background_gradient": "",
-            "text_color": "#ffffff",
-            "text_gradient": "",
-            "button_background": "#ffffff",
-            "button_text_color": "#0E3B43",
-            "overlay_color": "#0E3B43",
-            "overlay_opacity": 25
-          }
-        },
-        "pergola_jardin": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/ecolane-chez-vous-pergola-solaire-jardin.jpg",
-            "title": "Pergola solaire au jardin",
-            "heading_tag": "h5",
-            "link_url": "shopify://collections/pergolas-solaires",
-            "link_text": "",
-            "mobile_text_position": "place-self-end-start text-start",
-            "desktop_column_span": 2,
-            "desktop_row_span": 1,
-            "desktop_text_position": "sm:place-self-end-start sm:text-start",
-            "background": "#0E3B43",
-            "background_gradient": "",
-            "text_color": "#ffffff",
-            "text_gradient": "",
-            "button_background": "#ffffff",
-            "button_text_color": "#0E3B43",
-            "overlay_color": "#0E3B43",
-            "overlay_opacity": 25
-          }
-        },
-        "pergola_bois": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/ecolane-chez-vous-pergola-bois-terrasse.jpg",
-            "title": "Pergola bois en terrasse",
-            "heading_tag": "h5",
-            "link_url": "shopify://collections/pergolas-solaires",
-            "link_text": "",
-            "mobile_text_position": "place-self-end-start text-start",
-            "desktop_column_span": 1,
-            "desktop_row_span": 1,
-            "desktop_text_position": "sm:place-self-end-start sm:text-start",
-            "background": "#0E3B43",
-            "background_gradient": "",
-            "text_color": "#ffffff",
-            "text_gradient": "",
-            "button_background": "#ffffff",
-            "button_text_color": "#0E3B43",
-            "overlay_color": "#0E3B43",
-            "overlay_opacity": 25
-          }
-        }
-      },
-      "block_order": [
-        "carport_bois",
-        "pergola_double",
-        "pergola_bio",
-        "carport_alu",
-        "pergola_terrasse",
-        "pergola_jardin",
-        "pergola_bois"
-      ],
-      "settings": {
-        "full_width": true,
-        "reduce_width": false,
-        "text_alignment": "center",
-        "subheading": "Réalisations",
-        "title": "Ecolane chez vous",
-        "content": "<p>Carports, pergolas, panneaux : des installations réelles, posées chez nos clients.</p>",
-        "desktop_row_height": 290,
-        "mobile_row_height": 170,
-        "background": "",
-        "background_gradient": "",
-        "text_color": "",
-        "heading_color": "",
-        "heading_gradient": ""
-      }
-    },
-    "offres": {
-      "type": "offres-niveaux",
-      "blocks": {
-        "o1": {
-          "type": "offre",
-          "settings": {
-            "product": "kit-solaire-toiture",
-            "label": "Produire",
-            "text": "Vous consommez en journée ce que votre toit produit.",
-            "points": "6 à 18 panneaux de 500 W\nMicro-onduleurs, coffret électrique inclus\nDémarches mairie, Consuel et Enedis comprises",
-            "button_text": "Voir le kit",
-            "link": "",
-            "highlight": false,
-            "badge": "Notre conseil"
-          }
-        },
-        "o2": {
-          "type": "offre",
-          "settings": {
-            "product": "kit-solaire-batterie-ecoflow",
-            "label": "Produire et stocker",
-            "text": "Le soleil de l’après-midi sert encore le soir.",
-            "points": "Batterie intégrée de 5 kWh, extensible\nCompteur intelligent inclus\nDémarches mairie, Consuel et Enedis comprises",
-            "button_text": "Voir le kit avec batterie",
-            "link": "",
-            "highlight": true,
-            "badge": "Notre conseil"
-          }
-        },
-        "o3": {
-          "type": "offre",
-          "settings": {
-            "product": "kit-solaire-batterie-ucanpower-monophase",
-            "label": "Viser l’autonomie",
-            "text": "Une grande réserve pour couvrir la soirée et la nuit.",
-            "points": "De 1 à 4 batteries de 5,12 kWh\nOnduleur hybride 6 kW\nDémarches mairie, Consuel et Enedis comprises",
-            "button_text": "Voir le kit grande batterie",
-            "link": "",
-            "highlight": false,
-            "badge": "Notre conseil"
-          }
-        }
-      },
-      "block_order": [
-        "o1",
-        "o2",
-        "o3"
-      ],
-      "settings": {
-        "full_width": true,
-        "subheading": "Solaire",
-        "title": "Trois façons de passer au solaire",
-        "content": "<p>Même pose, mêmes démarches comprises. Seule la part d’électricité que vous gardez pour vous change.</p>",
-        "price_prefix": "À partir de",
-        "price_suffix": "posé",
-        "background": "rgba(0,0,0,0)",
-        "background_gradient": "",
-        "text_color": "rgba(0,0,0,0)"
-      }
-    },
-    "simulateur": {
-      "type": "simulateur-economies",
-      "settings": {
-        "full_width": true,
-        "subheading": "",
-        "title": "Faites vos comptes.",
-        "content": "<p>Votre facture, un nombre de panneaux : l’estimation s’affiche tout de suite. Sans laisser votre numéro.</p>",
-        "bill_default": 150,
-        "panels_min": 4,
-        "panels_max": 24,
-        "panels_default": 8,
-        "button_text": "Voir les kits solaires",
-        "button_link": "shopify://collections/panneaux-solaires",
-        "only_tags": "solaire, carport",
-        "no_payback_tags": "carport, pergola",
-        "label_bill": "Votre facture d'électricité par mois",
-        "label_panels": "Nombre de panneaux",
-        "label_config": "Puissance de la configuration choisie",
-        "label_battery": "Avec une batterie de stockage",
-        "label_first": "Économie estimée la première année",
-        "label_monthly": "soit par mois environ",
-        "label_production": "Production annuelle",
-        "label_coverage": "Part de votre consommation couverte",
-        "label_total": "Économies cumulées sur 25 ans",
-        "label_payback": "Installation amortie en",
-        "disclaimer": "<p>Estimation indicative, non contractuelle. Elle dépend de l'orientation, de l'ombrage et de vos habitudes de consommation, et sera affinée lors de l'appel technique.</p>",
-        "background": "rgba(0,0,0,0)",
-        "background_gradient": "",
-        "text_color": "rgba(0,0,0,0)"
-      }
-    },
-    "conseil_clim": {
-      "type": "conseil-clim",
-      "settings": {
-        "full_width": true,
-        "subheading": "Climatisation",
-        "title": "Quelle clim pour votre logement ?",
-        "content": "<p>Deux réponses suffisent. On vous indique le nombre d’unités, la puissance et le prix posé.</p>",
-        "link_text": "Voir toutes les climatisations",
-        "link_url": "shopify://collections/climatisation",
-        "product": "clim-reversible-airwell",
-        "q_rooms": "Combien de pièces à climatiser ?",
-        "q_surface": "Surface de la plus grande pièce ?",
-        "watts_per_m2": 100,
-        "surfaces": "20, 25, 35, 50, 70",
-        "price_label": "Total posé",
-        "button_text": "Voir cette climatisation",
-        "note": "<p>Conseil indicatif, confirmé par le technicien lors de l'appel offert.</p>",
-        "more_text": "Au-delà, nous étudions votre projet par téléphone.",
-        "background": "rgba(0,0,0,0)",
-        "background_gradient": "",
-        "text_color": "rgba(0,0,0,0)"
-      }
-    },
-    "etapes": {
-      "type": "etapes",
-      "blocks": {
-        "e1": {
-          "type": "etape",
-          "settings": {
-            "label": "Aujourd’hui",
-            "title": "Vous choisissez et commandez",
-            "content": "<p>Puissance, dimensions, options : le prix posé se met à jour en direct. Vous choisissez un créneau d’appel et une date de pose.</p>"
-          }
-        },
-        "e2": {
-          "type": "etape",
-          "settings": {
-            "label": "Sous 48 h · offert",
-            "title": "Un technicien vous appelle",
-            "content": "<p>Quinze à vingt minutes au téléphone : quelques photos de votre toit et de votre tableau électrique suffisent pour valider le projet.</p>"
-          }
-        },
-        "e3": {
-          "type": "etape",
-          "settings": {
-            "label": "Sous 14 jours · une seule visite",
-            "title": "Vérification et pose le même jour",
-            "content": "<p>L’équipe certifiée RGE contrôle sur place puis installe dans la journée. Pressé ? Pose express sous 72 h pour 99 €.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "e1",
-        "e2",
-        "e3"
-      ],
-      "settings": {
-        "full_width": true,
-        "subheading": "Comment ça marche",
-        "title": "De la commande à la mise en service, en trois étapes.",
-        "link_text": "Tout le parcours",
-        "link_url": "/pages/comment-ca-marche",
-        "background": "rgba(0,0,0,0)",
-        "background_gradient": "",
-        "text_color": "rgba(0,0,0,0)"
+        "btn1_link": "/#eco-outils",
+        "btn2_link": "shopify://collections"
       }
     },
     "reassurance": {
-      "type": "text-with-icons",
-      "blocks": {
-        "i1": {
-          "type": "item",
-          "settings": {
-            "icon": "picto-shield",
-            "mobile_icon_width": 24,
-            "icon_width": 32,
-            "icon_background_type": "none",
-            "icon_background": "",
-            "icon_color": "#0E3B43",
-            "title": "Garantie décennale",
-            "content": "<p>Chaque pose est couverte dix ans.</p>"
-          }
-        },
-        "i2": {
-          "type": "item",
-          "settings": {
-            "icon": "picto-money",
-            "mobile_icon_width": 24,
-            "icon_width": 32,
-            "icon_background_type": "none",
-            "icon_background": "",
-            "icon_color": "#0E3B43",
-            "title": "Aides : on s’en occupe",
-            "content": "<p>MaPrimeRénov’ et CEE pour les pompes à chaleur : nous montons le dossier avec vous.</p>"
-          }
-        },
-        "i3": {
-          "type": "item",
-          "settings": {
-            "icon": "picto-operator",
-            "mobile_icon_width": 24,
-            "icon_width": 32,
-            "icon_background_type": "none",
-            "icon_background": "",
-            "icon_color": "#0E3B43",
-            "title": "Un conseiller si vous voulez",
-            "content": "<p>Par téléphone ou par écrit, devis sur demande.</p>"
-          }
-        },
-        "i4": {
-          "type": "item",
-          "settings": {
-            "icon": "picto-pin",
-            "mobile_icon_width": 24,
-            "icon_width": 32,
-            "icon_background_type": "none",
-            "icon_background": "",
-            "icon_color": "#0E3B43",
-            "title": "Équipes en Île-de-France",
-            "content": "<p>Des installateurs certifiés RGE près de chez vous.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "i1",
-        "i2",
-        "i3",
-        "i4"
-      ],
-      "settings": {
-        "full_width": true,
-        "stack_on_mobile": false,
-        "title": "",
-        "heading_tag": "h5",
-        "text_alignment": "center",
-        "icon_spacing": "medium",
-        "background": "",
-        "background_gradient": "",
-        "text_color": ""
-      }
-    },
-    "guides": {
-      "type": "blog-posts",
+      "type": "ecolane-reassurance",
       "blocks": {
         "b1": {
-          "type": "blog",
+          "type": "item",
           "settings": {
-            "blog": "guides",
-            "posts_count": 3,
-            "stack_items": true
+            "icon": "prix",
+            "title": "Le juste prix",
+            "text": "Affiché avant la commande"
+          }
+        },
+        "b2": {
+          "type": "item",
+          "settings": {
+            "icon": "pose",
+            "title": "Pose incluse",
+            "text": "Dans le prix affiché"
+          }
+        },
+        "b3": {
+          "type": "item",
+          "settings": {
+            "icon": "commande",
+            "title": "Commande en ligne",
+            "text": "Sans devis ni rendez-vous"
+          }
+        },
+        "b4": {
+          "type": "item",
+          "settings": {
+            "icon": "egalite",
+            "title": "Même prix pour tous",
+            "text": "Aucune négociation"
+          }
+        },
+        "b5": {
+          "type": "item",
+          "settings": {
+            "icon": "reseau",
+            "title": "100 équipes de pose",
+            "text": "Partout en France"
+          }
+        },
+        "b6": {
+          "type": "item",
+          "settings": {
+            "icon": "validation",
+            "title": "Validation technique",
+            "text": "Avant chaque pose"
           }
         }
       },
       "block_order": [
-        "b1"
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6"
+      ],
+      "settings": {}
+    },
+    "univers": {
+      "type": "ecolane-univers",
+      "blocks": {
+        "b1": {
+          "type": "univers",
+          "settings": {
+            "collection": "climatisation",
+            "title": "Climatisation",
+            "fallback": "clim"
+          }
+        },
+        "b2": {
+          "type": "univers",
+          "settings": {
+            "collection": "panneaux-solaires",
+            "title": "Solaire et batteries",
+            "fallback": "solaire"
+          }
+        },
+        "b3": {
+          "type": "univers",
+          "settings": {
+            "collection": "pompes-a-chaleur",
+            "title": "Pompe à chaleur",
+            "fallback": "pac"
+          }
+        },
+        "b4": {
+          "type": "univers",
+          "settings": {
+            "collection": "carports-solaires",
+            "title": "Carports",
+            "fallback": "carport",
+            "tmp_label": "Rendu 3D temporaire"
+          }
+        },
+        "b5": {
+          "type": "univers",
+          "settings": {
+            "collection": "pergolas-solaires",
+            "title": "Pergolas",
+            "fallback": "pergola"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
+      ],
+      "settings": {}
+    },
+    "selections": {
+      "type": "ecolane-selections",
+      "blocks": {
+        "b1": {
+          "type": "onglet",
+          "settings": {
+            "collection": "meilleures-ventes",
+            "title": "Meilleures ventes"
+          }
+        },
+        "b2": {
+          "type": "onglet",
+          "settings": {
+            "collection": "climatisation",
+            "title": "Climatisation"
+          }
+        },
+        "b3": {
+          "type": "onglet",
+          "settings": {
+            "collection": "panneaux-solaires",
+            "title": "Solaire"
+          }
+        },
+        "b4": {
+          "type": "onglet",
+          "settings": {
+            "collection": "pompes-a-chaleur",
+            "title": "Pompe à chaleur"
+          }
+        },
+        "b5": {
+          "type": "onglet",
+          "settings": {
+            "collection": "carports-solaires",
+            "title": "Carports"
+          }
+        },
+        "b6": {
+          "type": "onglet",
+          "settings": {
+            "collection": "pergolas-solaires",
+            "title": "Pergolas"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6"
       ],
       "settings": {
-        "full_width": true,
-        "show_excerpt": true,
-        "show_date": false,
-        "show_author": false,
-        "show_comments_count": false,
-        "show_category": true,
-        "subheading": "Guides",
-        "title": "Comprendre avant d’acheter",
-        "content": "",
-        "link_url": "/blogs/guides",
-        "link_text": "Tous les guides",
-        "background": "",
-        "background_gradient": "",
-        "text_color": "",
-        "heading_color": "",
-        "heading_gradient": ""
+        "link": "shopify://collections",
+        "note": "Marques et prix provisoires."
       }
     },
-    "faq": {
-      "type": "faq",
+    "outils": {
+      "type": "ecolane-outils",
       "blocks": {
-        "q0": {
-          "type": "item",
+        "b1": {
+          "type": "outil",
           "settings": {
-            "title": "Puis-je parler à un conseiller ou recevoir un devis ?",
-            "content": "<p>Oui. Le prix est affiché pour que vous n'ayez pas à l'attendre, mais rien ne vous oblige à commander seul. Un conseiller répond à vos questions par téléphone ou par écrit et peut vous envoyer un devis détaillé, à étudier tranquillement.</p>"
+            "title": "Assistant climatisation",
+            "text": "Décrivez vos pièces. Trois solutions tirées du catalogue, du plus économique au plus confortable.",
+            "btn": "Trouver ma climatisation",
+            "link": "/pages/assistant-climatisation"
           }
         },
-        "q1": {
-          "type": "item",
+        "b2": {
+          "type": "outil",
           "settings": {
-            "title": "Le prix affiché comprend-il vraiment tout ?",
-            "content": "<p>Oui : la fourniture, la pose par un installateur certifié, la mise en service et les démarches administratives standard (déclaration préalable, demande de raccordement). Les seules options payantes sont celles que vous cochez vous-même (dépose d'anciens panneaux, câble long, pose express).</p>"
-          }
-        },
-        "q2": {
-          "type": "item",
-          "settings": {
-            "title": "Pourquoi pas de visite avant la pose ?",
-            "content": "<p>Parce que 95 % des points se vérifient par téléphone et photos : type de toiture, tableau électrique, accès. Un technicien vous appelle sous 48 h. Le jour de la pose, l'équipe vérifie sur place avant d'installer. Si un écart apparaît, vous choisissez : on adapte sans supplément prévu, ou vous annulez sans frais.</p>"
-          }
-        },
-        "q3": {
-          "type": "item",
-          "settings": {
-            "title": "Puis-je être installé plus vite que 14 jours ?",
-            "content": "<p>Oui, avec la pose express : appel sous 24 h et pose sous 72 h pour 99 €. Comme la pose a lieu pendant votre délai de rétractation de 14 jours, nous vous demandons de la demander expressément lors de la commande. Cette option n'est pas proposée sur les produits éligibles à MaPrimeRénov' (l'accord de l'Anah doit précéder les travaux).</p>"
-          }
-        },
-        "q4": {
-          "type": "item",
-          "settings": {
-            "title": "Comment se passe le paiement ?",
-            "content": "<p>Vous réglez votre commande en ligne, par carte bancaire, sur une page de paiement sécurisée. Si l'appel technique montre que l'installation n'est pas réalisable chez vous, la commande est annulée et vous êtes intégralement remboursé.</p>"
-          }
-        },
-        "q5": {
-          "type": "item",
-          "settings": {
-            "title": "Qui installe, et quelles garanties ?",
-            "content": "<p>Des installateurs certifiés RGE (QualiPV, QualiPAC) que nous sélectionnons et suivons. L'installation est couverte par notre assurance décennale ; les panneaux sont garantis 25 ans, les onduleurs et batteries 10 ans.</p>"
-          }
-        },
-        "q6": {
-          "type": "item",
-          "settings": {
-            "title": "Et les aides de l'État ?",
-            "content": "<p>Pour le solaire, la prime à l'autoconsommation n'existe plus depuis juin 2026 : l'économie vient de l'électricité que vous produisez et consommez vous-même, et le surplus est racheté à tarif garanti. Pour les pompes à chaleur, MaPrimeRénov' et les primes CEE restent possibles : nous indiquons sur chaque fiche les aides applicables et montons le dossier avec vous lors de l'appel technique.</p>"
+            "title": "Simulateur solaire",
+            "text": "Production, autoconsommation, batterie : comparez les installations et leur prix installé.",
+            "btn": "Simuler mon installation",
+            "link": "/pages/simulateur-solaire"
           }
         }
       },
       "block_order": [
-        "q0",
-        "q1",
-        "q2",
-        "q3",
-        "q4",
-        "q5",
-        "q6"
+        "b1",
+        "b2"
       ],
       "settings": {
-        "full_width": false,
-        "subheading": "",
-        "title": "Questions franches, réponses franches",
-        "content": "<p>Une autre question ? Appelez-nous ou écrivez-nous : un conseiller vous répond et peut vous préparer un devis.</p>",
-        "team_avatar_width": 160,
-        "support_hours": "Du lundi au samedi, 9 h – 19 h.",
-        "answer_time": "Réponse en moins de 24 h",
-        "button_text": "Nous écrire",
-        "button_url": "/pages/contact",
-        "text_position": "start",
-        "background": "",
-        "background_gradient": "",
-        "text_color": "",
-        "heading_color": "",
-        "heading_gradient": "",
-        "button_background": "",
-        "button_text_color": "",
-        "accordion_background": "",
-        "accordion_text_color": ""
+        "main_link": "shopify://products/carport-solaire-bois-sur-mesure"
       }
+    },
+    "etapes": {
+      "type": "ecolane-etapes",
+      "blocks": {
+        "b1": {
+          "type": "etape",
+          "settings": {
+            "title": "Choisissez ou configurez",
+            "text": "Dans le catalogue, ou avec un outil qui vous guide."
+          }
+        },
+        "b2": {
+          "type": "etape",
+          "settings": {
+            "title": "Découvrez votre prix installé",
+            "text": "Équipement et pose, sans donner vos coordonnées."
+          }
+        },
+        "b3": {
+          "type": "etape",
+          "settings": {
+            "title": "Commandez en ligne",
+            "text": "Directement, sans devis ni rendez-vous commercial."
+          }
+        },
+        "b4": {
+          "type": "etape",
+          "settings": {
+            "title": "Nous validons la technique",
+            "text": "Un contrôle de faisabilité, pas une négociation."
+          }
+        },
+        "b5": {
+          "type": "etape",
+          "settings": {
+            "title": "Nos équipes installent",
+            "text": "La date est proposée, puis confirmée."
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
+      ],
+      "settings": {}
+    },
+    "chez_vous": {
+      "type": "ecolane-chez-vous",
+      "settings": {}
+    },
+    "reseau": {
+      "type": "ecolane-reseau",
+      "settings": {}
+    },
+    "questions": {
+      "type": "ecolane-faq",
+      "blocks": {
+        "b1": {
+          "type": "question",
+          "settings": {
+            "question": "Le prix affiché comprend-il vraiment l'installation ?",
+            "answer": "<p>Oui. Le prix affiché sur chaque fiche comprend l'équipement et sa pose, dans les conditions standard décrites sur la fiche. Si votre situation sort de ces conditions, le supplément éventuel vous est indiqué avant tout paiement.</p>"
+          }
+        },
+        "b2": {
+          "type": "question",
+          "settings": {
+            "question": "Puis-je commander sans faire venir un commercial ?",
+            "answer": "<p>Oui. Vous choisissez, vous voyez le prix installé et vous commandez en ligne, sans devis ni rendez-vous commercial obligatoire. Un conseiller reste joignable si vous avez une question.</p>"
+          }
+        },
+        "b3": {
+          "type": "question",
+          "settings": {
+            "question": "À quoi sert la validation technique ?",
+            "answer": "<p>Après la commande, un technicien vérifie que l'installation est réalisable chez vous. C'est un contrôle de faisabilité, pas un rendez-vous commercial.</p>"
+          }
+        },
+        "b4": {
+          "type": "question",
+          "settings": {
+            "question": "Sous quel délai suis-je installé ?",
+            "answer": "<p>Notre objectif est une installation sous 14 jours après la commande. La date vous est proposée, puis confirmée par l'équipe de pose. Une installation express sous 72 h peut être demandée pour 99 € ; elle reste soumise à confirmation.</p>"
+          }
+        },
+        "b5": {
+          "type": "question",
+          "settings": {
+            "question": "Qui intervient chez moi ?",
+            "answer": "<p>Une équipe d'installation de notre réseau national, qui compte 100 équipes en France.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
+      ],
+      "settings": {}
     },
     "final": {
-      "type": "rich-text",
-      "blocks": {
-        "a": {
-          "type": "heading",
-          "settings": {
-            "text": "Votre prix en deux minutes. Votre installation en deux semaines.",
-            "heading_tag": "h1",
-            "text_color": "",
-            "gradient": ""
-          }
-        },
-        "b": {
-          "type": "richtext",
-          "settings": {
-            "content": "<p>Et si vous préférez en parler d’abord, un conseiller vous rappelle.</p>"
-          }
-        },
-        "c": {
-          "type": "button",
-          "settings": {
-            "style": "fill",
-            "size": "xl",
-            "text": "Voir les prix",
-            "url": "shopify://collections/meilleures-ventes",
-            "background": "#B5E048",
-            "text_color": "#0E3B43"
-          }
-        },
-        "d": {
-          "type": "button",
-          "settings": {
-            "style": "outline",
-            "size": "xl",
-            "text": "Être rappelé",
-            "url": "/pages/contact",
-            "background": "#ffffff",
-            "text_color": "#ffffff"
-          }
-        }
-      },
-      "block_order": [
-        "a",
-        "b",
-        "c",
-        "d"
-      ],
+      "type": "ecolane-final",
       "settings": {
-        "full_width": false,
-        "content_width": "medium",
-        "text_position": "center",
-        "background": "#0E3B43",
-        "background_gradient": "",
-        "text_color": "#ffffff"
-      }
-    },
-    "manifeste": {
-      "type": "rich-text",
-      "blocks": {
-        "a": {
-          "type": "subheading",
-          "settings": {
-            "text": "Notre parti pris"
-          }
-        },
-        "b": {
-          "type": "heading",
-          "settings": {
-            "text": "Le prix d’abord.",
-            "heading_tag": "h1",
-            "text_color": "",
-            "gradient": ""
-          }
-        },
-        "c": {
-          "type": "richtext",
-          "settings": {
-            "content": "<p>Dans ce métier, il faut souvent laisser son numéro et attendre un devis pour connaître un prix. Ici, il est écrit sur chaque page, pose comprise. Vous comparez tranquillement et vous commandez en ligne quand vous êtes prêt.</p><p>Envie d’en parler, ou d’un devis écrit pour réfléchir ? Un conseiller vous accompagne.</p>"
-          }
-        },
-        "d": {
-          "type": "button",
-          "settings": {
-            "style": "fill",
-            "size": "xl",
-            "text": "Voir comment ça marche",
-            "url": "/pages/comment-ca-marche",
-            "background": "#B5E048",
-            "text_color": "#0E3B43"
-          }
-        },
-        "e": {
-          "type": "button",
-          "settings": {
-            "style": "outline",
-            "size": "xl",
-            "text": "Parler à un conseiller",
-            "url": "/pages/contact",
-            "background": "#ffffff",
-            "text_color": "#ffffff"
-          }
-        }
-      },
-      "block_order": [
-        "a",
-        "b",
-        "c",
-        "d",
-        "e"
-      ],
-      "disabled": true,
-      "settings": {
-        "full_width": true,
-        "content_width": "medium",
-        "text_position": "center",
-        "background": "#0E3B43",
-        "background_gradient": "",
-        "text_color": "#ffffff"
-      }
-    },
-    "focus": {
-      "type": "media-with-text",
-      "blocks": {
-        "m1": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/clarte-carport-solaire.jpg",
-            "media_width": 50,
-            "media_position": "start",
-            "text_position": "place-self-center-start text-start",
-            "icon": "none",
-            "icon_width": 48,
-            "subheading": "Produit phare",
-            "title": "Un toit pour la voiture. Du courant pour la maison.",
-            "content": "<p>Structure aluminium pour une ou deux voitures, ou bois sur mesure. Panneaux, onduleur, raccordement et déclaration en mairie compris. Vous choisissez les dimensions, le prix posé s’affiche.</p>",
-            "link_text": "Je configure mon carport",
-            "link_url": "shopify://products/carport-solaire-bois-sur-mesure",
-            "background": "#0E3B43",
-            "background_gradient": "",
-            "text_color": "#ffffff",
-            "text_gradient": "",
-            "button_background": "#B5E048",
-            "button_text_color": "#0E3B43"
-          }
-        },
-        "m2": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/clarte-technicien-pose.jpg",
-            "media_width": 50,
-            "media_position": "start",
-            "text_position": "place-self-center-start text-start",
-            "icon": "none",
-            "icon_width": 48,
-            "subheading": "Notre règle",
-            "title": "Le prix affiché est le prix payé. Point.",
-            "content": "<p>Matériel, pose par un installateur certifié RGE, raccordement électrique, démarches (mairie, Consuel, Enedis) et mise en service. Rien n’est ajouté le jour de l’installation.</p>",
-            "link_text": "Comment ça marche",
-            "link_url": "/pages/comment-ca-marche",
-            "background": "#DCE8E3",
-            "background_gradient": "",
-            "text_color": "#0E3B43",
-            "text_gradient": "",
-            "button_background": "#0E3B43",
-            "button_text_color": "#ffffff"
-          }
-        }
-      },
-      "block_order": [
-        "m1",
-        "m2"
-      ],
-      "disabled": true,
-      "settings": {
-        "full_width": false,
-        "alternate_media_position": true,
-        "spacing": "small",
-        "text_alignment": "center",
-        "subheading": "",
-        "title": "",
-        "content": "",
-        "background": "",
-        "background_gradient": "",
-        "text_color": "",
-        "heading_color": "",
-        "heading_gradient": ""
-      }
-    },
-    "chiffres": {
-      "type": "impact-text",
-      "blocks": {
-        "n1": {
-          "type": "item",
-          "settings": {
-            "title": "0 €",
-            "subheading": "De supplément le jour de la pose",
-            "content": "",
-            "button_text": "",
-            "button_url": "",
-            "animate_impact_text": false,
-            "animate_impact_text_duration": 2
-          }
-        },
-        "n2": {
-          "type": "item",
-          "settings": {
-            "title": "48 h",
-            "subheading": "Pour avoir un technicien au téléphone",
-            "content": "",
-            "button_text": "",
-            "button_url": "",
-            "animate_impact_text": false,
-            "animate_impact_text_duration": 2
-          }
-        },
-        "n3": {
-          "type": "item",
-          "settings": {
-            "title": "14 jours",
-            "subheading": "Entre votre commande et la pose",
-            "content": "",
-            "button_text": "",
-            "button_url": "",
-            "animate_impact_text": false,
-            "animate_impact_text_duration": 2
-          }
-        }
-      },
-      "block_order": [
-        "n1",
-        "n2",
-        "n3"
-      ],
-      "disabled": true,
-      "settings": {
-        "full_width": true,
-        "stack_mobile": true,
-        "text_alignment": "center",
-        "impact_text_style": "fill",
-        "text_divider": "line",
-        "impact_text_size_ratio": 1,
-        "background": "",
-        "background_gradient": "",
-        "heading_text_color": "#0E3B43",
-        "heading_gradient": "",
-        "text_color": "",
-        "button_background": "",
-        "button_text_color": ""
-      }
-    },
-    "solaire": {
-      "type": "featured-collection",
-      "disabled": true,
-      "settings": {
-        "collection": "panneaux-solaires",
-        "products": [],
-        "full_width": true,
-        "stack_products": false,
-        "show_progress_bar": false,
-        "products_count": 8,
-        "products_per_row_mobile": "2",
-        "products_per_row_desktop": 4,
-        "subheading": "Prix posés, démarches comprises",
-        "title": "Kits solaires",
-        "content": "",
-        "link_url": "shopify://collections/panneaux-solaires",
-        "link_text": "Tout voir",
-        "background": "",
-        "background_gradient": "",
-        "text_color": "",
-        "heading_color": "",
-        "heading_gradient": "",
-        "product_card_background": "",
-        "product_card_text_color": ""
-      }
-    },
-    "clim": {
-      "type": "featured-collection",
-      "disabled": true,
-      "settings": {
-        "collection": "climatisation",
-        "products": [],
-        "full_width": true,
-        "stack_products": false,
-        "show_progress_bar": false,
-        "products_count": 8,
-        "products_per_row_mobile": "2",
-        "products_per_row_desktop": 4,
-        "subheading": "Posée et mise en service",
-        "title": "Climatisation",
-        "content": "",
-        "link_url": "shopify://collections/climatisation",
-        "link_text": "Tout voir",
-        "background": "",
-        "background_gradient": "",
-        "text_color": "",
-        "heading_color": "",
-        "heading_gradient": "",
-        "product_card_background": "",
-        "product_card_text_color": ""
-      }
-    },
-    "parcours": {
-      "type": "timeline",
-      "blocks": {
-        "t1": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/clarte-famille-maison.jpg",
-            "navigation_label": "Commande",
-            "subheading": "01",
-            "title": "Vous cliquez.",
-            "content": "<p>Vous choisissez votre installation et ses options. Le prix posé est affiché : c’est celui que vous payez.</p>"
-          }
-        },
-        "t2": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/pexels-photo-9875405.jpg",
-            "navigation_label": "Appel technique",
-            "subheading": "02",
-            "title": "On vous appelle.",
-            "content": "<p>Sous 48 h, un technicien regarde avec vous la toiture, le tableau électrique, l’accès. Il fixe la date de pose.</p>"
-          }
-        },
-        "t3": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/clarte-technicien-pose.jpg",
-            "navigation_label": "Pose",
-            "subheading": "03",
-            "title": "On pose.",
-            "content": "<p>Sous 14 jours, l’équipe vérifie sur place puis installe dans la journée. Une seule visite, aucun supplément.</p>"
-          }
-        },
-        "t4": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/clarte-hero-toiture-solaire.jpg",
-            "navigation_label": "Production",
-            "subheading": "04",
-            "title": "Vous produisez.",
-            "content": "<p>Consuel, Enedis, mairie : on s’occupe des démarches jusqu’à la mise en service.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "t1",
-        "t2",
-        "t3",
-        "t4"
-      ],
-      "disabled": true,
-      "settings": {
-        "full_width": true,
-        "background": "",
-        "background_gradient": "",
-        "text_color": ""
-      }
-    },
-    "zone": {
-      "type": "image-with-text-overlay",
-      "blocks": {
-        "z1": {
-          "type": "subheading",
-          "settings": {
-            "text": "Île-de-France"
-          }
-        },
-        "z2": {
-          "type": "heading",
-          "settings": {
-            "text": "On pose près de chez vous.",
-            "heading_tag": "h2"
-          }
-        },
-        "z3": {
-          "type": "richtext",
-          "settings": {
-            "content": "<p>Paris, Hauts-de-Seine, Seine-Saint-Denis, Val-de-Marne, Yvelines, Essonne, Val-d’Oise et Seine-et-Marne.</p>"
-          }
-        },
-        "z4": {
-          "type": "button",
-          "settings": {
-            "style": "fill",
-            "size": "lg",
-            "text": "Nous contacter",
-            "url": "/pages/contact",
-            "background": "",
-            "text_color": ""
-          }
-        }
-      },
-      "block_order": [
-        "z1",
-        "z2",
-        "z3",
-        "z4"
-      ],
-      "disabled": true,
-      "settings": {
-        "full_width": true,
-        "allow_transparent_header": false,
-        "enable_parallax": false,
-        "image_size": "md",
-        "image": "shopify://shop_images/guide-dimensionnement-panneaux.jpg",
-        "mobile_text_position": "place-self-center text-center",
-        "desktop_text_position": "sm:place-self-center sm:text-center",
-        "text_color": "#ffffff",
-        "overlay_color": "#000000",
-        "overlay_opacity": 45
-      }
-    },
-    "testimonials": {
-      "type": "testimonials",
-      "disabled": true,
-      "settings": {
-        "full_width": true,
-        "stack_testimonials": true,
-        "subheading": "Ils ont choisi le prix affiché",
-        "title": "Avis clients",
-        "content": "<p>Ajoutez ici vos premiers avis vérifiés.</p>",
-        "link_url": "",
-        "link_text": "",
-        "background": "",
-        "background_gradient": "",
-        "text_color": "",
-        "heading_color": "",
-        "heading_gradient": "",
-        "testimonial_card_background": "",
-        "testimonial_card_text_color": ""
+        "link": "/#eco-outils"
       }
     }
   },
   "order": [
     "accroche",
-    "barre",
-    "phare",
-    "besoins",
-    "transparence",
-    "bestsellers",
-    "chez_vous",
-    "offres",
-    "simulateur",
-    "conseil_clim",
-    "etapes",
     "reassurance",
-    "guides",
-    "faq",
-    "final",
-    "manifeste",
-    "focus",
-    "chiffres",
-    "solaire",
-    "clim",
-    "parcours",
-    "zone",
-    "testimonials"
+    "univers",
+    "selections",
+    "outils",
+    "etapes",
+    "chez_vous",
+    "reseau",
+    "questions",
+    "final"
   ]
 }

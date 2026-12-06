@@ -1,0 +1,30 @@
+{
+  "sections": {
+    "outil": {
+      "type": "conseil-clim",
+      "settings": {
+        "full_width": true,
+        "subheading": "Climatisation",
+        "title": "Quelle clim pour votre logement ?",
+        "content": "<p>Deux réponses suffisent. On vous indique le nombre d’unités, la puissance et le prix posé.</p>",
+        "link_text": "Voir toutes les climatisations",
+        "link_url": "shopify://collections/climatisation",
+        "product": "clim-reversible-airwell",
+        "q_rooms": "Combien de pièces à climatiser ?",
+        "q_surface": "Surface de la plus grande pièce ?",
+        "watts_per_m2": 100,
+        "surfaces": "20, 25, 35, 50, 70",
+        "price_label": "Total posé",
+        "button_text": "Voir cette climatisation",
+        "note": "<p>Conseil indicatif, confirmé par le technicien lors de l'appel offert.</p>",
+        "more_text": "Au-delà, nous étudions votre projet par téléphone.",
+        "background": "rgba(0,0,0,0)",
+        "background_gradient": "",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    }
+  },
+  "order": [
+    "outil"
+  ]
+}

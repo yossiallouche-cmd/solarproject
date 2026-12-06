@@ -1,0 +1,54 @@
+<section class="eco eco-dark" id="eco-outils">
+  <div class="eco-w eco-stack" style="padding-block: 96px">
+    <div class="eco-head">
+      {%- if section.settings.kicker != blank -%}<p class="eco-k">{{ section.settings.kicker | escape }}</p>{%- endif -%}
+      <h2 class="eco-t eco-h2">{{ section.settings.title | escape }}</h2>
+      {%- if section.settings.text != blank -%}<p>{{ section.settings.text | escape }}</p>{%- endif -%}
+    </div>
+    <div class="eco-tools">
+      <div class="eco-im eco-tools__main">
+        {%- render 'ecolane-image', image: section.settings.image, fallback: 'ecolane-tmp-configurateur.jpg', label: section.settings.tmp_label, alt: '', sizes: '(max-width: 900px) 100vw, 60vw' -%}
+        <div class="eco-tools__bar">
+          <span><span class="eco-t">{{ section.settings.main_title | escape }}</span><span>{{ section.settings.main_text | escape }}</span></span>
+          {%- if section.settings.main_btn != blank -%}<a href="{{ section.settings.main_link }}" class="eco-btn eco-btn--lime">{{ section.settings.main_btn | escape }}</a>{%- endif -%}
+        </div>
+      </div>
+      <div class="eco-tools__side">
+        {%- for block in section.blocks -%}
+          <div class="eco-tool" {{ block.shopify_attributes }}>
+            <div><span class="eco-t">{{ block.settings.title | escape }}</span><p>{{ block.settings.text | escape }}</p></div>
+            {%- if block.settings.btn != blank -%}<a href="{{ block.settings.link }}" class="eco-btn eco-btn--line">{{ block.settings.btn | escape }}</a>{%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Ecolane · Outils",
+  "max_blocks": 3,
+  "settings": [
+    {"type": "text", "id": "kicker", "label": "Surtitre", "default": "Nos outils"},
+    {"type": "text", "id": "title", "label": "Titre", "default": "Trouvez la bonne solution, et son prix."},
+    {"type": "text", "id": "text", "label": "Texte", "default": "Un résultat et un prix installé avant toute demande de coordonnées."},
+    {"type": "header", "content": "Outil principal"},
+    {"type": "image_picker", "id": "image", "label": "Image"},
+    {"type": "text", "id": "tmp_label", "label": "Étiquette de l'image temporaire", "default": "Rendu 3D temporaire"},
+    {"type": "text", "id": "main_title", "label": "Titre", "default": "Configurateur 3D carport bois"},
+    {"type": "text", "id": "main_text", "label": "Texte", "default": "Dimensions, toiture, panneaux, finitions : votre prix installé en direct."},
+    {"type": "text", "id": "main_btn", "label": "Bouton", "default": "Configurer"},
+    {"type": "url", "id": "main_link", "label": "Lien"}
+  ],
+  "blocks": [{
+    "type": "outil", "name": "Outil",
+    "settings": [
+      {"type": "text", "id": "title", "label": "Titre", "default": "Assistant climatisation"},
+      {"type": "textarea", "id": "text", "label": "Texte"},
+      {"type": "text", "id": "btn", "label": "Bouton"},
+      {"type": "url", "id": "link", "label": "Lien"}
+    ]
+  }],
+  "presets": [{"name": "Ecolane · Outils"}]
+}
+{% endschema %}

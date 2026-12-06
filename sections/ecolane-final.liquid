@@ -1,0 +1,17 @@
+<section class="eco eco-dark eco-final">
+  <div class="eco-w"><div class="eco-final__in">
+    <h2 class="eco-t">{{ section.settings.title | escape }}</h2>
+    {%- if section.settings.btn != blank -%}<a href="{{ section.settings.link }}" class="eco-btn eco-btn--lime">{{ section.settings.btn | escape }}</a>{%- endif -%}
+  </div></div>
+</section>
+{% schema %}
+{
+  "name": "Ecolane · Appel final",
+  "settings": [
+    {"type": "text", "id": "title", "label": "Titre", "default": "Le juste prix. La pose incluse."},
+    {"type": "text", "id": "btn", "label": "Bouton", "default": "Configurer mon projet"},
+    {"type": "url", "id": "link", "label": "Lien"}
+  ],
+  "presets": [{"name": "Ecolane · Appel final"}]
+}
+{% endschema %}

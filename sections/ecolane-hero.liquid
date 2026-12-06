@@ -1,0 +1,33 @@
+<div class="eco eco-hero" {% if section.settings.transparent_header %}allow-transparent-header{% endif %} style="--eco-veil: {{ section.settings.veil | divided_by: 100.0 }}">
+  {%- render 'ecolane-image', image: section.settings.image, fallback: 'ecolane-tmp-hero.jpg', label: section.settings.tmp_label, alt: '', sizes: '100vw', loading: 'eager' -%}
+  <div class="eco-hero__veil"></div>
+  <div class="eco-w eco-hero__in">
+    <h1 class="eco-t">{{ section.settings.title_1 | escape }}{% if section.settings.title_2 != blank or section.settings.title_accent != blank %}<br>{{ section.settings.title_2 | escape }} <em>{{ section.settings.title_accent | escape }}</em>{% endif %}</h1>
+    {%- if section.settings.text != blank -%}<p>{{ section.settings.text | escape }}</p>{%- endif -%}
+    <div class="eco-btns">
+      {%- if section.settings.btn1_label != blank -%}<a href="{{ section.settings.btn1_link }}" class="eco-btn eco-btn--lime">{{ section.settings.btn1_label | escape }}</a>{%- endif -%}
+      {%- if section.settings.btn2_label != blank -%}<a href="{{ section.settings.btn2_link }}" class="eco-btn eco-btn--line">{{ section.settings.btn2_label | escape }}</a>{%- endif -%}
+    </div>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Ecolane · Accroche",
+  "class": "shopify-section--ecolane",
+  "settings": [
+    {"type": "image_picker", "id": "image", "label": "Photo", "info": "Sans photo, l'image temporaire du thème s'affiche avec son étiquette."},
+    {"type": "text", "id": "tmp_label", "label": "Étiquette de l'image temporaire", "default": "Photo temporaire"},
+    {"type": "range", "id": "veil", "label": "Voile sombre sur la photo", "min": 0, "max": 80, "step": 5, "unit": "%", "default": 50},
+    {"type": "checkbox", "id": "transparent_header", "label": "Menu posé sur la photo", "default": true},
+    {"type": "text", "id": "title_1", "label": "Titre, ligne 1", "default": "Le juste prix."},
+    {"type": "text", "id": "title_2", "label": "Titre, ligne 2", "default": "La pose"},
+    {"type": "text", "id": "title_accent", "label": "Mot mis en avant", "default": "incluse."},
+    {"type": "textarea", "id": "text", "label": "Texte", "default": "Choisissez votre équipement, configurez votre projet et commandez en ligne. Sans devis, sans négociation, sans rendez-vous commercial obligatoire."},
+    {"type": "text", "id": "btn1_label", "label": "Bouton principal", "default": "Configurer mon projet"},
+    {"type": "url", "id": "btn1_link", "label": "Lien du bouton principal"},
+    {"type": "text", "id": "btn2_label", "label": "Bouton secondaire", "default": "Découvrir nos solutions"},
+    {"type": "url", "id": "btn2_link", "label": "Lien du bouton secondaire"}
+  ],
+  "presets": [{"name": "Ecolane · Accroche"}]
+}
+{% endschema %}

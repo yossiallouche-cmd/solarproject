@@ -73,6 +73,8 @@
 
     {{- 'theme.css' | asset_url | stylesheet_tag: preload: true -}}
     {{- 'clarte.css' | asset_url | stylesheet_tag -}}
+    {{- 'ecolane.css' | asset_url | stylesheet_tag -}}
+    <script src="{{ 'ecolane.js' | asset_url }}" defer></script>
     <script type="module" src="{{ 'clarte.js' | asset_url }}"></script>
   </head>
 

@@ -1,0 +1,10 @@
+{%- comment -%}
+  Image choisie dans l'éditeur, sinon image temporaire du thème avec son étiquette.
+  image, fallback (nom de fichier dans assets), label, alt, sizes, eager
+{%- endcomment -%}
+{%- if image != blank -%}
+  {{- image | image_url: width: 2400 | image_tag: widths: '480,800,1200,1600,2000,2400', sizes: sizes, alt: alt, loading: loading -}}
+{%- elsif fallback != blank -%}
+  <img src="{{ fallback | asset_img_url: '1600x' }}" srcset="{{ fallback | asset_img_url: '800x' }} 800w, {{ fallback | asset_img_url: '1600x' }} 1600w, {{ fallback | asset_img_url: '2200x' }} 2200w" sizes="{{ sizes | default: '100vw' }}" alt="{{ alt | escape }}" loading="{{ loading | default: 'lazy' }}" width="1600" height="1067">
+  {%- if label != blank -%}<span class="eco-tmp">{{ label | escape }}</span>{%- endif -%}
+{%- endif -%}

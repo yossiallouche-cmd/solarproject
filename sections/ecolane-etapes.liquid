@@ -1,0 +1,29 @@
+<section class="eco eco-w eco-sec--lg eco-stack">
+  <div class="eco-head">
+    {%- if section.settings.kicker != blank -%}<p class="eco-k">{{ section.settings.kicker | escape }}</p>{%- endif -%}
+    <h2 class="eco-t eco-h2">{{ section.settings.title | escape }}</h2>
+  </div>
+  <ol class="eco-steps">
+    {%- for block in section.blocks -%}
+      <li class="eco-step" {{ block.shopify_attributes }}>
+        <span class="eco-t eco-step__n">{{ forloop.index }}</span>
+        <div><span class="eco-t">{{ block.settings.title | escape }}</span><p>{{ block.settings.text | escape }}</p></div>
+      </li>
+    {%- endfor -%}
+  </ol>
+</section>
+{% schema %}
+{
+  "name": "Ecolane · Étapes",
+  "max_blocks": 6,
+  "settings": [
+    {"type": "text", "id": "kicker", "label": "Surtitre", "default": "Comment ça marche"},
+    {"type": "text", "id": "title", "label": "Titre", "default": "Choisissez. Commandez. On installe."}
+  ],
+  "blocks": [{"type": "etape", "name": "Étape", "settings": [
+    {"type": "text", "id": "title", "label": "Titre", "default": "Choisissez ou configurez"},
+    {"type": "text", "id": "text", "label": "Texte"}
+  ]}],
+  "presets": [{"name": "Ecolane · Étapes"}]
+}
+{% endschema %}

@@ -1,0 +1,17 @@
+{%- comment -%} Carte produit des sélections : marque, nom, type, prix installé. Rien n'est saisi en dur. {%- endcomment -%}
+<a href="{{ product.url }}" class="eco-pcard">
+  <span class="eco-im">
+    {%- if product.featured_media -%}
+      {{- product.featured_media | image_url: width: 800 | image_tag: widths: '300,400,600,800', sizes: '(max-width: 900px) 264px, 300px', alt: product.featured_media.alt | default: product.title, loading: 'lazy' -}}
+    {%- endif -%}
+  </span>
+  <span class="eco-pcard__in">
+    <span class="eco-k">{{ product.vendor }}</span>
+    <span class="eco-t eco-pcard__name">{{ product.title }}</span>
+    {%- if product.type != blank -%}<span class="eco-pcard__spec">{{ product.type }}</span>{%- endif -%}
+    <span class="eco-pcard__price">
+      <span class="eco-t">{%- if product.price_varies -%}{{ prefix }} {% endif -%}{{ product.price_min | money_without_trailing_zeros }}</span>
+      {%- if badge != blank -%}<span class="eco-inc">{{ badge }}</span>{%- endif -%}
+    </span>
+  </span>
+</a>
