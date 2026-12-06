@@ -2,7 +2,8 @@
 <a href="{{ product.url }}" class="eco-pcard">
   <span class="eco-im">
     {%- if product.featured_media -%}
-      {{- product.featured_media | image_url: width: 800 | image_tag: widths: '300,400,600,800', sizes: '(max-width: 900px) 264px, 300px', alt: product.featured_media.alt | default: product.title, loading: 'lazy' -}}
+      {%- assign card_alt = product.featured_media.alt | default: product.title -%}
+      {{- product.featured_media | image_url: width: 800 | image_tag: widths: '300,400,600,800', sizes: '(max-width: 900px) 264px, 300px', alt: card_alt, loading: 'lazy' -}}
     {%- endif -%}
   </span>
   <span class="eco-pcard__in">

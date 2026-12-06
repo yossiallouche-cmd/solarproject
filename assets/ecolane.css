@@ -3,7 +3,8 @@
 @font-face{font-family:"Inter Tight";font-weight:600;font-style:normal;font-display:swap;src:url("ecolane-inter-tight-600.woff2") format("woff2")}
 html:root{--eco-pet:#0E3B43;--eco-pet2:#17505A;--eco-line-d:#2B5E67;--eco-lime:#B5E048;--eco-bg:#F1F5F2;--eco-brume:#DCE8E3;--eco-line:#C9D8D2;--eco-mut:#4B676C;--eco-soft:#C3D5D3;--heading-font-family:"Inter Tight",Inter,system-ui,sans-serif;--heading-font-weight:500}
 .eco{font-size:17px;line-height:1.55;color:var(--eco-pet)}
-.eco *,.eco *::before,.eco *::after{box-sizing:border-box}
+.eco,.eco *,.eco *::before,.eco *::after{box-sizing:border-box}
+.eco [hidden]{display:none!important}
 .eco a{color:inherit;text-decoration:none}
 .eco-w{max-width:1320px;margin-inline:auto;padding-inline:60px}
 .eco-t{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:500;letter-spacing:-.03em;margin:0;color:inherit}
@@ -67,7 +68,7 @@ html:root{--eco-pet:#0E3B43;--eco-pet2:#17505A;--eco-line-d:#2B5E67;--eco-lime:#
 .eco-tab[aria-selected="true"]{background:var(--eco-pet);color:#fff}
 .eco-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:16px}
 .eco-pcard{display:flex;flex-direction:column;background:#fff;border-radius:16px;overflow:hidden}
-.eco-pcard .eco-im{height:230px;background:#fff}
+.eco-pcard .eco-im{height:230px;background:#E8F0ED}
 .eco-pcard__in{display:flex;flex-direction:column;gap:4px;padding:18px 20px 20px}
 .eco-pcard__in .eco-k{font-size:12px}
 .eco-pcard__name{font-size:21px;line-height:1.15}
@@ -91,7 +92,7 @@ html:root{--eco-pet:#0E3B43;--eco-pet2:#17505A;--eco-line-d:#2B5E67;--eco-lime:#
 .eco-step{display:flex;flex-direction:column;gap:10px}
 .eco-step__n{width:44px;height:44px;border-radius:50%;background:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:19px;flex:none}
 .eco-step:first-child .eco-step__n{background:var(--eco-lime)}
-.eco-step .eco-t{font-size:23px;line-height:1.15}
+.eco-step div .eco-t{font-size:23px;line-height:1.15;display:block}
 .eco-step p{margin:0;font-size:15px;color:var(--eco-mut)}
 /* Ecolane chez vous */
 .eco-home{margin-top:120px;min-height:700px;display:flex;flex-direction:column;justify-content:flex-end;background:var(--eco-pet);color:#fff}
@@ -116,7 +117,7 @@ html:root{--eco-pet:#0E3B43;--eco-pet2:#17505A;--eco-line-d:#2B5E67;--eco-lime:#
 /* Questions */
 .eco-faq{display:flex;flex-wrap:wrap;gap:56px}
 .eco-faq__left{flex:5 1 360px;min-width:0;display:flex;flex-direction:column;gap:24px}
-.eco-faq__left h2{font-size:clamp(30px,3.4vw,48px)}
+.eco-faq__left h2{font-size:clamp(30px,3.4vw,48px);line-height:1.04}
 .eco-chips{display:flex;flex-wrap:wrap;gap:8px}
 .eco-chips a{background:#fff;border-radius:999px;padding:8px 16px;font-size:15px;font-weight:500}
 .eco-faq__list{flex:6 1 480px;min-width:0}
@@ -176,7 +177,7 @@ html:root{--eco-pet:#0E3B43;--eco-pet2:#17505A;--eco-line-d:#2B5E67;--eco-lime:#
  .eco-steps{grid-template-columns:1fr;gap:18px}
  .eco-step{flex-direction:row;gap:14px}
  .eco-step__n{width:36px;height:36px;font-size:16px}
- .eco-step .eco-t{font-size:21px;display:block}
+ .eco-step div .eco-t{font-size:21px}
  .eco-home{margin-top:56px;min-height:460px}
  .eco-home__in{padding-bottom:26px;flex-direction:column;align-items:stretch}
  .eco-net-wrap.eco-w{padding-inline:12px}

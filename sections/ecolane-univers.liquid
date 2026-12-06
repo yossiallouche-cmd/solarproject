@@ -10,6 +10,8 @@
       {%- if line == blank and col != blank and col.products_count > 0 -%}
         {%- assign cheapest = col.products | sort: 'price' | first -%}
         {%- capture line -%}{{ section.settings.from_label }} {{ cheapest.price | money_without_trailing_zeros }} {{ section.settings.from_suffix }}{%- endcapture -%}
+      {%- elsif line == blank -%}
+        {%- assign line = section.settings.empty_line -%}
       {%- endif -%}
       {%- capture fallback -%}ecolane-tmp-{{ block.settings.fallback }}.jpg{%- endcapture -%}
       <a href="{{ block.settings.link | default: col.url }}" class="eco-im eco-ucard" {{ block.shopify_attributes }}>
@@ -27,7 +29,8 @@
     {"type": "text", "id": "kicker", "label": "Surtitre", "default": "Nos univers"},
     {"type": "text", "id": "title", "label": "Titre", "default": "Cinq univers, un seul principe : le prix installé."},
     {"type": "text", "id": "from_label", "label": "Mot avant le prix le plus bas", "default": "Dès"},
-    {"type": "text", "id": "from_suffix", "label": "Mot après le prix le plus bas", "default": "installé"}
+    {"type": "text", "id": "from_suffix", "label": "Texte après le prix le plus bas", "default": "· pose incluse"},
+    {"type": "text", "id": "empty_line", "label": "Ligne si la collection est vide", "default": "Prix installés en ligne"}
   ],
   "blocks": [{
     "type": "univers", "name": "Univers",
