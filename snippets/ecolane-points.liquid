@@ -1,0 +1,37 @@
+{%- comment -%}
+  Caractéristiques essentielles sous le titre (fiche produit). Chaque ligne du réglage « Caractéristiques »
+  désigne un métachamp : clé|pictogramme|libellé|suffixe. Suffixe « = » : seul le libellé s'affiche quand la
+  valeur est renseignée (case à cocher, équipement présent). Les lignes sans valeur ne s'affichent pas.
+  * product, block
+{%- endcomment -%}
+{%- assign lines = block.settings.items | newline_to_br | split: '<br />' -%}
+{%- assign shown = 0 -%}
+{%- capture tiles -%}
+  {%- for line in lines -%}
+    {%- liquid
+      assign parts = line | strip | split: '|'
+      if parts.size < 3 or shown >= block.settings.max
+        continue
+      endif
+      assign key = parts[0] | strip
+      capture val
+        render 'ecolane-spec', product: product, key: key
+      endcapture
+      assign val = val | strip
+      if val == blank
+        continue
+      endif
+      assign shown = shown | plus: 1
+      assign suffix = parts[3] | strip
+    -%}
+    <li class="eco-pt">
+      <span class="eco-pt__ic">{%- render 'ecolane-picto', icon: parts[1] -%}</span>
+      {%- if suffix == '=' or val == 'oui' -%}
+        <span class="eco-pt__txt"><strong>{{ parts[2] | escape }}</strong></span>
+      {%- else -%}
+        <span class="eco-pt__txt"><span>{{ parts[2] | escape }}</span><strong>{{ val | escape }}{% if suffix != blank %} {{ suffix | escape }}{% endif %}</strong></span>
+      {%- endif -%}
+    </li>
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if tiles != blank -%}<ul class="eco-pts" {{ block.shopify_attributes }}>{{ tiles }}</ul>{%- endif -%}

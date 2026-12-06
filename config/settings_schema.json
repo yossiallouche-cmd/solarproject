@@ -1198,6 +1198,23 @@
         "label": "Étiquette des produits vendus pose incluse",
         "info": "La pastille « Installation incluse » des cartes et les mentions de pose de la fiche produit ne s'affichent que sur les produits portant cette étiquette. Vide : sur tous les produits.",
         "default": "pose incluse"
+      },
+      {
+        "type": "header",
+        "content": "Fiche produit"
+      },
+      {
+        "type": "text",
+        "id": "eco_gallery_tag",
+        "label": "Galerie avec flèches et compteur : étiquette des produits concernés",
+        "info": "La galerie reste aussi visible pendant la lecture du bloc d'achat. Vide : désactivé.",
+        "default": "bioclimatique"
+      },
+      {
+        "type": "text",
+        "id": "eco_spec_json",
+        "label": "Champ provisoire des caractéristiques",
+        "info": "Clé d'un métachamp produit de type JSON (espace « custom ») lu quand le métachamp d'une caractéristique n'existe pas encore. À vider une fois les métachamps typés créés."
       }
     ]
   }

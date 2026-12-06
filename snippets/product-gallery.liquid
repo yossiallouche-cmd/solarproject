@@ -150,6 +150,29 @@
         {%- endfor -%}
       </media-carousel>
 
+      {%- comment -%} Ecolane : flèches et compteur, sur les produits portant l'étiquette choisie dans les réglages du thème. {%- endcomment -%}
+      {%- liquid
+        assign eco_gallery = false
+        assign eco_gallery_tag = settings.eco_gallery_tag | downcase | strip
+        if eco_gallery_tag != blank and product.media.size > 1
+          for tag in product.tags
+            assign tg = tag | downcase | strip
+            if tg == eco_gallery_tag
+              assign eco_gallery = true
+            endif
+          endfor
+        endif
+      -%}
+      {%- if eco_gallery -%}
+        <style>
+          @media screen and (min-width: 1000px) { #shopify-section-{{ section.id }} .product-gallery { position: sticky; top: calc(var(--sticky-area-height, 0px) + 20px); } }
+          #shopify-section-{{ section.id }} .product-gallery__cursor { display: none; }
+        </style>
+        <button type="button" is="prev-button" class="eco-gal__nav eco-gal__nav--prev" aria-controls="{{ product_gallery_id }}" aria-label="{{ 'general.accessibility.previous' | t }}">{%- render 'icon' with 'chevron-left' -%}</button>
+        <button type="button" is="next-button" class="eco-gal__nav eco-gal__nav--next" aria-controls="{{ product_gallery_id }}" aria-label="{{ 'general.accessibility.next' | t }}">{%- render 'icon' with 'chevron-right' -%}</button>
+        <span class="eco-gal__count" data-eco-gal-count="{{ product_gallery_id }}" aria-hidden="true"><b>{{ default_media.position | default: 1 }}</b> / {{ product.media.size }}</span>
+      {%- endif -%}
+
       {%- if section.settings.enable_image_zoom -%}
         <div class="product-gallery__zoom {% if section.settings.desktop_media_layout contains 'grid' %}md:hidden{% endif %}">
           <button type="button" is="product-zoom-button" class="circle-button circle-button--fill ring">

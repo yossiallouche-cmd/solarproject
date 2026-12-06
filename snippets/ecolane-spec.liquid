@@ -1,0 +1,16 @@
+{%- comment -%}
+  Valeur d'une caractéristique produit. Lit le métachamp custom.<clé> ; à défaut, la même clé dans le champ JSON
+  provisoire désigné dans les réglages du thème. Rend une chaîne vide si rien n'est renseigné (ou « false »).
+  * product, key
+{%- endcomment -%}
+{%- liquid
+  assign v = product.metafields.custom[key].value
+  if v == blank and settings.eco_spec_json != blank
+    assign v = product.metafields.custom[settings.eco_spec_json].value[key]
+  endif
+  if v == true
+    echo 'oui'
+  elsif v != blank
+    echo v
+  endif
+-%}

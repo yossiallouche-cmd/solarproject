@@ -49,6 +49,38 @@ document.addEventListener('submit', async (event) => {
   event.preventDefault(); event.stopImmediatePropagation();
   const buttons = Array.from(form.elements).filter((el) => el.type === 'submit');
   buttons.forEach((el) => el.setAttribute('aria-busy', 'true'));
+  if (items.some((it) => it.nest)) {
+    /* Produit principal et lignes rattachées dans une seule requête : la prestation est imbriquée sous le produit
+       (parent_id), Shopify la retire avec lui. Les événements du thème sont ensuite émis comme d'habitude. */
+    const root = window.Shopify?.routes?.root || '/';
+    const fd = new FormData(form);
+    const main = { id: parseInt(fd.get('id'), 10), quantity: parseInt(fd.get('quantity') || '1', 10) || 1, properties: {} };
+    fd.forEach((value, key) => { const m = key.match(/^properties\[(.+)\]$/); if (m && value !== '') main.properties[m[1]] = value; });
+    const lines = [main, ...items.map(({ nest, ...it }) => (nest ? { ...it, parent_id: main.id } : it))];
+    try {
+      const response = await fetch(`${root}cart/add.js`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+        body: JSON.stringify({ items: lines, sections: 'variant-added', sections_url: `${root}variants/${main.id}` })
+      });
+      const json = await response.json();
+      buttons.forEach((el) => el.removeAttribute('aria-busy'));
+      if (!response.ok) {
+        form.dispatchEvent(new CustomEvent('cart:error', { bubbles: true, detail: { error: json.description } }));
+        document.dispatchEvent(new CustomEvent('cart:refresh'));
+        return;
+      }
+      if (window.themeVariables?.settings?.cartType === 'page' || window.themeVariables?.settings?.pageType === 'cart') { window.location.href = `${root}cart`; return; }
+      const cart = await (await fetch(`${root}cart.js`)).json();
+      cart.sections = json.sections;
+      form.dispatchEvent(new CustomEvent('variant:add', { bubbles: true, detail: { items: json.items || [json], cart } }));
+      document.documentElement.dispatchEvent(new CustomEvent('cart:change', { bubbles: true, detail: { baseEvent: 'variant:add', cart } }));
+    } catch (e) {
+      buttons.forEach((el) => el.removeAttribute('aria-busy'));
+      form.dataset.clarteBypass = '1'; form.requestSubmit();
+    }
+    return;
+  }
   try {
     await fetch(`${window.Shopify?.routes?.root || '/'}cart/add.js`, {
       method: 'POST',
@@ -184,6 +216,57 @@ class ClarteInstallation extends HTMLElement {
   }
 }
 if (!customElements.get('clarte-installation')) customElements.define('clarte-installation', ClarteInstallation);
+
+/* ---------- Choix avec ou sans installation (fiche produit) ------------- */
+class EcolaneInstallation extends HTMLElement {
+  connectedCallback() {
+    this.form = document.forms[this.getAttribute('form')];
+    try { this.prices = JSON.parse(this.querySelector('script[data-prices]')?.textContent || '{}'); } catch (e) { this.prices = {}; }
+    this.servicePrice = parseInt(this.dataset.servicePrice || '0', 10);
+    this.variantId = this.form?.id?.value || this.dataset.variant;
+    this.radios = Array.from(this.querySelectorAll('input[type="radio"]'));
+    this.prop = this.querySelector('input[data-prop]');
+    this.flag = this.querySelector('input[data-flag]');
+    this.radios.forEach((r) => r.addEventListener('change', () => this.update()));
+    this._onVariant = (e) => { if (e.detail?.variant?.id) { this.variantId = e.detail.variant.id; this.update(); } };
+    this.form?.addEventListener('variant:change', this._onVariant);
+    ClarteAddons.register(this);
+    this._onReady = () => this.update();
+    document.addEventListener('clarte:pricebox:ready', this._onReady);
+    this.update();
+  }
+
+  disconnectedCallback() {
+    ClarteAddons.unregister(this);
+    this.form?.removeEventListener('variant:change', this._onVariant);
+    document.removeEventListener('clarte:pricebox:ready', this._onReady);
+  }
+
+  get withService() { return this.radios.find((r) => r.checked)?.value === 'avec'; }
+
+  update() {
+    const base = this.prices[this.variantId];
+    if (base != null) {
+      const a = this.querySelector('[data-out="avec"]'); if (a) a.textContent = fmtMoney(base + this.servicePrice);
+      const b = this.querySelector('[data-out="seule"]'); if (b) b.textContent = fmtMoney(base);
+    }
+    if (this.prop) this.prop.value = this.withService ? this.prop.dataset.with : this.prop.dataset.without;
+    if (this.flag) this.flag.value = this.withService ? '1' : '';
+    document.dispatchEvent(new CustomEvent('clarte:extra:change', { detail: {
+      form: this.form, key: 'installation', label: this.dataset.serviceTitle || 'Installation', cents: this.withService ? this.servicePrice : 0
+    } }));
+  }
+
+  items() {
+    if (!this.withService || !this.dataset.serviceVariant) return [];
+    const quantity = parseInt(new FormData(this.form).get('quantity') || '1', 10) || 1;
+    return [{
+      id: parseInt(this.dataset.serviceVariant, 10), quantity, nest: true,
+      properties: { 'Pour': this.dataset.productTitle || '', _ecolane_parent: String(this.form?.id?.value || this.variantId) }
+    }];
+  }
+}
+if (!customElements.get('ecolane-installation')) customElements.define('ecolane-installation', EcolaneInstallation);
 
 /* ---------- Accessoires compatibles (fiche produit) --------------------- */
 class EcolaneAccessoires extends HTMLElement {

@@ -42,3 +42,36 @@ document.addEventListener('submit', (e) => {
   const view = new URLSearchParams(location.search).get('view');
   if (view) document.addEventListener('facet:update', (e) => { if (e.detail && e.detail.url) e.detail.url.searchParams.set('view', view); }, true);
 })();
+
+// Panier : une prestation rattachée à un produit (installation) suit sa quantité et disparaît avec lui.
+// Shopify retire déjà la ligne imbriquée quand son produit est supprimé ; ce contrôle couvre les quantités.
+(() => {
+  let busy = false;
+  const sync = async (cart) => {
+    if (busy || !cart || !Array.isArray(cart.items)) return;
+    for (const line of cart.items) {
+      const parentId = line.properties && line.properties._ecolane_parent;
+      if (!parentId) continue;
+      const want = cart.items
+        .filter((x) => String(x.variant_id) === String(parentId) && x.properties && x.properties._ecolane_pose === '1')
+        .reduce((n, x) => n + x.quantity, 0);
+      const have = cart.items.filter((x) => x.properties && x.properties._ecolane_parent === parentId).reduce((n, x) => n + x.quantity, 0);
+      if (have === want) continue;
+      busy = true;
+      try {
+        const root = (window.Shopify && window.Shopify.routes && window.Shopify.routes.root) || '/';
+        await fetch(root + 'cart/change.js', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: line.key, quantity: Math.max(0, line.quantity + want - have) }) });
+        if (document.querySelector('.shopify-section--main-cart')) window.location.reload(); else document.dispatchEvent(new CustomEvent('cart:refresh'));
+      } catch (e) { /* le panier reste tel quel */ }
+      busy = false;
+      return;
+    }
+  };
+  document.addEventListener('cart:change', (e) => sync(e.detail && e.detail.cart));
+  if (/\/cart\/?$/.test(location.pathname)) fetch(((window.Shopify && window.Shopify.routes && window.Shopify.routes.root) || '/') + 'cart.js').then((r) => r.json()).then(sync).catch(() => {});
+})();
+// Galerie produit : compteur de photographies.
+document.querySelectorAll('[data-eco-gal-count]').forEach((el) => {
+  const carousel = document.getElementById(el.dataset.ecoGalCount);
+  if (carousel) carousel.addEventListener('carousel:change', (e) => { el.querySelector('b').textContent = e.detail.index + 1; });
+});

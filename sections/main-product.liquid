@@ -261,6 +261,120 @@
       ]
     },
     {
+      "type": "ecolane_points",
+      "name": "Ecolane · Points clés",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Petits blocs sous le titre, alimentés par les métachamps du produit. Une ligne par caractéristique : clé du métachamp|pictogramme|libellé|suffixe. Suffixe « = » : seul le libellé s'affiche quand le champ est renseigné. Une caractéristique vide ne s'affiche pas."
+        },
+        {
+          "type": "textarea",
+          "id": "items",
+          "label": "Caractéristiques",
+          "info": "Pictogrammes : dimensions, surface, structure, lames, led, moteur, eau, couleur, garantie, vent, mur.",
+          "default": "dimensions|dimensions|Dimensions\nsurface_m2|surface|Surface|m²\nmateriau_structure|structure|Structure\nlames_orientables|lames|Lames orientables|=\ncommande|moteur|Commande\neclairage_led|led|Éclairage LED|=\nevacuation_eaux|eau|Évacuation des eaux intégrée|=\ncouleur|couleur|Coloris\ntype_pose|mur|Pose\nresistance_vent|vent|Résistance au vent\ngarantie|garantie|Garantie"
+        },
+        {
+          "type": "range",
+          "id": "max",
+          "label": "Nombre maximal de blocs",
+          "min": 4,
+          "max": 10,
+          "step": 1,
+          "default": 8
+        }
+      ]
+    },
+    {
+      "type": "ecolane_pose_option",
+      "name": "Ecolane · Installation",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Propose le produit seul ou avec installation. L'installation est un produit Shopify : son prix se modifie sur sa fiche, dans l'administration. Elle est ajoutée au panier, rattachée au produit."
+        },
+        {
+          "type": "text",
+          "id": "only_tag",
+          "label": "Réservé aux produits portant l'étiquette",
+          "info": "Vide : tous les produits.",
+          "default": "bioclimatique"
+        },
+        {
+          "type": "product",
+          "id": "service",
+          "label": "Produit « installation »"
+        },
+        {
+          "type": "select",
+          "id": "default_choice",
+          "label": "Choix présélectionné",
+          "default": "avec",
+          "options": [
+            {
+              "value": "avec",
+              "label": "Avec installation"
+            },
+            {
+              "value": "seule",
+              "label": "Produit seul"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Titre",
+          "default": "Installation"
+        },
+        {
+          "type": "text",
+          "id": "with_title",
+          "label": "Choix avec installation",
+          "default": "Pergola avec installation"
+        },
+        {
+          "type": "text",
+          "id": "with_badge",
+          "label": "Pastille",
+          "default": "Recommandé"
+        },
+        {
+          "type": "textarea",
+          "id": "with_text",
+          "label": "Texte, avec installation",
+          "default": "Installation par notre réseau national de professionnels qualifiés."
+        },
+        {
+          "type": "text",
+          "id": "with_detail",
+          "label": "Mention avant le prix de l'installation",
+          "default": "dont installation"
+        },
+        {
+          "type": "text",
+          "id": "without_title",
+          "label": "Choix sans installation",
+          "default": "Pergola seule"
+        },
+        {
+          "type": "textarea",
+          "id": "without_text",
+          "label": "Texte, sans installation",
+          "default": "Sans installation."
+        },
+        {
+          "type": "text",
+          "id": "property_label",
+          "label": "Libellé repris sur la commande",
+          "default": "Formule"
+        }
+      ]
+    },
+    {
       "type": "ecolane_accessoires",
       "name": "Ecolane · Accessoires",
       "limit": 1,

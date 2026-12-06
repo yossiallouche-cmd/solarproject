@@ -7,7 +7,7 @@
         "text": "Vivre dehors, plus longtemps.",
         "title": "Pergolas",
         "badge": "",
-        "note": "Prix provisoires, pose à chiffrer"
+        "note": "Installation en option"
       }
     },
     "parcours": {
@@ -16,14 +16,14 @@
         "title": "Commander un modèle, ou être conseillé.",
         "a_kicker": "Achat direct",
         "a_title": "Un modèle, un prix affiché.",
-        "a_text": "Bioclimatique ou solaire : chaque pergola affiche ses dimensions et son prix.",
-        "a_steps": "Choisir le modèle\nCommander en ligne\nValidation du technicien\nPose",
+        "a_text": "Chaque pergola bioclimatique affiche ses dimensions et son prix. L'installation par notre réseau est proposée en option, à prix fixe.",
+        "a_steps": "Choisir le modèle\nAvec ou sans installation\nCommander en ligne",
         "a_btn": "Voir les pergolas",
         "a_link": "#gamme",
         "b_kicker": "Projet accompagné",
         "b_title": "Un conseiller vous aide à choisir.",
         "b_text": "Vous décrivez votre terrasse et vos envies. Un conseiller vous oriente vers le bon modèle.",
-        "b_steps": "Décrire votre terrasse\nConseil personnalisé\nValidation du technicien\nPose",
+        "b_steps": "Décrire votre terrasse\nConseil personnalisé\nCommande en ligne",
         "b_btn": "Être rappelé",
         "b_link": "/pages/contact"
       },
@@ -56,8 +56,8 @@
           "type": "ligne",
           "settings": {
             "card": "a",
-            "label": "Solaire aluminium",
-            "product": "pergola-solaire-ecoya"
+            "label": "Installation, en option",
+            "product": "installation-pergola-bioclimatique"
           }
         }
       },
@@ -72,7 +72,7 @@
       "type": "ecolane-titre",
       "settings": {
         "kicker": "La gamme",
-        "title": "Plusieurs façons de couvrir la terrasse.",
+        "title": "Des pergolas bioclimatiques pour chaque terrasse.",
         "anchor": "gamme"
       }
     },
@@ -88,52 +88,44 @@
     "comparatif": {
       "type": "ecolane-comparatif",
       "settings": {
-        "title": "Bioclimatique ou solaire ?",
-        "col_a": "Bioclimatique",
-        "col_b": "Solaire",
-        "note": "Chaque pergola est validée par un technicien avant la pose."
+        "title": "Manuelle ou motorisée ?",
+        "col_a": "Manuelle",
+        "col_b": "Motorisée",
+        "note": "Les caractéristiques de chaque modèle figurent sur sa fiche."
       },
       "blocks": {
         "b1": {
           "type": "ligne",
           "settings": {
-            "label": "Toiture",
-            "a": "Lames orientables",
-            "b": "Toiture fixe"
+            "label": "Réglage des lames",
+            "a": "À la manivelle",
+            "b": "Par moteur électrique"
           }
         },
         "b2": {
           "type": "ligne",
           "settings": {
-            "label": "Panneaux solaires",
-            "a": "Sans",
-            "b": "Au choix, selon le modèle"
+            "label": "Éclairage LED",
+            "a": "Selon le modèle",
+            "b": "Intégré"
           }
         },
         "b3": {
           "type": "ligne",
           "settings": {
-            "label": "Dimensions",
-            "a": "De 3 × 4 m à 4 × 8 m",
-            "b": "Jusqu'à 50 m² de toit"
+            "label": "Prix",
+            "a": "",
+            "b": "",
+            "product_a": "pergola-bioclimatique-windsor-3-x-4-m-taupe",
+            "product_b": "pergola-bioclimatique-motorise-avec-led-windsor-en-aluminium-3-x-4-gris"
           }
         },
         "b4": {
           "type": "ligne",
           "settings": {
-            "label": "Accessoires",
-            "a": "Stores, rideaux, persiennes selon le modèle",
-            "b": "Sans"
-          }
-        },
-        "b5": {
-          "type": "ligne",
-          "settings": {
-            "label": "Prix",
-            "a": "",
-            "b": "",
-            "product_a": "pergola-bioclimatique-adossee-howard-3-x-4-m-gris",
-            "product_b": "pergola-solaire-ecoya"
+            "label": "Installation",
+            "a": "En option",
+            "b": "En option"
           }
         }
       },
@@ -141,8 +133,7 @@
         "b1",
         "b2",
         "b3",
-        "b4",
-        "b5"
+        "b4"
       ]
     },
     "chez_vous": {
@@ -163,22 +154,22 @@
         "b1": {
           "type": "question",
           "settings": {
-            "question": "Faut-il une autorisation en mairie ?",
-            "answer": "<p>Oui, dans la plupart des cas. Selon l'emprise au sol de la pergola et les règles de votre commune, il faut déposer en mairie une déclaration préalable de travaux ou une demande de permis de construire. En règle générale, la déclaration préalable suffit jusqu'à 20 m² ; au-delà, c'est un permis de construire. Le service urbanisme de votre mairie vous le confirme.</p>"
+            "question": "L'installation est-elle comprise ?",
+            "answer": "<p>Elle est proposée en option, à prix fixe, sur chaque fiche : vous commandez la pergola seule, ou avec son installation par notre réseau national de professionnels qualifiés.</p>"
           }
         },
         "b2": {
           "type": "question",
           "settings": {
-            "question": "Sur quelle terrasse peut-on poser ?",
-            "answer": "<p>Sur un support stable et de niveau. Le technicien vérifie la terrasse et les fixations avant la pose.</p>"
+            "question": "Faut-il une autorisation en mairie ?",
+            "answer": "<p>Oui, dans la plupart des cas. Selon l'emprise au sol de la pergola et les règles de votre commune, il faut déposer en mairie une déclaration préalable de travaux ou une demande de permis de construire. En règle générale, la déclaration préalable suffit jusqu'à 20 m² ; au-delà, c'est un permis de construire. Le service urbanisme de votre mairie vous le confirme.</p>"
           }
         },
         "b3": {
           "type": "question",
           "settings": {
             "question": "Peut-on fermer les côtés ?",
-            "answer": "<p>Oui, sur les pergolas bioclimatiques : stores, rideaux avec moustiquaire ou persiennes, selon le modèle. Les accessoires compatibles sont proposés sur la fiche de chaque pergola.</p>"
+            "answer": "<p>Oui : stores, rideaux avec moustiquaire ou persiennes, selon le modèle. Les accessoires compatibles sont proposés sur la fiche de chaque pergola.</p>"
           }
         }
       },

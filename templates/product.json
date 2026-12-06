@@ -179,16 +179,21 @@
           "type": "ecolane_accessoires",
           "settings": {}
         },
-        "prix_provisoire": {
-          "type": "liquid",
+        "points": {
+          "type": "ecolane_points",
+          "settings": {}
+        },
+        "pose_option": {
+          "type": "ecolane_pose_option",
           "settings": {
-            "liquid": "{% if product.tags contains 'prix provisoire' %}<p class=\"eco-prov\">Prix provisoire, hors pose. Le tarif de pose reste à valider.</p>{% endif %}"
+            "service": "installation-pergola-bioclimatique"
           }
         }
       },
       "block_order": [
         "vendor",
         "title",
+        "points",
         "badges",
         "rating",
         "key_facts",
@@ -196,8 +201,8 @@
         "variant_picker",
         "config_3d",
         "configurator",
+        "pose_option",
         "accessoires",
-        "prix_provisoire",
         "clarte_price",
         "clarte_installation",
         "buy_buttons",
@@ -233,10 +238,75 @@
         "bill_default": 150,
         "only_tags": "solaire, carport"
       }
+    },
+    "fiche_technique": {
+      "type": "ecolane-caracteristiques",
+      "blocks": {
+        "f1": {
+          "type": "famille",
+          "settings": {
+            "title": "Dimensions",
+            "items": "dimensions|Format\ndimensions_exactes|Dimensions hors tout\nlongueur_cm|Longueur|cm\nlargeur_cm|Largeur|cm\nhauteur_cm|Hauteur|cm\nsurface_m2|Surface couverte|m²"
+          }
+        },
+        "f2": {
+          "type": "famille",
+          "settings": {
+            "title": "Structure et matériaux",
+            "items": "type_pose|Pose\nmateriau_structure|Structure\nfinition|Finition\ncouleur|Coloris\npoteaux|Section des poteaux\ntraverses|Section des traverses\nnombre_poteaux|Nombre de poteaux\npoids_kg|Poids|kg"
+          }
+        },
+        "f3": {
+          "type": "famille",
+          "settings": {
+            "title": "Toiture et lames",
+            "items": "lames_orientables|Lames orientables\nmateriau_lames|Matériau des lames\nnombre_lames|Nombre de lames\nrangees_lames|Rangées de lames indépendantes\nlargeur_lames|Largeur des lames\nepaisseur_lames|Épaisseur des lames\nangle_ouverture|Angle d'ouverture"
+          }
+        },
+        "f4": {
+          "type": "famille",
+          "settings": {
+            "title": "Équipements et fonctionnalités",
+            "items": "commande|Commande des lames\neclairage_led|Éclairage LED\nevacuation_eaux|Évacuation des eaux\nstores_compatibles|Stores latéraux compatibles"
+          }
+        },
+        "f5": {
+          "type": "famille",
+          "settings": {
+            "title": "Résistance et performances",
+            "items": "resistance_vent|Résistance au vent\ncharge_maximale|Charge maximale admissible"
+          }
+        },
+        "f6": {
+          "type": "famille",
+          "settings": {
+            "title": "Installation",
+            "items": "montage|Montage"
+          }
+        },
+        "f7": {
+          "type": "famille",
+          "settings": {
+            "title": "Garantie et entretien",
+            "items": "garantie|Garantie\nentretien|Entretien"
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2",
+        "f3",
+        "f4",
+        "f5",
+        "f6",
+        "f7"
+      ],
+      "settings": {}
     }
   },
   "order": [
     "main",
+    "fiche_technique",
     "simulateur",
     "related-products"
   ]

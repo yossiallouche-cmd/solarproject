@@ -432,6 +432,28 @@
             {%- render 'clarte-installation', product: product, product_form_id: product_form_id, block: block -%}
           {%- endif -%}
 
+        {%- when 'ecolane_points' -%}
+          {%- render 'ecolane-points', product: product, block: block -%}
+
+        {%- when 'ecolane_pose_option' -%}
+          {%- liquid
+            assign pose_ok = false
+            assign pose_tag = block.settings.only_tag | downcase | strip
+            if block.settings.service != blank and block.settings.service.available and product.available
+              if pose_tag == blank
+                assign pose_ok = true
+              else
+                for tag in product.tags
+                  assign tg = tag | downcase | strip
+                  if tg == pose_tag
+                    assign pose_ok = true
+                  endif
+                endfor
+              endif
+            endif
+          -%}
+          {%- if pose_ok -%}{%- render 'ecolane-installation', product: product, product_form_id: product_form_id, block: block -%}{%- endif -%}
+
         {%- when 'ecolane_accessoires' -%}
           {%- if product.available -%}
             {%- render 'ecolane-accessoires', product: product, product_form_id: product_form_id, block: block -%}

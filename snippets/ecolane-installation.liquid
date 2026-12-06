@@ -1,0 +1,40 @@
+{%- comment -%}
+  Choix « avec installation » / « produit seul » (fiche produit).
+  L'installation est un vrai produit Shopify (réglage du bloc) : son prix se modifie dans l'administration.
+  Elle part au panier rattachée à la pergola (ligne imbriquée) et suit sa quantité.
+  * product, product_form_id, block
+{%- endcomment -%}
+{%- liquid
+  assign b = block.settings
+  assign service = b.service
+  assign sv = service.selected_or_first_available_variant
+  assign variant = product.selected_or_first_available_variant
+  assign with_default = true
+  if b.default_choice == 'seule'
+    assign with_default = false
+  endif
+-%}
+<ecolane-installation class="eco-pose" form="{{ product_form_id }}" data-service-variant="{{ sv.id }}" data-service-price="{{ sv.price }}" data-service-title="{{ service.title | escape }}" data-product-title="{{ product.title | escape }}" data-variant="{{ variant.id }}" {{ block.shopify_attributes }}>
+  <script type="application/json" data-prices>{ {%- for v in product.variants -%}"{{ v.id }}": {{ v.price }}{% unless forloop.last %},{% endunless %}{%- endfor -%} }</script>
+  {%- if b.title != blank -%}<p class="eco-pose__title">{{ b.title | escape }}</p>{%- endif -%}
+  <div class="eco-pose__opts" role="radiogroup" aria-label="{{ b.title | escape }}">
+    <label class="eco-pose__opt">
+      <input type="radio" name="eco_pose_{{ section.id }}" value="avec" {% if with_default %}checked{% endif %}>
+      <span class="eco-pose__box">
+        <span class="eco-pose__top"><strong>{{ b.with_title | escape }}</strong>{% if b.with_badge != blank %}<span class="eco-inc">{{ b.with_badge | escape }}</span>{% endif %}</span>
+        <span class="eco-pose__desc">{{ b.with_text | escape }}</span>
+        <span class="eco-pose__price"><span class="eco-t" data-out="avec">{{ variant.price | plus: sv.price | money_without_trailing_zeros }}</span><span class="eco-pose__detail">{{ b.with_detail | escape }} {{ sv.price | money_without_trailing_zeros }}</span></span>
+      </span>
+    </label>
+    <label class="eco-pose__opt">
+      <input type="radio" name="eco_pose_{{ section.id }}" value="seule" {% unless with_default %}checked{% endunless %}>
+      <span class="eco-pose__box">
+        <span class="eco-pose__top"><strong>{{ b.without_title | escape }}</strong></span>
+        <span class="eco-pose__desc">{{ b.without_text | escape }}</span>
+        <span class="eco-pose__price"><span class="eco-t" data-out="seule">{{ variant.price | money_without_trailing_zeros }}</span></span>
+      </span>
+    </label>
+  </div>
+  <input type="hidden" form="{{ product_form_id }}" name="properties[{{ b.property_label | escape }}]" value="" data-prop data-with="{{ b.with_title | escape }}" data-without="{{ b.without_title | escape }}">
+  <input type="hidden" form="{{ product_form_id }}" name="properties[_ecolane_pose]" value="" data-flag>
+</ecolane-installation>

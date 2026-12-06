@@ -1,0 +1,68 @@
+{%- comment -%}
+  Caractéristiques techniques (fiche produit). Chaque bloc est une famille ; chaque ligne désigne un métachamp :
+  clé|libellé|suffixe. Les lignes vides, les familles vides et la section vide ne s'affichent pas.
+{%- endcomment -%}
+{%- capture groups -%}
+  {%- for block in section.blocks -%}
+    {%- assign lines = block.settings.items | newline_to_br | split: '<br />' -%}
+    {%- capture rows -%}
+      {%- for line in lines -%}
+        {%- liquid
+          assign parts = line | strip | split: '|'
+          if parts.size < 2
+            continue
+          endif
+          assign key = parts[0] | strip
+          capture val
+            render 'ecolane-spec', product: product, key: key
+          endcapture
+          assign val = val | strip
+          if val == blank
+            continue
+          endif
+          assign suffix = parts[2] | strip
+        -%}
+        <tr><th scope="row">{{ parts[1] | escape }}</th><td>{% if val == 'oui' %}{{ section.settings.yes | escape }}{% else %}{{ val | escape }}{% if suffix != blank %} {{ suffix | escape }}{% endif %}{% endif %}</td></tr>
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- if rows != blank -%}
+      <div class="eco-specs__group" {{ block.shopify_attributes }}>
+        <h3 class="eco-t">{{ block.settings.title | escape }}</h3>
+        <table><tbody>{{ rows }}</tbody></table>
+      </div>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if groups != blank -%}
+  <section class="eco eco-sec--lg eco-specs">
+    <div class="eco-w eco-stack" style="gap: 32px">
+      <div class="eco-head">
+        {%- if section.settings.kicker != blank -%}<p class="eco-k">{{ section.settings.kicker | escape }}</p>{%- endif -%}
+        <h2 class="eco-t eco-h2">{{ section.settings.title | escape }}</h2>
+      </div>
+      <div class="eco-specs__grid">{{ groups }}</div>
+      {%- if section.settings.note != blank -%}<p class="eco-note">{{ section.settings.note | escape }}</p>{%- endif -%}
+    </div>
+  </section>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Ecolane · Fiche technique",
+  "max_blocks": 10,
+  "settings": [
+    {"type": "paragraph", "content": "Tableau alimenté par les métachamps du produit. Dans chaque famille, une ligne par caractéristique : clé du métachamp|libellé|suffixe. Ce qui n'est pas renseigné ne s'affiche pas."},
+    {"type": "text", "id": "kicker", "label": "Surtitre", "default": "En détail"},
+    {"type": "text", "id": "title", "label": "Titre", "default": "Caractéristiques techniques"},
+    {"type": "text", "id": "yes", "label": "Mot affiché pour une case cochée", "default": "Oui"},
+    {"type": "text", "id": "note", "label": "Note sous le tableau"}
+  ],
+  "blocks": [{
+    "type": "famille", "name": "Famille",
+    "settings": [
+      {"type": "text", "id": "title", "label": "Titre", "default": "Dimensions"},
+      {"type": "textarea", "id": "items", "label": "Caractéristiques", "info": "clé|libellé|suffixe, une par ligne."}
+    ]
+  }],
+  "presets": [{"name": "Ecolane · Fiche technique"}]
+}
+{% endschema %}
