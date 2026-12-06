@@ -1,34 +1,11 @@
 {
+  "layout": "theme.outil",
   "sections": {
     "outil": {
-      "type": "simulateur-economies",
+      "type": "ecolane-simulateur-solaire",
       "settings": {
-        "full_width": true,
-        "subheading": "",
-        "title": "Faites vos comptes.",
-        "content": "<p>Votre facture, un nombre de panneaux : l’estimation s’affiche tout de suite. Sans laisser votre numéro.</p>",
-        "bill_default": 150,
-        "panels_min": 4,
-        "panels_max": 24,
-        "panels_default": 8,
-        "button_text": "Voir les kits solaires",
-        "button_link": "shopify://collections/panneaux-solaires",
-        "only_tags": "solaire, carport",
-        "no_payback_tags": "carport, pergola",
-        "label_bill": "Votre facture d'électricité par mois",
-        "label_panels": "Nombre de panneaux",
-        "label_config": "Puissance de la configuration choisie",
-        "label_battery": "Avec une batterie de stockage",
-        "label_first": "Économie estimée la première année",
-        "label_monthly": "soit par mois environ",
-        "label_production": "Production annuelle",
-        "label_coverage": "Part de votre consommation couverte",
-        "label_total": "Économies cumulées sur 25 ans",
-        "label_payback": "Installation amortie en",
-        "disclaimer": "<p>Estimation indicative, non contractuelle. Elle dépend de l'orientation, de l'ombrage et de vos habitudes de consommation, et sera affinée lors de l'appel technique.</p>",
-        "background": "rgba(0,0,0,0)",
-        "background_gradient": "",
-        "text_color": "rgba(0,0,0,0)"
+        "kit_product": "kit-solaire-toiture",
+        "kit_battery_product": "kit-solaire-batterie-ucanpower-monophase"
       }
     }
   },

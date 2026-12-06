@@ -1,0 +1,77 @@
+{%- liquid
+  assign s = section.settings
+  assign kit = s.kit_product
+  assign kitb = s.kit_battery_product
+-%}
+<div class="sol" id="eco-sol">
+  <div class="sol__form">
+    <a class="logo" href="{{ routes.root_url }}" style="align-self: flex-start"><span class="sr-only">{{ shop.name }}</span>{%- render 'ecolane-logo' -%}</a>
+    <div><h1 class="t">{{ s.title | escape }}</h1><p class="m" style="margin: 10px 0 0">{{ s.text | escape }}</p></div>
+    <div class="f"><label for="sol-cp">Code postal</label><input id="sol-cp" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="Votre code postal" data-in="cp"></div>
+    <div class="f"><span>Orientation du toit</span><div class="seg" role="group" aria-label="Orientation du toit"><button type="button" data-set="asp:-90">Est</button><button type="button" data-set="asp:-45">Sud-Est</button><button type="button" data-set="asp:0">Sud</button><button type="button" data-set="asp:45">Sud-Ouest</button><button type="button" data-set="asp:90">Ouest</button></div></div>
+    <div class="f"><div class="f__h"><label for="sol-t">Pente du toit</label><span data-tilt></span></div><input id="sol-t" type="range" min="0" max="45" step="1" value="30" data-in="tilt"></div>
+    <div class="f"><div class="f__h"><label for="sol-c">Consommation</label><span data-conso></span></div><input id="sol-c" type="range" min="2000" max="15000" step="250" value="{{ s.conso }}" data-in="conso"></div>
+    <div class="f"><span>Quelqu'un est à la maison en journée ?</span><div class="seg" role="group" aria-label="Présence en journée"><button type="button" data-set="home:1">Oui, souvent</button><button type="button" data-set="home:0">Rarement</button></div></div>
+    <div class="f" data-battery><span>Stockage</span><div class="seg" role="group" aria-label="Batterie"><button type="button" data-set="bat:0">Sans batterie</button><button type="button" data-set="bat:1">Avec batterie</button></div></div>
+    <div class="hyp">
+      <b>{{ s.hyp_title | escape }}</b>
+      <label>Prix du kWh <input type="text" inputmode="decimal" value="{{ settings.sim_kwh_price | default: '0.20' | replace: '.', ',' }}" data-in="price" aria-label="Prix du kWh en euros"> €</label>
+      <span class="m">Production : <span data-yield></span></span>
+      <span class="m">Part consommée sur place : <span data-rate></span> de la production</span>
+      <span class="m">Revente du surplus : {{ settings.sim_surplus_price | default: '0.011' | replace: '.', ',' }} € par kWh · hausse du prix de l'électricité : {{ settings.sim_inflation | default: 3 }} % par an</span>
+      <span class="m">{{ s.source | escape }}</span>
+    </div>
+  </div>
+  <div class="sol__res">
+    <div class="sol__top"><span class="inc">{{ s.badge_top | escape }}</span><span>{{ s.top_note | escape }}</span></div>
+    <div><h2 class="t">{{ s.res_title | escape }}</h2><p class="m" style="margin: 10px 0 0">{{ s.res_text | escape }}</p></div>
+    <div data-out aria-live="polite" style="display: flex; flex-direction: column; gap: 20px"></div>
+  </div>
+</div>
+<script type="application/json" id="eco-sol-data">
+{
+  "wc": {{ settings.sim_panel_wc | default: 500 }},
+  "kwh": {{ settings.sim_kwh_price | default: '0.20' | times: 1.0 }},
+  "surplus": {{ settings.sim_surplus_price | default: '0.011' | times: 1.0 }},
+  "inflation": {{ settings.sim_inflation | default: 3 }},
+  "rate": {{ settings.sim_rate | default: 45 }},
+  "rateBattery": {{ settings.sim_rate_battery | default: 75 }},
+  "presence": {{ s.presence }},
+  "conso": {{ s.conso }},
+  "tags": {{ s.tags | split: ',' | json }},
+  "kit": [{%- for v in kit.variants -%}{ "id": {{ v.id }}, "price": {{ v.price }}, "o": {{ v.title | json }}, "url": {{ kit.url | append: '?variant=' | append: v.id | json }} }{% unless forloop.last %},{% endunless %}{%- endfor -%}],
+  "kitBattery": [{%- for v in kitb.variants -%}{ "id": {{ v.id }}, "price": {{ v.price }}, "o": {{ v.title | json }}, "url": {{ kitb.url | append: '?variant=' | append: v.id | json }} }{% unless forloop.last %},{% endunless %}{%- endfor -%}],
+  "t": { "badge": {{ s.badge | json }}, "choose": {{ s.choose | json }}, "detail": {{ s.detail | json }}, "monthTitle": {{ s.month_title | json }}, "noCp": {{ s.no_cp | json }}, "outside": {{ s.outside | json }}, "none": {{ s.none | json }} }
+}
+</script>
+<script src="{{ 'ecolane-pvgis.js' | asset_url }}" defer></script>
+<script src="{{ 'ecolane-simulateur-solaire.js' | asset_url }}" defer></script>
+{% schema %}
+{
+  "name": "Ecolane · Simul. solaire",
+  "settings": [
+    {"type": "paragraph", "content": "Les trois installations proposées sont des variantes du kit choisi (« 6 panneaux · 3 kWc »…). Prix du kWh, part consommée sur place, revente et hausse annuelle se règlent dans les paramètres du thème."},
+    {"type": "product", "id": "kit_product", "label": "Kit solaire sans batterie"},
+    {"type": "product", "id": "kit_battery_product", "label": "Kit solaire avec batterie", "info": "Vide : le choix « avec batterie » n'est pas proposé."},
+    {"type": "range", "id": "conso", "label": "Consommation proposée au départ", "min": 2000, "max": 15000, "step": 250, "unit": "kWh", "default": 5000},
+    {"type": "range", "id": "presence", "label": "Part consommée en moins si le logement est vide en journée", "min": 0, "max": 20, "step": 1, "unit": "pts", "default": 10, "info": "Hypothèse à valider."},
+    {"type": "header", "content": "Textes"},
+    {"type": "text", "id": "title", "label": "Titre", "default": "Mes économies solaires"},
+    {"type": "text", "id": "text", "label": "Texte", "default": "Quelques réponses suffisent. Vous pouvez tout modifier ensuite."},
+    {"type": "text", "id": "hyp_title", "label": "Titre des hypothèses", "default": "Hypothèses de calcul"},
+    {"type": "text", "id": "source", "label": "Source des données de production", "default": "Production : PVGIS (Commission européenne), pertes 14 %, centre du département."},
+    {"type": "text", "id": "badge_top", "label": "Pastille", "default": "Estimation indicative"},
+    {"type": "text", "id": "top_note", "label": "Note à côté de la pastille", "default": "Non contractuelle. Elle dépend de l'ombrage et de vos habitudes de consommation."},
+    {"type": "text", "id": "res_title", "label": "Titre des résultats", "default": "Trois installations pour votre toit."},
+    {"type": "text", "id": "res_text", "label": "Texte des résultats", "default": "Un technicien confirme la faisabilité avant la pose."},
+    {"type": "text", "id": "tags", "label": "Noms des trois installations", "info": "De la plus petite à la plus grande, séparés par des virgules.", "default": "Essentiel,Recommandé,Maximum"},
+    {"type": "text", "id": "badge", "label": "Pastille de prix", "default": "Installation incluse"},
+    {"type": "text", "id": "choose", "label": "Bouton de choix", "default": "Choisir"},
+    {"type": "text", "id": "detail", "label": "Bouton de détail", "default": "Mois par mois"},
+    {"type": "text", "id": "month_title", "label": "Titre du graphique", "default": "Production mois par mois"},
+    {"type": "text", "id": "no_cp", "label": "Mention sans code postal", "default": "valeur médiane en France, indiquez votre code postal"},
+    {"type": "text", "id": "outside", "label": "Message hors France métropolitaine", "default": "La simulation couvre la France métropolitaine. Pour un autre territoire, un conseiller étudie votre projet."},
+    {"type": "text", "id": "none", "label": "Message si le kit n'a pas de variantes lisibles", "default": "Aucune installation à proposer pour le moment."}
+  ]
+}
+{% endschema %}

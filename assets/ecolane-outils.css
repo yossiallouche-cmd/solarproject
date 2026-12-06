@@ -1,0 +1,135 @@
+/* Outils Ecolane plein écran : assistant climatisation et simulateur solaire. */
+@font-face{font-family:"Inter Tight";font-weight:500;font-style:normal;font-display:swap;src:url("ecolane-inter-tight-500.woff2") format("woff2")}
+@font-face{font-family:"Inter Tight";font-weight:600;font-style:normal;font-display:swap;src:url("ecolane-inter-tight-600.woff2") format("woff2")}
+:root{--pet:#0E3B43;--pet2:#17505A;--lime:#B5E048;--bg:#F1F5F2;--bru:#DCE8E3;--line:#C9D8D2;--mut:#4B676C;--soft:#C3D5D3;color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--pet);font:17px/1.55 Inter,system-ui,sans-serif}
+a{color:inherit}
+button,input{font-family:inherit}
+button{cursor:pointer}
+.t{font-family:"Inter Tight",Inter,sans-serif;font-weight:500;letter-spacing:-.03em;margin:0}
+.m{color:var(--mut)}
+.k{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.eco-logo{height:26px;width:auto;display:block}
+.logo{display:inline-flex;background:var(--pet);border-radius:12px;padding:12px 16px}
+.inc{display:inline-flex;align-items:center;background:var(--lime);color:var(--pet);font-size:13px;font-weight:600;padding:5px 10px;border-radius:999px}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:12px;font-weight:600;font-size:16px;border:0;text-decoration:none}
+.bd{background:var(--pet);color:#fff}.bl{background:var(--lime);color:var(--pet)}.bo{border:1.5px solid currentColor;background:transparent;color:inherit}
+.b:disabled{opacity:.5}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--pet);background:transparent;color:var(--pet);font-weight:500;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--pet);color:#fff}
+input[type=number],input[type=text]{height:48px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;font:500 17px Inter,sans-serif;color:var(--pet);background:#fff;width:100%}
+input[type=range]{width:100%;height:40px;margin:0;accent-color:var(--pet)}
+.note{font-size:14px;color:var(--mut);margin:0}
+.warn{background:#FFF6DB;color:#5A4500;border-radius:12px;padding:12px 14px;font-size:14px}
+/* Assistant climatisation */
+.clim{display:grid;grid-template-columns:340px minmax(0,1fr) 424px;min-height:100vh}
+.clim__rail{position:sticky;top:0;height:100vh;color:#fff;padding:28px;display:flex;flex-direction:column;gap:40px;overflow:hidden;background:var(--pet)}
+.clim__rail>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.clim__rail::after{content:"";position:absolute;inset:0;background:rgba(8,40,46,.66)}
+.clim__rail>*:not(img){position:relative;z-index:1}
+.clim__rail .logo{align-self:flex-start;padding:0;background:transparent}
+.clim__rail h1{font-size:40px;line-height:1.02;color:#fff}
+.steps{display:flex;flex-direction:column;gap:14px;list-style:none;margin:0;padding:0;font-size:16px;color:var(--soft)}
+.steps li{display:flex;align-items:center;gap:12px}
+.steps li::before{content:"";width:10px;height:10px;border-radius:50%;border:1.5px solid var(--soft);flex:none}
+.steps li[aria-current=step]{color:#fff;font-weight:600}
+.steps li[aria-current=step]::before{background:var(--lime);border-color:var(--lime)}
+.steps li.done::before{background:var(--soft)}
+.tmp{margin-top:auto;align-self:flex-start;background:rgba(14,59,67,.78);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:6px}
+.clim__main{padding:72px 56px;display:flex;flex-direction:column;gap:28px;max-width:860px}
+.clim__main h2{font-size:clamp(34px,3.6vw,52px);line-height:1.04;text-wrap:balance}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.choice{min-height:84px;border-radius:16px;border:1.5px solid var(--line);background:#fff;color:var(--pet);font-weight:500;font-size:18px;padding:14px 18px;text-align:left;display:flex;flex-direction:column;justify-content:center}
+.choice small{font-weight:400;font-size:14px;color:var(--mut)}
+.choice:hover,.choice[aria-pressed=true]{border-color:var(--pet);box-shadow:inset 0 0 0 1px var(--pet)}
+.back{align-self:flex-start;background:none;border:0;color:var(--mut);font-size:15px;padding:0;text-decoration:underline;text-underline-offset:4px;min-height:44px}
+.rooms{display:flex;flex-direction:column;gap:10px}
+.room{display:grid;grid-template-columns:minmax(90px,1fr) 118px auto 70px 44px;gap:10px;align-items:center;background:#fff;border-radius:16px;padding:12px 14px}
+.room__n{font-weight:500}
+.room__m{display:flex;align-items:center;gap:6px}
+.room__m input{width:76px;text-align:right}
+.room .seg{flex-wrap:nowrap}
+.room .seg button{min-height:40px;padding:0 12px;font-size:14px;white-space:nowrap}
+.room__k{font-size:20px;text-align:right;white-space:nowrap}
+.room__x{width:44px;height:44px;border-radius:50%;border:0;background:var(--bg);color:var(--pet);font-size:20px}
+.clim__aside{padding:24px 24px 24px 0}
+.sum{position:sticky;top:24px;background:var(--pet);color:#fff;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:22px}
+.sum dl{margin:0;display:flex;flex-direction:column;gap:18px}
+.sum dt{font-size:14px;color:var(--soft)}
+.sum dd{margin:0}
+.sum dd .t{font-size:40px;line-height:1.05;display:block}
+.sum dd span+span{font-size:15px;color:var(--soft)}
+.sum small{font-size:13px;color:#9DB8B8;display:block}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.tier{background:#fff;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.tier__im{height:200px;background:#E8F0ED;position:relative}
+.tier__im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tier__in{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.tier__in h3{font-size:24px;line-height:1.12}
+.tier__u{font-size:15px;color:var(--mut)}
+.tier__p{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:auto;padding-top:8px}
+.tier__p .t{font-size:32px}
+.tier .b{min-height:48px;padding:0 18px;font-size:15px}
+.tier__a{display:flex;flex-wrap:wrap;gap:8px}
+.clim.is-result{grid-template-columns:340px minmax(0,1fr)}
+.clim.is-result .clim__aside{display:none}
+.clim.is-result .clim__main{max-width:1180px}
+/* Simulateur solaire */
+.sol{display:grid;grid-template-columns:460px minmax(0,1fr);min-height:100vh}
+.sol__form{background:#fff;padding:28px 36px 40px;display:flex;flex-direction:column;gap:22px}
+.sol__form h1{font-size:40px;line-height:1.04}
+.f{display:flex;flex-direction:column;gap:8px}
+.f>label,.f>span:first-child,.f__h label{font-weight:500;font-size:16px}
+.f__h{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.hyp{background:var(--bg);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.hyp b{font-size:15px}
+.hyp label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hyp input{width:92px;height:40px;font-size:15px;text-align:right}
+.sol__res{padding:48px;display:flex;flex-direction:column;gap:28px}
+.sol__top{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:14px;color:var(--mut)}
+.sol__res h2{font-size:clamp(32px,3.6vw,52px);line-height:1.04}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:#fff;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:14px;border:2px solid transparent;text-align:left}
+.card[aria-current=true]{border-color:var(--pet)}
+.card__h{display:flex;flex-direction:column;gap:2px}
+.card__h .t{font-size:30px;line-height:1.1}
+.card dl{margin:0;display:flex;flex-direction:column;gap:12px}
+.card dt{font-size:14px;color:var(--mut)}
+.card dd{margin:0;font-weight:500;font-size:18px}
+.bar{height:8px;border-radius:4px;background:var(--bru);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--pet);border-radius:4px}
+.yrs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:13px;color:var(--mut)}
+.yrs b{display:block;font-size:15px;color:var(--pet)}
+.card__p{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:auto}
+.card__p .t{font-size:30px}
+.card__a{display:flex;gap:8px;flex-wrap:wrap}
+.card .b{min-height:46px;padding:0 16px;font-size:15px}
+.month{background:#fff;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.month svg{width:100%;height:auto;display:block}
+.month__l{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--mut)}
+.month__l i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+@media(max-width:1100px){
+ .clim{grid-template-columns:minmax(0,1fr)}
+ .clim.is-result{grid-template-columns:minmax(0,1fr)}
+ .clim__rail{position:static;height:auto;padding:16px 20px;flex-direction:row;align-items:center;justify-content:space-between;gap:12px}
+ .clim__rail h1,.clim__rail .tmp,.clim__rail>img{display:none}
+ .clim__rail::after{display:none}
+ .steps{flex-direction:row;gap:0;font-size:14px}
+ .steps li{display:none}
+ .steps li[aria-current=step]{display:flex}
+ .clim__main{padding:28px 20px 24px;gap:20px}
+ .clim__aside{padding:0 12px 24px}
+ .sum{position:static;padding:22px}
+ .sum dd .t{font-size:32px}
+ .room{grid-template-columns:1fr auto 44px;row-gap:8px}
+ .room .seg{grid-column:1 / -1;order:4;flex-wrap:wrap}
+ .room__k{order:3;grid-column:1 / -1;text-align:left;font-size:16px;color:var(--mut)}
+ .sol{grid-template-columns:minmax(0,1fr)}
+ .sol__form{padding:20px 20px 28px}
+ .sol__form h1{font-size:32px}
+ .sol__res{padding:28px 20px 40px;gap:20px}
+}
