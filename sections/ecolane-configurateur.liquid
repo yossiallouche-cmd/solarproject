@@ -1,0 +1,113 @@
+{%- liquid
+  assign s = section.settings
+  assign panel = s.panel_product
+  assign pv = panel.selected_or_first_available_variant
+  assign role_ids = ''
+  if s.gutter_product != blank
+    assign role_ids = role_ids | append: s.gutter_product.id | append: ','
+  endif
+  if s.tint_product != blank
+    assign role_ids = role_ids | append: s.tint_product.id | append: ','
+  endif
+  if s.xl_product != blank
+    assign role_ids = role_ids | append: s.xl_product.id | append: ','
+  endif
+  assign role_ids = role_ids | split: ','
+  assign tint_lines = s.tints | newline_to_br | strip_newlines | split: '<br />'
+-%}
+<div id="app">
+  <canvas id="gl" aria-label="{{ product.title | escape }} en trois dimensions"></canvas>
+  <div id="dims"></div>
+  <div id="top">
+    <a class="logo sh" href="{{ routes.root_url }}"><span class="sr-only">{{ shop.name }}</span>{%- render 'ecolane-logo' -%}</a>
+    <div class="pill sh" id="steps" role="tablist" aria-label="Étapes"></div>
+    <button class="wbtn sh" id="save" type="button">{{ s.save_label | escape }}</button>
+    <div id="mtop"><span id="mstep"></span><button type="button" id="msave" aria-label="{{ s.save_label | escape }}">×</button></div>
+  </div>
+  <div id="bl">
+    <div class="row">
+      <div class="pill sh" id="mode"><button type="button" data-v="real" aria-pressed="true">Réaliste</button><button type="button" data-v="tech" aria-pressed="false">Technique coté</button></div>
+      <div class="pill sh" id="views"></div>
+    </div>
+    <span id="hint">Glisser pour tourner · molette pour zoomer</span>
+  </div>
+  <div id="panel"><button id="grab" type="button" aria-label="Agrandir ou réduire la vue du carport"></button><div id="body"></div></div>
+  <div id="price"><div id="lines"></div><div class="bot"><div><span class="t" id="total">—</span><small id="pnote"></small><small id="err" role="alert"></small></div><button class="cta" id="next" type="button">Continuer</button></div></div>
+  <div id="pop" hidden></div>
+</div>
+<script type="application/json" id="eco-cfg-data">
+{
+  "title": {{ product.title | json }},
+  "root": {{ routes.root_url | json }},
+  "back": {{ product.url | json }},
+  "ranges": { "wMin": {{ s.width_min | divided_by: 100.0 }}, "wMax": {{ s.width_max | divided_by: 100.0 }}, "dMin": {{ s.depth_min | divided_by: 100.0 }}, "dMax": {{ s.depth_max | divided_by: 100.0 }}, "hMin": {{ s.height_min | divided_by: 100.0 }}, "hMax": {{ s.height_max | divided_by: 100.0 }} },
+  "brackets": [{%- for v in product.variants -%}{ "id": {{ v.id }}, "price": {{ v.price }}, "o": {{ v.option1 | json }} }{% unless forloop.last %},{% endunless %}{%- endfor -%}],
+  "panel": {% if panel != blank %}{ "id": {{ pv.id }}, "price": {{ pv.price }}, "wc": {{ s.panel_wc }}, "w": {{ s.panel_width | divided_by: 100.0 }}, "l": {{ s.panel_height | divided_by: 100.0 }}, "min": {{ s.panel_min }} }{% else %}null{% endif %},
+  "gutter": {% if s.gutter_product != blank %}{%- render 'ecolane-config-option', p: s.gutter_product -%}{% else %}null{% endif %},
+  "tint": {% if s.tint_product != blank %}{%- render 'ecolane-config-option', p: s.tint_product -%}{% else %}null{% endif %},
+  "xl": {% if s.xl_product != blank %}{ "id": {{ s.xl_product.selected_or_first_available_variant.id }}, "price": {{ s.xl_product.selected_or_first_available_variant.price }}, "title": {{ s.xl_product.title | json }}, "from": {{ s.xl_from | divided_by: 100.0 }} }{% else %}null{% endif %},
+  "options": [
+    {%- assign first = true -%}
+    {%- for op in s.options -%}
+      {%- assign op_id = op.id | append: '' -%}
+      {%- if role_ids contains op_id -%}{%- continue -%}{%- endif -%}
+      {%- unless first -%},{%- endunless -%}{%- assign first = false -%}
+      {%- render 'ecolane-config-option', p: op -%}
+    {%- endfor -%}
+  ],
+  "tints": [
+    {%- assign first = true -%}
+    {%- for line in tint_lines -%}
+      {%- assign parts = line | split: '|' -%}
+      {%- if parts.size < 2 -%}{%- continue -%}{%- endif -%}
+      {%- unless first -%},{%- endunless -%}{%- assign first = false -%}
+      [{{ forloop.index0 | prepend: 't' | json }}, {{ parts[0] | strip | json }}, {{ parts[1] | strip | json }}]
+    {%- endfor -%}
+  ],
+  "cover": {{ s.cover_choice | json }},
+  "labels": { "structure": {{ s.structure_label | json }}, "panels": {{ s.panel_label | json }}, "options": {{ s.options_label | json }}, "note": {{ s.note | json }}, "priceNote": {{ s.price_note | json }}, "priceNoteMobile": {{ s.price_note_mobile | json }}, "cart": {{ s.cart_label | json }}, "cartError": {{ s.cart_error | json }} }
+}
+</script>
+<script src="{{ 'three.min.js' | asset_url }}" defer></script>
+<script src="{{ 'three-orbit-controls.js' | asset_url }}" defer></script>
+<script src="{{ 'ecolane-configurateur.js' | asset_url }}" defer></script>
+{% schema %}
+{
+  "name": "Ecolane · Configurateur",
+  "settings": [
+    {"type": "paragraph", "content": "Le prix de la structure vient des variantes « Surface » du produit affiché. Chaque option est un vrai produit Shopify : son prix se change dans sa fiche."},
+    {"type": "header", "content": "Dimensions (en centimètres)"},
+    {"type": "number", "id": "width_min", "label": "Largeur minimale", "default": 250},
+    {"type": "number", "id": "width_max", "label": "Largeur maximale", "default": 750},
+    {"type": "number", "id": "depth_min", "label": "Profondeur minimale", "default": 450},
+    {"type": "number", "id": "depth_max", "label": "Profondeur maximale", "default": 700},
+    {"type": "number", "id": "height_min", "label": "Hauteur libre minimale", "default": 220},
+    {"type": "number", "id": "height_max", "label": "Hauteur libre maximale", "default": 320},
+    {"type": "header", "content": "Panneaux solaires"},
+    {"type": "product", "id": "panel_product", "label": "Produit « panneau posé »"},
+    {"type": "number", "id": "panel_wc", "label": "Puissance d'un panneau (Wc)", "default": 500},
+    {"type": "number", "id": "panel_width", "label": "Largeur d'un panneau (cm)", "default": 113},
+    {"type": "number", "id": "panel_height", "label": "Longueur d'un panneau (cm)", "default": 209},
+    {"type": "number", "id": "panel_min", "label": "Nombre minimal de panneaux", "default": 2},
+    {"type": "header", "content": "Options reliées à la 3D"},
+    {"type": "product", "id": "gutter_product", "label": "Produit « gouttière »"},
+    {"type": "product", "id": "tint_product", "label": "Produit « teinte du bois »", "info": "Ajouté au panier dès qu'une teinte autre que la première est choisie."},
+    {"type": "textarea", "id": "tints", "label": "Teintes proposées", "info": "Une par ligne : Nom|#couleur. La première est la teinte comprise dans le prix.", "default": "Naturel|#c9a06b\nChêne doré|#b07a3e\nNoyer|#6e4a2e\nGris perle|#8f918d\nCarbone|#2f3336"},
+    {"type": "product", "id": "xl_product", "label": "Produit « grande hauteur »"},
+    {"type": "number", "id": "xl_from", "label": "Ajouté au-dessus de cette hauteur libre (cm)", "default": 260, "info": "Seuil à valider."},
+    {"type": "checkbox", "id": "cover_choice", "label": "Proposer le choix de la couverture (bac acier ou polycarbonate)", "default": false},
+    {"type": "header", "content": "Autres options"},
+    {"type": "product_list", "id": "options", "label": "Produits d'option", "limit": 8, "info": "Étiquette « au m2 » : prix × surface. Étiquette « au metre » : prix × mètres choisis. Sinon forfait."},
+    {"type": "header", "content": "Textes"},
+    {"type": "text", "id": "structure_label", "label": "Ligne de prix de la structure", "default": "Structure bois posée"},
+    {"type": "text", "id": "panel_label", "label": "Ligne de prix des panneaux", "default": "Panneaux solaires posés"},
+    {"type": "text", "id": "options_label", "label": "Titre des autres options", "default": "Options"},
+    {"type": "text", "id": "note", "label": "Note du récapitulatif", "default": "Un technicien valide votre configuration avant la pose."},
+    {"type": "text", "id": "price_note", "label": "Note sous le prix", "default": "Installation incluse, prix mis à jour à chaque choix"},
+    {"type": "text", "id": "price_note_mobile", "label": "Note sous le prix (téléphone)", "default": "Installation incluse"},
+    {"type": "text", "id": "cart_label", "label": "Bouton final", "default": "Ajouter au panier"},
+    {"type": "text", "id": "cart_error", "label": "Message si l'ajout au panier échoue", "default": "L'ajout au panier n'a pas abouti."},
+    {"type": "text", "id": "save_label", "label": "Bouton d'enregistrement", "default": "Enregistrer et quitter"}
+  ]
+}
+{% endschema %}

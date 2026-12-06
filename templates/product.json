@@ -168,6 +168,12 @@
             "show_warranty": true,
             "text_warranty": "Garantie décennale"
           }
+        },
+        "config_3d": {
+          "type": "liquid",
+          "settings": {
+            "liquid": "{% if product.tags contains 'sur mesure' %}<a class=\"eco-btn eco-btn--lime\" style=\"width:100%\" href=\"{{ product.url }}?view=configurateur\">Configurer en 3D</a>{% endif %}"
+          }
         }
       },
       "block_order": [
@@ -178,6 +184,7 @@
         "key_facts",
         "clim_advisor",
         "variant_picker",
+        "config_3d",
         "configurator",
         "clarte_price",
         "clarte_installation",

@@ -1,0 +1,15 @@
+{%- comment -%} Données d'un produit d'option pour le configurateur : prix lu dans Shopify, unité lue dans les étiquettes (« au m2 », « au metre », sinon forfait). {%- endcomment -%}
+{%- liquid
+  assign ov = p.selected_or_first_available_variant
+  assign unit = 'forfait'
+  for tag in p.tags
+    assign tag_down = tag | downcase | strip
+    if tag_down == 'au m2' or tag_down == 'au m²'
+      assign unit = 'm2'
+    endif
+    if tag_down == 'au metre' or tag_down == 'au mètre'
+      assign unit = 'm'
+    endif
+  endfor
+-%}
+{ "id": {{ ov.id }}, "title": {{ p.title | json }}, "price": {{ ov.price }}, "unit": {{ unit | json }}, "hint": {{ p.description | strip_html | strip | truncate: 90 | json }} }

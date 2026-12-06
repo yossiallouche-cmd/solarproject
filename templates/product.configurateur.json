@@ -1,0 +1,21 @@
+{
+  "layout": "theme.configurateur",
+  "sections": {
+    "main": {
+      "type": "ecolane-configurateur",
+      "settings": {
+        "panel_product": "panneau-solaire-carport",
+        "gutter_product": "option-carport-gouttiere",
+        "tint_product": "option-carport-lasure",
+        "xl_product": "option-carport-hauteur-xl",
+        "options": [
+          "option-carport-bois-classe-3",
+          "option-carport-tranchee-raccordement"
+        ]
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
