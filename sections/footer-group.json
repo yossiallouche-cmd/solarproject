@@ -8,17 +8,17 @@
         "text": {
           "type": "text",
           "settings": {
-            "title": "Clarté",
-            "content": "<p>Le solaire, le chauffage et la clim au prix affiché, pose comprise. Un technicien vous appelle sous 48 h, on installe sous 14 jours. Et si vous préférez un conseiller ou un devis, il suffit de demander.</p><p>* Pose sous 72 h : avec l’option pose express (99 €), sous réserve de renoncer à votre droit de rétractation.</p>",
+            "title": "Ecolane",
+            "content": "<p>Climatisation, pompes à chaleur, solaire et batteries, carports, pergolas : l’équipement et sa pose, au prix affiché.</p><p>Sans devis, sans négociation, sans rendez-vous commercial obligatoire.</p>",
             "enable_follow_on_shop": false
           }
         },
         "links": {
           "type": "links",
           "settings": {
-            "menu": "main-menu",
+            "menu": "menu-ecolane",
             "show_menu_title": true,
-            "menu_title": "Nos solutions"
+            "menu_title": "Nos univers"
           }
         },
         "links2": {
