@@ -1214,7 +1214,7 @@
         "type": "text",
         "id": "eco_spec_json",
         "label": "Champ provisoire des caractéristiques",
-        "info": "Clé d'un métachamp produit de type JSON (espace « custom ») lu quand le métachamp d'une caractéristique n'existe pas encore. À vider une fois les métachamps typés créés."
+        "info": "Clé d'un métachamp produit de type texte multiligne (espace « custom »), une ligne « clé=valeur » par caractéristique. Il est lu quand le métachamp propre à une caractéristique n'existe pas encore. À vider une fois ces métachamps créés."
       }
     ]
   }

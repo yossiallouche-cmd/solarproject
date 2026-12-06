@@ -53,7 +53,7 @@
     "eco_univers_views": "climatisation,pompes-a-chaleur,panneaux-solaires,pergolas-solaires",
     "eco_badge_tag": "pose incluse",
     "eco_gallery_tag": "bioclimatique",
-    "eco_spec_json": "prix_pose"
+    "eco_spec_json": "fiche_technique"
   },
   "installed_preset_name": "Impact",
   "presets": {

@@ -1,12 +1,26 @@
 {%- comment -%}
-  Valeur d'une caractéristique produit. Lit le métachamp custom.<clé> ; à défaut, la même clé dans le champ JSON
-  provisoire désigné dans les réglages du thème. Rend une chaîne vide si rien n'est renseigné (ou « false »).
+  Valeur d'une caractéristique produit. Lit le métachamp custom.<clé> ; à défaut, la ligne « clé=valeur » du champ
+  texte provisoire désigné dans les réglages du thème. Rend une chaîne vide si rien n'est renseigné.
+  Une case cochée rend « oui ».
   * product, key
 {%- endcomment -%}
 {%- liquid
   assign v = product.metafields.custom[key].value
   if v == blank and settings.eco_spec_json != blank
-    assign v = product.metafields.custom[settings.eco_spec_json].value[key]
+    assign sheet = product.metafields.custom[settings.eco_spec_json].value
+    if sheet != blank
+      assign needle = key | append: '='
+      assign needle_size = needle | size
+      assign rows = sheet | newline_to_br | split: '<br />'
+      for row in rows
+        assign r = row | strip
+        assign head = r | slice: 0, needle_size
+        if head == needle
+          assign v = r | remove_first: needle | strip
+          break
+        endif
+      endfor
+    endif
   endif
   if v == true
     echo 'oui'
