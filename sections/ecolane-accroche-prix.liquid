@@ -1,0 +1,230 @@
+{%- comment -%}
+  Accroche d'univers avec prix d'appel : prix avant aides, prix payé, conditions accessibles sans charger l'écran.
+  Tout se règle dans l'éditeur. Dans le titre, [prix] est remplacé par le prix d'appel.
+{%- endcomment -%}
+{%- liquid
+  assign o_after = section.settings.after_price | escape
+  assign o_em = '<em>' | append: o_after | append: '</em>'
+  assign o_title = section.settings.title | escape | newline_to_br | replace: '[prix]', o_em
+-%}
+<div class="eco eco-hero eco-ohero" {% if section.settings.transparent_header %}allow-transparent-header{% endif %} style="--eco-veil: {{ section.settings.veil | divided_by: 100.0 }}">
+  {%- render 'ecolane-image', image: section.settings.image, fallback: section.settings.fallback, label: section.settings.tmp_label, alt: '', sizes: '100vw', loading: 'eager' -%}
+  <div class="eco-hero__veil"></div>
+  <div class="eco-w eco-hero__in">
+    <div class="eco-ohero__txt">
+      {%- if section.settings.kicker != blank -%}<p class="eco-k">{{ section.settings.kicker | escape }}</p>{%- endif -%}
+      <h1 class="eco-t">{{ o_title }}</h1>
+      {%- if section.settings.text != blank -%}<p>{{ section.settings.text | escape }}</p>{%- endif -%}
+    </div>
+    <div class="eco-ohero__buy">
+      {%- if section.settings.after_price != blank -%}
+        <div class="eco-ohero__plate">
+          <div class="eco-ohero__row">
+            {%- if section.settings.before_price != blank -%}
+              <div class="eco-ohero__before">
+                <span class="eco-ohero__l">{{ section.settings.before_label | escape }}</span>
+                {%- if section.settings.strike -%}<s class="eco-t">{{ section.settings.before_price | escape }}</s>{%- else -%}<span class="eco-t">{{ section.settings.before_price | escape }}</span>{%- endif -%}
+              </div>
+              <svg class="eco-ohero__arrow" aria-hidden="true" viewBox="0 0 28 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 8h25M19 1l7 7-7 7"/></svg>
+            {%- endif -%}
+            <div class="eco-ohero__after">
+              <span class="eco-ohero__l">{{ section.settings.after_label | escape }}</span>
+              <span class="eco-t">{{ o_after }}</span>
+            </div>
+          </div>
+          {%- if section.settings.price_note != blank -%}<small>{{ section.settings.price_note | escape }}</small>{%- endif -%}
+        </div>
+      {%- endif -%}
+      {%- if section.settings.prov != blank -%}<span class="eco-flag">{{ section.settings.prov | escape }}</span>{%- endif -%}
+      <div class="eco-btns">
+        {%- if section.settings.btn1 != blank -%}<a href="{{ section.settings.link1 }}" class="eco-btn eco-btn--lime">{{ section.settings.btn1 | escape }}</a>{%- endif -%}
+        {%- if section.settings.btn2 != blank -%}<a href="{{ section.settings.link2 }}" class="eco-btn eco-btn--line">{{ section.settings.btn2 | escape }}</a>{%- endif -%}
+      </div>
+      {%- if section.settings.cond != blank -%}
+        <details class="eco-ohero__cond"><summary>{{ section.settings.cond_label | escape }}</summary><div>{{ section.settings.cond }}</div></details>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Ecolane · Prix d'appel",
+  "class": "shopify-section--ecolane",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Photo",
+      "info": "Vide : image temporaire avec son étiquette."
+    },
+    {
+      "type": "select",
+      "id": "fallback",
+      "label": "Image temporaire",
+      "default": "ecolane-tmp-pac.jpg",
+      "options": [
+        {
+          "value": "ecolane-tmp-clim.jpg",
+          "label": "Climatisation"
+        },
+        {
+          "value": "ecolane-tmp-pac.jpg",
+          "label": "Pompe à chaleur"
+        },
+        {
+          "value": "ecolane-tmp-solaire.jpg",
+          "label": "Solaire"
+        },
+        {
+          "value": "ecolane-tmp-carport.jpg",
+          "label": "Carport"
+        },
+        {
+          "value": "ecolane-tmp-pergola.jpg",
+          "label": "Pergola"
+        },
+        {
+          "value": "ecolane-tmp-maison.jpg",
+          "label": "Maison"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "tmp_label",
+      "label": "Étiquette de l'image temporaire",
+      "default": "Photo temporaire"
+    },
+    {
+      "type": "range",
+      "id": "veil",
+      "label": "Voile sombre sur la photo",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "default": 55
+    },
+    {
+      "type": "checkbox",
+      "id": "transparent_header",
+      "label": "Menu posé sur la photo",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Surtitre",
+      "default": "Pompes à chaleur"
+    },
+    {
+      "type": "textarea",
+      "id": "title",
+      "label": "Titre",
+      "info": "[prix] affiche le prix d'appel saisi plus bas.",
+      "default": "Votre pompe à chaleur à partir de [prix], installation comprise."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Texte"
+    },
+    {
+      "type": "header",
+      "content": "Prix d'appel"
+    },
+    {
+      "type": "text",
+      "id": "before_label",
+      "label": "Libellé du prix de départ",
+      "default": "Prix avant aides"
+    },
+    {
+      "type": "text",
+      "id": "before_price",
+      "label": "Prix de départ",
+      "info": "Vide : seul le prix d'appel est affiché.",
+      "default": "16 000 €"
+    },
+    {
+      "type": "checkbox",
+      "id": "strike",
+      "label": "Barrer le prix de départ",
+      "info": "À n'activer qu'après validation juridique : une prime n'est pas une réduction de prix.",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "after_label",
+      "label": "Libellé du prix d'appel",
+      "default": "Votre prix, à partir de"
+    },
+    {
+      "type": "text",
+      "id": "after_price",
+      "label": "Prix d'appel",
+      "default": "990 €"
+    },
+    {
+      "type": "text",
+      "id": "price_note",
+      "label": "Précision sous le prix",
+      "default": "TTC, installation comprise, selon éligibilité"
+    },
+    {
+      "type": "text",
+      "id": "prov",
+      "label": "Mention provisoire",
+      "info": "Affichée tant que l'offre n'est pas validée. Vide : masquée.",
+      "default": "Exemple chiffré, offre non commercialisée"
+    },
+    {
+      "type": "header",
+      "content": "Boutons"
+    },
+    {
+      "type": "text",
+      "id": "btn1",
+      "label": "Bouton principal",
+      "default": "Découvrir mon prix en 60 secondes"
+    },
+    {
+      "type": "url",
+      "id": "link1",
+      "label": "Lien du bouton principal"
+    },
+    {
+      "type": "text",
+      "id": "btn2",
+      "label": "Bouton secondaire",
+      "default": "Voir toutes les pompes à chaleur"
+    },
+    {
+      "type": "url",
+      "id": "link2",
+      "label": "Lien du bouton secondaire"
+    },
+    {
+      "type": "header",
+      "content": "Conditions de l'offre"
+    },
+    {
+      "type": "text",
+      "id": "cond_label",
+      "label": "Libellé du lien",
+      "default": "Conditions de l'offre"
+    },
+    {
+      "type": "richtext",
+      "id": "cond",
+      "label": "Conditions",
+      "info": "Dépliées au clic, sous les boutons."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Ecolane · Prix d'appel"
+    }
+  ]
+}
+{% endschema %}

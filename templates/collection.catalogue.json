@@ -1,0 +1,26 @@
+{
+  "sections": {
+    "titre": {
+      "type": "ecolane-titre",
+      "settings": {
+        "kicker": "Catalogue",
+        "title": "",
+        "main": true,
+        "anchor": "catalogue"
+      }
+    },
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "eco_cards": true,
+        "products_per_row_desktop": 3,
+        "products_per_row_mobile": "1",
+        "filter_layout": "horizontal"
+      }
+    }
+  },
+  "order": [
+    "titre",
+    "main"
+  ]
+}

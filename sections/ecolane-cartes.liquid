@@ -1,0 +1,241 @@
+{%- liquid
+  assign s_class = 'eco-sec--lg'
+  if section.settings.background == 'brume'
+    assign s_class = 'eco-brume eco-band'
+  elsif section.settings.background == 'dark'
+    assign s_class = 'eco-dark eco-band'
+  endif
+  if section.settings.flush and section.settings.background != 'clair'
+    assign s_class = s_class | append: ' eco-band--flush'
+  endif
+-%}
+<section class="eco {{ s_class }}" {% if section.settings.anchor != blank %}id="{{ section.settings.anchor | handleize }}"{% endif %}>
+  <div class="eco-w eco-stack">
+    <div class="eco-head">
+      {%- if section.settings.kicker != blank -%}<p class="eco-k">{{ section.settings.kicker | escape }}</p>{%- endif -%}
+      {%- if section.settings.title != blank -%}<h2 class="eco-t eco-h2">{{ section.settings.title | escape }}</h2>{%- endif -%}
+      {%- if section.settings.text != blank -%}<p>{{ section.settings.text | escape }}</p>{%- endif -%}
+    </div>
+    <div class="eco-tiles">
+      {%- for block in section.blocks -%}
+        {%- if block.settings.link != blank -%}<a href="{{ block.settings.link }}" class="eco-tile" {{ block.shopify_attributes }}>{%- else -%}<div class="eco-tile" {{ block.shopify_attributes }}>{%- endif -%}
+          <span class="eco-tile__ic">{%- render 'ecolane-picto', icon: block.settings.icon -%}</span>
+          <span class="eco-tile__body">
+            <span class="eco-t">{{ block.settings.title | escape }}</span>
+            {%- if block.settings.text != blank -%}<span class="eco-tile__p">{{ block.settings.text | escape }}</span>{%- endif -%}
+            {%- if block.settings.tag != blank -%}<span class="eco-flag">{{ block.settings.tag | escape }}</span>{%- endif -%}
+            {%- if block.settings.link != blank and block.settings.link_label != blank -%}<span class="eco-tile__more">{{ block.settings.link_label | escape }}</span>{%- endif -%}
+          </span>
+        {%- if block.settings.link != blank -%}</a>{%- else -%}</div>{%- endif -%}
+      {%- endfor -%}
+    </div>
+    {%- if section.settings.note != blank -%}<p class="eco-note">{{ section.settings.note | escape }}</p>{%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Ecolane · Cartes",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Surtitre",
+      "default": "Notre offre"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Titre",
+      "default": "Vous achetez une pompe à chaleur. Nous gérons le reste."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Texte"
+    },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Fond",
+      "default": "clair",
+      "options": [
+        {
+          "value": "clair",
+          "label": "Fond clair de la page"
+        },
+        {
+          "value": "brume",
+          "label": "Bande brume"
+        },
+        {
+          "value": "dark",
+          "label": "Bande bleu pétrole"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "flush",
+      "label": "Coller à la section précédente",
+      "info": "Pour enchaîner deux bandes de couleur sans espace.",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Ancre",
+      "info": "Nom court pour pointer un bouton vers cette section, par exemple « mon-prix » pour le lien #mon-prix."
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Note sous les cartes"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "carte",
+      "name": "Carte",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Pictogramme",
+          "default": "prix",
+          "options": [
+            {
+              "value": "prix",
+              "label": "Étiquette de prix"
+            },
+            {
+              "value": "pose",
+              "label": "Outil de pose"
+            },
+            {
+              "value": "commande",
+              "label": "Panier"
+            },
+            {
+              "value": "egalite",
+              "label": "Balance"
+            },
+            {
+              "value": "reseau",
+              "label": "Repère de carte"
+            },
+            {
+              "value": "validation",
+              "label": "Bouclier validé"
+            },
+            {
+              "value": "paiement",
+              "label": "Carte bancaire"
+            },
+            {
+              "value": "assistance",
+              "label": "Assistance"
+            },
+            {
+              "value": "euro",
+              "label": "Euro"
+            },
+            {
+              "value": "dossier",
+              "label": "Dossier"
+            },
+            {
+              "value": "etoile",
+              "label": "Étoile"
+            },
+            {
+              "value": "maison",
+              "label": "Maison"
+            },
+            {
+              "value": "calendrier",
+              "label": "Calendrier"
+            },
+            {
+              "value": "horloge",
+              "label": "Chronomètre"
+            },
+            {
+              "value": "thermo",
+              "label": "Thermomètre"
+            },
+            {
+              "value": "vent",
+              "label": "Air"
+            },
+            {
+              "value": "eau",
+              "label": "Goutte d'eau"
+            },
+            {
+              "value": "sol",
+              "label": "Sol, géothermie"
+            },
+            {
+              "value": "radiateur",
+              "label": "Radiateur"
+            },
+            {
+              "value": "structure",
+              "label": "Structure"
+            },
+            {
+              "value": "wifi",
+              "label": "Connexion"
+            },
+            {
+              "value": "son",
+              "label": "Niveau sonore"
+            },
+            {
+              "value": "garantie",
+              "label": "Garantie"
+            },
+            {
+              "value": "moteur",
+              "label": "Réglage"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Titre",
+          "default": "Titre"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Texte"
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Mention provisoire",
+          "info": "Par exemple « À valider ». Vide : masquée."
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Libellé du lien"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Lien"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Ecolane · Cartes"
+    }
+  ]
+}
+{% endschema %}

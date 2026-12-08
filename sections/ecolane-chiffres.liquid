@@ -1,0 +1,130 @@
+{%- liquid
+  assign s_class = 'eco-sec--lg'
+  if section.settings.background == 'brume'
+    assign s_class = 'eco-brume eco-band'
+  elsif section.settings.background == 'dark'
+    assign s_class = 'eco-dark eco-band'
+  endif
+  if section.settings.flush and section.settings.background != 'clair'
+    assign s_class = s_class | append: ' eco-band--flush'
+  endif
+-%}
+<section class="eco {{ s_class }} eco-stats-sec" {% if section.settings.anchor != blank %}id="{{ section.settings.anchor | handleize }}"{% endif %}>
+  <div class="eco-w eco-stack">
+    <div class="eco-head">
+      {%- if section.settings.kicker != blank -%}<p class="eco-k">{{ section.settings.kicker | escape }}</p>{%- endif -%}
+      {%- if section.settings.title != blank -%}<h2 class="eco-t eco-h2">{{ section.settings.title | escape }}</h2>{%- endif -%}
+      {%- if section.settings.text != blank -%}<p>{{ section.settings.text | escape }}</p>{%- endif -%}
+    </div>
+    <div class="eco-stats">
+      {%- for block in section.blocks -%}
+        <div class="eco-stat" {{ block.shopify_attributes }}>
+          <span class="eco-t">{{ block.settings.value | escape }}</span>
+          <strong>{{ block.settings.label | escape }}</strong>
+          {%- if block.settings.note != blank -%}<small>{{ block.settings.note | escape }}</small>{%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+    {%- if section.settings.prov != blank -%}<span class="eco-flag">{{ section.settings.prov | escape }}</span>{%- endif -%}
+    {%- if section.settings.note != blank -%}<p class="eco-note">{{ section.settings.note | escape }}</p>{%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Ecolane · Chiffres",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Surtitre",
+      "default": "Vos économies"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Titre",
+      "default": "Moins d'énergie pour la même chaleur."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Texte"
+    },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Fond",
+      "default": "dark",
+      "options": [
+        {
+          "value": "clair",
+          "label": "Fond clair de la page"
+        },
+        {
+          "value": "brume",
+          "label": "Bande brume"
+        },
+        {
+          "value": "dark",
+          "label": "Bande bleu pétrole"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "flush",
+      "label": "Coller à la section précédente",
+      "info": "Pour enchaîner deux bandes de couleur sans espace.",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Ancre",
+      "info": "Nom court pour pointer un bouton vers cette section, par exemple « mon-prix » pour le lien #mon-prix."
+    },
+    {
+      "type": "text",
+      "id": "prov",
+      "label": "Mention provisoire",
+      "info": "Vide : masquée."
+    },
+    {
+      "type": "textarea",
+      "id": "note",
+      "label": "Note et sources"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "chiffre",
+      "name": "Chiffre",
+      "settings": [
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Chiffre",
+          "default": "3 kWh"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Ce qu'il mesure",
+          "default": "de chaleur pour 1 kWh d'électricité"
+        },
+        {
+          "type": "text",
+          "id": "note",
+          "label": "Source ou précision"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Ecolane · Chiffres"
+    }
+  ]
+}
+{% endschema %}

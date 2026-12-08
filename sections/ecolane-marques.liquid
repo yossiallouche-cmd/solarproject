@@ -1,0 +1,152 @@
+{%- comment -%}
+  Marques de l'univers. Les marques présentes dans la collection s'affichent toutes seules ;
+  un bloc permet d'ajouter un logo, un texte ou de pointer vers la page de la marque.
+  Page de marque trouvée automatiquement si une collection porte l'identifiant « collection-marque » (ex. pompes-a-chaleur-atlantic).
+{%- endcomment -%}
+{%- liquid
+  assign src = section.settings.collection | default: collection
+  assign listed = '|'
+-%}
+<section class="eco eco-sec--lg" {% if section.settings.anchor != blank %}id="{{ section.settings.anchor | handleize }}"{% endif %}>
+  <div class="eco-w eco-stack">
+    <div class="eco-head">
+      {%- if section.settings.kicker != blank -%}<p class="eco-k">{{ section.settings.kicker | escape }}</p>{%- endif -%}
+      {%- if section.settings.title != blank -%}<h2 class="eco-t eco-h2">{{ section.settings.title | escape }}</h2>{%- endif -%}
+      {%- if section.settings.text != blank -%}<p>{{ section.settings.text | escape }}</p>{%- endif -%}
+    </div>
+    <div class="eco-brands">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign b_col = block.settings.collection
+          assign b_name = block.settings.name | default: b_col.title
+          assign b_url = block.settings.link | default: b_col.url
+          if b_url == blank and b_name != blank
+            assign b_url = b_name | url_for_vendor
+          endif
+          assign b_key = b_name | downcase | strip
+          assign listed = listed | append: b_key | append: '|'
+        -%}
+        <a href="{{ b_url }}" class="eco-brand" {{ block.shopify_attributes }}>
+          {%- if block.settings.logo != blank -%}{{ block.settings.logo | image_url: width: 320 | image_tag: alt: b_name, loading: 'lazy' }}{%- else -%}<span class="eco-t eco-brand__name">{{ b_name | escape }}</span>{%- endif -%}
+          <span class="eco-brand__meta"><span>{%- if block.settings.text != blank -%}{{ block.settings.text | escape }}{%- elsif b_col.products_count > 0 -%}{{ b_col.products_count }} {{ section.settings.count_label | escape }}{%- endif -%}</span><span aria-hidden="true">→</span></span>
+        </a>
+      {%- endfor -%}
+      {%- if section.settings.auto -%}
+        {%- for vendor in src.all_vendors -%}
+          {%- liquid
+            assign v_key = vendor | downcase | strip
+            assign v_probe = '|' | append: v_key | append: '|'
+            if listed contains v_probe
+              continue
+            endif
+            assign v_handle = src.handle | append: '-' | append: vendor | handleize
+            assign v_col = collections[v_handle]
+            assign v_url = vendor | url_for_vendor
+            if v_col.products_count > 0
+              assign v_url = v_col.url
+            endif
+          -%}
+          <a href="{{ v_url }}" class="eco-brand">
+            <span class="eco-t eco-brand__name">{{ vendor | escape }}</span>
+            <span class="eco-brand__meta"><span>{%- if v_col.products_count > 0 -%}{{ v_col.products_count }} {{ section.settings.count_label | escape }}{%- endif -%}</span><span aria-hidden="true">→</span></span>
+          </a>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+    {%- if section.settings.note != blank -%}<p class="eco-note">{{ section.settings.note | escape }}</p>{%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Ecolane · Marques",
+  "max_blocks": 24,
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Surtitre",
+      "default": "Les marques"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Titre",
+      "default": "Choisissez librement votre marque."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Texte"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection source",
+      "info": "Vide : la collection de la page."
+    },
+    {
+      "type": "checkbox",
+      "id": "auto",
+      "label": "Afficher toutes les marques de la collection",
+      "info": "Une nouvelle marque ajoutée au catalogue apparaît sans rien toucher ici.",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "count_label",
+      "label": "Mot après le nombre de modèles",
+      "default": "modèles"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Ancre",
+      "info": "Nom court pour pointer un bouton vers cette section, par exemple « mon-prix » pour le lien #mon-prix."
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Note"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "marque",
+      "name": "Marque",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Nom",
+          "info": "Identique au fournisseur du produit pour remplacer sa tuile automatique."
+        },
+        {
+          "type": "image_picker",
+          "id": "logo",
+          "label": "Logo"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Page de la marque"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Texte court"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Autre lien"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Ecolane · Marques"
+    }
+  ]
+}
+{% endschema %}

@@ -3,7 +3,8 @@
   <div class="eco-w">
     <div class="eco-head">
       {%- if section.settings.kicker != blank -%}<p class="eco-k">{{ section.settings.kicker | escape }}</p>{%- endif -%}
-      <h2 class="eco-t eco-h2">{{ section.settings.title | escape }}</h2>
+      {%- assign t_title = section.settings.title | default: collection.title | default: page.title -%}
+      {%- if section.settings.main -%}<h1 class="eco-t eco-h2">{{ t_title | escape }}</h1>{%- else -%}<h2 class="eco-t eco-h2">{{ t_title | escape }}</h2>{%- endif -%}
       {%- if section.settings.text != blank -%}<p class="eco-m">{{ section.settings.text | escape }}</p>{%- endif -%}
     </div>
   </div>
@@ -13,7 +14,8 @@
   "name": "Ecolane · Titre",
   "settings": [
     {"type": "text", "id": "kicker", "label": "Surtitre", "default": "La gamme"},
-    {"type": "text", "id": "title", "label": "Titre", "default": "Tous les modèles, au prix installé."},
+    {"type": "text", "id": "title", "label": "Titre", "info": "Vide : nom de la collection ou de la page.", "default": "Tous les modèles, au prix installé."},
+    {"type": "checkbox", "id": "main", "label": "Titre principal de la page", "info": "À cocher quand ce titre ouvre la page (catalogue).", "default": false},
     {"type": "textarea", "id": "text", "label": "Texte"},
     {"type": "text", "id": "anchor", "label": "Ancre", "info": "Nom court pour pointer un bouton vers ce titre, par exemple « gamme » pour le lien #gamme.", "default": "gamme"}
   ],

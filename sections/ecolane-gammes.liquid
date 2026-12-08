@@ -1,0 +1,200 @@
+{%- liquid
+  assign s_class = 'eco-sec--lg'
+  if section.settings.background == 'brume'
+    assign s_class = 'eco-brume eco-band'
+  elsif section.settings.background == 'dark'
+    assign s_class = 'eco-dark eco-band'
+  endif
+  if section.settings.flush and section.settings.background != 'clair'
+    assign s_class = s_class | append: ' eco-band--flush'
+  endif
+-%}
+<section class="eco {{ s_class }}" {% if section.settings.anchor != blank %}id="{{ section.settings.anchor | handleize }}"{% endif %}>
+  <div class="eco-w eco-stack">
+    <div class="eco-head">
+      {%- if section.settings.kicker != blank -%}<p class="eco-k">{{ section.settings.kicker | escape }}</p>{%- endif -%}
+      {%- if section.settings.title != blank -%}<h2 class="eco-t eco-h2">{{ section.settings.title | escape }}</h2>{%- endif -%}
+      {%- if section.settings.text != blank -%}<p>{{ section.settings.text | escape }}</p>{%- endif -%}
+    </div>
+    <div class="eco-ranges">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign r_col = block.settings.collection
+          assign r_price = block.settings.price_text
+          if r_price == blank and r_col.products_count > 0
+            assign r_min = 0
+            for product in r_col.products
+              if r_min == 0 or product.price_min < r_min
+                assign r_min = product.price_min
+              endif
+            endfor
+            if r_min > 0
+              assign r_money = r_min | money_without_trailing_zeros
+              assign r_price = section.settings.from_label | append: ' ' | append: r_money
+            endif
+          endif
+          assign r_url = block.settings.link | default: r_col.url
+          assign r_points = block.settings.points | newline_to_br | split: '<br />'
+          assign r_level = block.settings.level
+        -%}
+        <div class="eco-range{% if block.settings.highlight %} eco-range--on{% endif %}" {{ block.shopify_attributes }}>
+          <span class="eco-range__lvl" aria-hidden="true">{%- for i in (1..4) -%}<i{% if i <= r_level %} class="on"{% endif %}></i>{%- endfor -%}</span>
+          <span class="eco-t eco-range__name">{{ block.settings.name | default: r_col.title | escape }}</span>
+          {%- if block.settings.pill != blank -%}<span class="eco-inc">{{ block.settings.pill | escape }}</span>{%- endif -%}
+          {%- if block.settings.text != blank -%}<p>{{ block.settings.text | escape }}</p>{%- endif -%}
+          {%- if block.settings.points != blank -%}
+            <ul>{%- for point in r_points -%}{%- assign pt = point | strip -%}{%- if pt != blank -%}<li>{{ pt | escape }}</li>{%- endif -%}{%- endfor -%}</ul>
+          {%- endif -%}
+          <span class="eco-range__foot">
+            {%- if r_price != blank -%}<span class="eco-t eco-range__price">{{ r_price }}</span>{%- endif -%}
+            {%- if r_url != blank and block.settings.link_label != blank -%}<a href="{{ r_url }}" class="eco-btn {% if block.settings.highlight %}eco-btn--lime{% else %}eco-btn--dark{% endif %}">{{ block.settings.link_label | escape }}</a>{%- endif -%}
+          </span>
+        </div>
+      {%- endfor -%}
+    </div>
+    {%- if section.settings.note != blank -%}<p class="eco-note">{{ section.settings.note | escape }}</p>{%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Ecolane · Gammes",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Surtitre",
+      "default": "Les gammes"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Titre",
+      "default": "À chaque maison sa gamme."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Texte"
+    },
+    {
+      "type": "text",
+      "id": "from_label",
+      "label": "Mot avant le prix",
+      "default": "Dès"
+    },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Fond",
+      "default": "clair",
+      "options": [
+        {
+          "value": "clair",
+          "label": "Fond clair de la page"
+        },
+        {
+          "value": "brume",
+          "label": "Bande brume"
+        },
+        {
+          "value": "dark",
+          "label": "Bande bleu pétrole"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "flush",
+      "label": "Coller à la section précédente",
+      "info": "Pour enchaîner deux bandes de couleur sans espace.",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Ancre",
+      "info": "Nom court pour pointer un bouton vers cette section, par exemple « mon-prix » pour le lien #mon-prix."
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Note sous les gammes"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "gamme",
+      "name": "Gamme",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Nom",
+          "info": "Vide : nom de la collection."
+        },
+        {
+          "type": "range",
+          "id": "level",
+          "label": "Niveau",
+          "min": 1,
+          "max": 4,
+          "step": 1,
+          "default": 1
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection de la gamme",
+          "info": "Donne le lien et le prix le plus bas."
+        },
+        {
+          "type": "text",
+          "id": "pill",
+          "label": "Pastille",
+          "info": "Par exemple « Meilleur rapport qualité-prix »."
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Texte"
+        },
+        {
+          "type": "textarea",
+          "id": "points",
+          "label": "Points forts",
+          "info": "Un par ligne."
+        },
+        {
+          "type": "text",
+          "id": "price_text",
+          "label": "Prix (texte libre)",
+          "info": "Vide : prix le plus bas de la collection."
+        },
+        {
+          "type": "checkbox",
+          "id": "highlight",
+          "label": "Mettre en avant",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Bouton",
+          "default": "Voir la gamme"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Autre lien"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Ecolane · Gammes"
+    }
+  ]
+}
+{% endschema %}
