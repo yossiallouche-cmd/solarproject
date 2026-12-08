@@ -21,7 +21,7 @@
         {%- liquid
           assign r_col = block.settings.collection
           assign r_price = block.settings.price_text
-          if r_price == blank and r_col.products_count > 0
+          if r_price == blank and r_col.id != blank
             assign r_min = 0
             for product in r_col.products
               if r_min == 0 or product.price_min < r_min

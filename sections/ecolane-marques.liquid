@@ -28,7 +28,7 @@
         -%}
         <a href="{{ b_url }}" class="eco-brand" {{ block.shopify_attributes }}>
           {%- if block.settings.logo != blank -%}{{ block.settings.logo | image_url: width: 320 | image_tag: alt: b_name, loading: 'lazy' }}{%- else -%}<span class="eco-t eco-brand__name">{{ b_name | escape }}</span>{%- endif -%}
-          <span class="eco-brand__meta"><span>{%- if block.settings.text != blank -%}{{ block.settings.text | escape }}{%- elsif b_col.products_count > 0 -%}{{ b_col.products_count }} {{ section.settings.count_label | escape }}{%- endif -%}</span><span aria-hidden="true">→</span></span>
+          <span class="eco-brand__meta"><span>{%- if block.settings.text != blank -%}{{ block.settings.text | escape }}{%- elsif b_col.id != blank -%}{{ b_col.products_count }} {{ section.settings.count_label | escape }}{%- endif -%}</span><span aria-hidden="true">→</span></span>
         </a>
       {%- endfor -%}
       {%- if section.settings.auto -%}
@@ -42,13 +42,15 @@
             assign v_handle = src.handle | append: '-' | append: vendor | handleize
             assign v_col = collections[v_handle]
             assign v_url = vendor | url_for_vendor
-            if v_col.products_count > 0
+            assign v_count = ''
+            if v_col.id != blank
               assign v_url = v_col.url
+              assign v_count = v_col.products_count
             endif
           -%}
           <a href="{{ v_url }}" class="eco-brand">
             <span class="eco-t eco-brand__name">{{ vendor | escape }}</span>
-            <span class="eco-brand__meta"><span>{%- if v_col.products_count > 0 -%}{{ v_col.products_count }} {{ section.settings.count_label | escape }}{%- endif -%}</span><span aria-hidden="true">→</span></span>
+            <span class="eco-brand__meta"><span>{%- if v_count != blank -%}{{ v_count }} {{ section.settings.count_label | escape }}{%- endif -%}</span><span aria-hidden="true">→</span></span>
           </a>
         {%- endfor -%}
       {%- endif -%}
