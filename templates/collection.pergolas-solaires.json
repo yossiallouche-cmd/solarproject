@@ -1,105 +1,69 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "tete": {
       "type": "ecolane-univers-tete",
       "settings": {
         "fallback": "ecolane-tmp-pergola.jpg",
-        "text": "Vivre dehors, plus longtemps.",
+        "tmp_label": "Photo temporaire",
+        "veil": 50,
+        "transparent_header": true,
+        "kicker": "Univers",
         "title": "Pergolas",
+        "text": "Vivre dehors, plus longtemps.",
+        "price_mode": "auto",
+        "from_label": "Dès",
+        "price_text": "",
         "badge": "",
         "note": "Installation en option"
       }
-    },
-    "parcours": {
-      "type": "ecolane-parcours",
-      "settings": {
-        "title": "Commander un modèle, ou être conseillé.",
-        "a_kicker": "Achat direct",
-        "a_title": "Un modèle, un prix affiché.",
-        "a_text": "Chaque pergola bioclimatique affiche ses dimensions et son prix. L'installation par notre réseau est proposée en option, à prix fixe.",
-        "a_steps": "Choisir le modèle\nAvec ou sans installation\nCommander en ligne",
-        "a_btn": "Voir les pergolas",
-        "a_link": "#gamme",
-        "b_kicker": "Projet accompagné",
-        "b_title": "Un conseiller vous aide à choisir.",
-        "b_text": "Vous décrivez votre terrasse et vos envies. Un conseiller vous oriente vers le bon modèle.",
-        "b_steps": "Décrire votre terrasse\nConseil personnalisé\nCommande en ligne",
-        "b_btn": "Être rappelé",
-        "b_link": "/pages/contact"
-      },
-      "blocks": {
-        "b1": {
-          "type": "ligne",
-          "settings": {
-            "card": "a",
-            "label": "Adossée 3 × 4 m",
-            "product": "pergola-bioclimatique-adossee-howard-3-x-4-m-gris"
-          }
-        },
-        "b2": {
-          "type": "ligne",
-          "settings": {
-            "card": "a",
-            "label": "Autoportante 3 × 4 m",
-            "product": "pergola-bioclimatique-windsor-3-x-4-m-taupe"
-          }
-        },
-        "b3": {
-          "type": "ligne",
-          "settings": {
-            "card": "a",
-            "label": "Aluminium 3 × 5 m",
-            "product": "pergola-bioclimatique-autoportante-en-aluminium-kensington-3-x-5-m-gris"
-          }
-        },
-        "b4": {
-          "type": "ligne",
-          "settings": {
-            "card": "a",
-            "label": "Installation, en option",
-            "product": "installation-pergola-bioclimatique"
-          }
-        }
-      },
-      "block_order": [
-        "b1",
-        "b2",
-        "b3",
-        "b4"
-      ]
     },
     "gamme": {
       "type": "ecolane-titre",
       "settings": {
         "kicker": "La gamme",
         "title": "Des pergolas bioclimatiques pour chaque terrasse.",
+        "main": false,
+        "text": "",
         "anchor": "gamme"
       }
     },
     "main": {
       "type": "main-collection",
       "settings": {
-        "eco_cards": true,
-        "products_per_row_desktop": 3,
+        "products_per_page": 24,
         "products_per_row_mobile": "1",
-        "filter_layout": "horizontal"
+        "products_per_row_desktop": 3,
+        "filter_layout": "horizontal",
+        "show_sort_by": true,
+        "show_filters": true,
+        "show_filter_group_name": false,
+        "show_filter_values_count": true,
+        "open_first_filter_group": false,
+        "eco_cards": true,
+        "eco_badge": "Installation incluse",
+        "eco_from": "Dès"
       }
     },
     "comparatif": {
       "type": "ecolane-comparatif",
-      "settings": {
-        "title": "Manuelle ou motorisée ?",
-        "col_a": "Manuelle",
-        "col_b": "Motorisée",
-        "note": "Les caractéristiques de chaque modèle figurent sur sa fiche."
-      },
       "blocks": {
         "b1": {
           "type": "ligne",
           "settings": {
             "label": "Réglage des lames",
             "a": "À la manivelle",
-            "b": "Par moteur électrique"
+            "b": "Par moteur électrique",
+            "product_a": "",
+            "product_b": ""
           }
         },
         "b2": {
@@ -107,7 +71,9 @@
           "settings": {
             "label": "Éclairage LED",
             "a": "Selon le modèle",
-            "b": "Intégré"
+            "b": "Intégré",
+            "product_a": "",
+            "product_b": ""
           }
         },
         "b3": {
@@ -125,7 +91,9 @@
           "settings": {
             "label": "Installation",
             "a": "En option",
-            "b": "En option"
+            "b": "En option",
+            "product_a": "",
+            "product_b": ""
           }
         }
       },
@@ -134,22 +102,31 @@
         "b2",
         "b3",
         "b4"
-      ]
+      ],
+      "settings": {
+        "background": "brume",
+        "kicker": "Bien choisir",
+        "title": "Manuelle ou motorisée ?",
+        "col_a": "Manuelle",
+        "col_b": "Motorisée",
+        "from_label": "Dès",
+        "note": "Les caractéristiques de chaque modèle figurent sur sa fiche."
+      }
     },
     "chez_vous": {
       "type": "ecolane-chez-vous",
       "settings": {
         "layout": "univers",
-        "title": "Une terrasse couverte, près de chez vous."
+        "tmp_label": "Photo temporaire · pas une réalisation Ecolane",
+        "kicker": "Ecolane chez vous",
+        "title": "Une terrasse couverte, près de chez vous.",
+        "caption": "",
+        "btn": "",
+        "link": ""
       }
     },
     "questions": {
       "type": "ecolane-faq",
-      "settings": {
-        "background": "clair",
-        "kicker": "Questions",
-        "title": "Avant de vous lancer."
-      },
       "blocks": {
         "b1": {
           "type": "question",
@@ -177,7 +154,12 @@
         "b1",
         "b2",
         "b3"
-      ]
+      ],
+      "settings": {
+        "background": "clair",
+        "kicker": "Questions",
+        "title": "Avant de vous lancer."
+      }
     },
     "final": {
       "type": "ecolane-final",
@@ -190,7 +172,6 @@
   },
   "order": [
     "tete",
-    "parcours",
     "gamme",
     "main",
     "comparatif",
