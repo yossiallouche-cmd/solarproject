@@ -537,7 +537,7 @@ html.eco-px-open{overflow:hidden}
 .eco-px__chip{min-height:46px;padding:0 18px;border:1.5px solid var(--eco-line);border-radius:12px;background:#fff;color:var(--eco-pet);font:500 15px Inter,sans-serif;cursor:pointer}
 .eco-px__chip[aria-pressed="true"]{background:var(--eco-pet);border-color:var(--eco-pet);color:#fff}
 .eco-px__num{display:flex;align-items:center;gap:10px}
-.eco-px__num button{width:54px;height:54px;border:1.5px solid var(--eco-line);border-radius:12px;background:#fff;color:var(--eco-pet);font-size:24px;cursor:pointer}
+.eco-px__num button{display:inline-flex;align-items:center;justify-content:center;padding:0;line-height:1;width:54px;height:54px;border:1.5px solid var(--eco-line);border-radius:12px;background:#fff;color:var(--eco-pet);font-size:24px;cursor:pointer}
 .eco-px__num output{min-width:52px;text-align:center;font:500 28px "Inter Tight",Inter,sans-serif}
 .eco-px__unit{position:relative}
 .eco-px__unit input{padding-right:52px!important}
