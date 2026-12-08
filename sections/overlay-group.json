@@ -26,12 +26,77 @@
         "full_width": false,
         "show_article_category": true
       }
+    },
+    "ecolane-prix": {
+      "type": "ecolane-prix",
+      "blocks": {
+        "c1": {
+          "type": "chauffage",
+          "settings": {
+            "label": "Chaudière gaz",
+            "icon": "flamme",
+            "bonus": true
+          }
+        },
+        "c2": {
+          "type": "chauffage",
+          "settings": {
+            "label": "Chaudière fioul",
+            "icon": "eau",
+            "bonus": true
+          }
+        },
+        "c3": {
+          "type": "chauffage",
+          "settings": {
+            "label": "Chaudière charbon",
+            "icon": "charbon",
+            "bonus": true
+          }
+        },
+        "c4": {
+          "type": "chauffage",
+          "settings": {
+            "label": "Chauffage électrique",
+            "icon": "eclair",
+            "bonus": false
+          }
+        },
+        "c5": {
+          "type": "chauffage",
+          "settings": {
+            "label": "Pompe à chaleur",
+            "icon": "vent",
+            "bonus": false
+          }
+        },
+        "c6": {
+          "type": "chauffage",
+          "settings": {
+            "label": "Autre",
+            "icon": "autre",
+            "bonus": false
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6"
+      ],
+      "settings": {
+        "collection": "pompes-a-chaleur"
+      }
     }
   },
   "order": [
     "newsletter-popup",
     "privacy-banner",
     "cart-drawer",
-    "search-drawer"
+    "search-drawer",
+    "ecolane-prix"
   ]
 }

@@ -3,16 +3,17 @@
     "vitrine": {
       "type": "ecolane-vitrine",
       "settings": {
-        "kicker": "Pompes à chaleur",
-        "title": "Votre pompe à chaleur, installée.",
-        "price_prefix": "dès",
+        "layout": "cote",
+        "kicker": "",
+        "title": "Votre nouveau chauffage.\nAu juste prix.",
+        "price_prefix": "À partir de",
         "price": "990 €",
-        "line": "Installation comprise",
-        "before_label": "Prix avant aides :",
-        "before_price": "16 000 €",
-        "btn": "Découvrir mon prix en 60 secondes",
-        "link": "/collections/pompes-a-chaleur?view=catalogue",
-        "cond_label": "Selon éligibilité. Conditions de l'offre",
+        "line": "Installation comprise.",
+        "before_label": "",
+        "before_price": "16 000 € avant aides",
+        "btn": "Découvrir mon prix",
+        "link": "#mon-prix",
+        "cond_label": "Exemple de prix, selon éligibilité. Conditions",
         "cond": "<p>Exemple chiffré : cette offre n'est pas encore commercialisée.</p><p>Prix indicatif pour un foyer et une configuration éligibles, une fois déduite la prime liée aux certificats d'économies d'énergie. Son montant dépend de vos revenus, de la composition de votre foyer, de votre logement, du chauffage remplacé et du modèle choisi.</p><p>Votre prix personnalisé vous est indiqué avant toute commande. Il reste une estimation tant que votre dossier n'est pas validé.</p>",
         "show_photo": true,
         "product": "pac-air-eau-chappee-eria-s",
@@ -20,42 +21,14 @@
         "tmp_label": "Photo temporaire",
         "alt": "Pompe à chaleur installée devant une maison contemporaine",
         "focal": "center"
-      },
-      "blocks": {
-        "b1": {
-          "type": "atout",
-          "settings": {
-            "title": "Installation comprise",
-            "text": "Dans le prix affiché."
-          }
-        },
-        "b2": {
-          "type": "atout",
-          "settings": {
-            "title": "Dossier pris en charge",
-            "text": "Nous faisons les démarches."
-          }
-        },
-        "b3": {
-          "type": "atout",
-          "settings": {
-            "title": "Installateurs qualifiés",
-            "text": "Un réseau national de 100 équipes."
-          }
-        }
-      },
-      "block_order": [
-        "b1",
-        "b2",
-        "b3"
-      ]
+      }
     },
     "selections": {
       "type": "ecolane-selections",
       "settings": {
         "background": "clair",
         "kicker": "",
-        "title": "Les meilleures offres.",
+        "title": "Nos pompes à chaleur.",
         "link_label": "Tout voir",
         "link": "/collections/pompes-a-chaleur?view=catalogue",
         "count": 4,
@@ -86,7 +59,7 @@
           "type": "etape",
           "settings": {
             "title": "Découvrez votre prix",
-            "text": "Quelques questions, 60 secondes."
+            "text": "Quelques questions, moins d'une minute."
           }
         },
         "b2": {
@@ -113,8 +86,8 @@
     "marques": {
       "type": "ecolane-marques",
       "settings": {
-        "kicker": "Marques partenaires",
-        "title": "Choisissez librement votre marque.",
+        "kicker": "",
+        "title": "Votre marque, votre choix.",
         "style": "noms",
         "auto": true,
         "anchor": "marques"

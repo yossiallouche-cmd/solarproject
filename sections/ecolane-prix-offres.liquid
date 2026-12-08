@@ -1,0 +1,37 @@
+{%- comment -%}
+  Offres du parcours « Découvrir mon prix » : cartes du catalogue, rendues par Shopify et appelées par le parcours
+  (?section_id=ecolane-prix-offres). Les données utiles au calcul viennent des métachamps du produit : etas, type_pac, cee_eligible.
+{%- endcomment -%}
+{%- paginate collection.products by 50 -%}
+  <div data-eco-offres data-pages="{{ paginate.pages }}">
+    {%- for product in collection.products -%}
+      {%- capture o_etas -%}{%- render 'ecolane-spec', product: product, key: 'etas' -%}{%- endcapture -%}
+      {%- capture o_type -%}{%- render 'ecolane-spec', product: product, key: 'type_pac' -%}{%- endcapture -%}
+      {%- capture o_cee -%}{%- render 'ecolane-spec', product: product, key: 'cee_eligible' -%}{%- endcapture -%}
+      {%- liquid
+        assign o_reco = false
+        for tag in product.tags
+          assign tg = tag | downcase | strip
+          if tg == 'recommandé' or tg == 'recommande'
+            assign o_reco = true
+          endif
+        endfor
+        assign o_alt = product.featured_media.alt | default: product.title
+      -%}
+      <a href="{{ product.url }}" class="eco-pcard eco-offer" data-price="{{ product.price_min }}" data-varies="{{ product.price_varies }}" data-vendor="{{ product.vendor | escape }}" data-etas="{{ o_etas | strip | escape }}" data-type="{{ o_type | strip | escape }}" data-cee="{{ o_cee | strip | escape }}"{% if o_reco %} data-reco{% endif %}>
+        <span class="eco-im">
+          {%- if product.featured_media -%}{{ product.featured_media | image_url: width: 800 | image_tag: widths: '300,400,600,800', sizes: '(max-width: 900px) 90vw, 400px', alt: o_alt, loading: 'lazy' }}{%- endif -%}
+        </span>
+        <span class="eco-pcard__in">
+          <span class="eco-k" data-o="marque">{{ product.vendor | escape }}</span>
+          <span class="eco-t eco-pcard__name">{{ product.title | escape }}</span>
+          <span class="eco-offer__price"><span class="eco-t" data-o="prix"></span><span data-o="avant"></span></span>
+          <span class="eco-offer__more" data-o="plus"></span>
+        </span>
+      </a>
+    {%- endfor -%}
+  </div>
+{%- endpaginate -%}
+{% schema %}
+{"name": "Ecolane · Offres prix"}
+{% endschema %}

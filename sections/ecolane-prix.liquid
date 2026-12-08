@@ -1,0 +1,752 @@
+{%- comment -%}
+  Parcours « Découvrir mon prix » : interface plein écran ouverte par tout lien pointant vers #mon-prix.
+  Les questions, les textes et les paramètres de calcul se règlent ici. Le calcul est une démonstration faite dans le navigateur ;
+  le prix qui fera foi avant paiement sera recalculé côté serveur avec le même moteur (assets/ecolane-cee.js).
+{%- endcomment -%}
+{%- liquid
+  assign px_col = section.settings.collection
+  assign s = section.settings
+-%}
+<dialog class="eco eco-px" data-eco-prix aria-labelledby="eco-px-t-adresse">
+  <div class="eco-px__bar">
+    <div class="eco-px__prog" aria-hidden="true"><i data-px-prog></i></div>
+    <button type="button" class="eco-px__back" data-px-back hidden>{{ s.l_retour | escape }}</button>
+    <span></span>
+    <button type="button" class="eco-px__close" data-px-close aria-label="{{ s.l_fermer | escape }}">×</button>
+  </div>
+  <div class="eco-px__body">
+    <div class="eco-px__main" data-px-main>
+
+      <section class="eco-px__step" data-px-step="adresse">
+        <h2 class="eco-t" id="eco-px-t-adresse" tabindex="-1">{{ s.t_adresse | escape }}</h2>
+        <div class="eco-px__field">
+          <input type="text" data-px-adresse autocomplete="off" inputmode="text" spellcheck="false" placeholder="{{ s.p_adresse | escape }}" aria-label="{{ s.t_adresse | escape }}">
+          <ul class="eco-px__sugg" data-px-sugg></ul>
+        </div>
+        <div class="eco-px__field" data-px-cp-zone hidden>
+          <label for="eco-px-cp">{{ s.l_cp | escape }}</label>
+          <div class="eco-px__row">
+            <input id="eco-px-cp" type="text" data-px-cp inputmode="numeric" maxlength="5" autocomplete="postal-code">
+            <button type="button" class="eco-btn eco-btn--dark" data-px-cp-ok>{{ s.l_continuer | escape }}</button>
+          </div>
+        </div>
+        <p class="eco-px__err" data-px-err="adresse" aria-live="polite"></p>
+        <button type="button" class="eco-px__link" data-px-cp-open>{{ s.l_cp_lien | escape }}</button>
+      </section>
+
+      <section class="eco-px__step" data-px-step="chauffage" hidden>
+        <h2 class="eco-t" tabindex="-1">{{ s.t_chauffage | escape }}</h2>
+        <div class="eco-px__opts">
+          {%- for block in section.blocks -%}
+            <button type="button" class="eco-px__opt" data-px-chauffage="{{ block.settings.label | handleize }}" data-bonus="{% if block.settings.bonus %}1{% else %}0{% endif %}" aria-pressed="false" {{ block.shopify_attributes }}>
+              {%- render 'ecolane-picto', icon: block.settings.icon -%}<span>{{ block.settings.label | escape }}</span>
+            </button>
+          {%- endfor -%}
+        </div>
+      </section>
+
+      <section class="eco-px__step" data-px-step="statut" hidden>
+        <h2 class="eco-t" tabindex="-1">{{ s.t_statut | escape }}</h2>
+        <div class="eco-px__opts eco-px__opts--1">
+          <button type="button" class="eco-px__opt" data-px-statut="occupant" aria-pressed="false"><span>{{ s.l_occupant | escape }}</span></button>
+          <button type="button" class="eco-px__opt" data-px-statut="bailleur" aria-pressed="false"><span>{{ s.l_bailleur | escape }}</span></button>
+          <button type="button" class="eco-px__opt" data-px-statut="locataire" aria-pressed="false"><span>{{ s.l_locataire | escape }}</span></button>
+        </div>
+      </section>
+
+      <section class="eco-px__step" data-px-step="logement" hidden>
+        <h2 class="eco-t" tabindex="-1">{{ s.t_logement | escape }}</h2>
+        <p class="eco-px__lead" data-px-logement-note hidden>{{ s.n_logement_demo | escape }}</p>
+        <div class="eco-px__field">
+          <span class="eco-px__legend">{{ s.l_type | escape }}</span>
+          <div class="eco-px__chips">
+            <button type="button" class="eco-px__chip" data-px-type="maison" aria-pressed="false">{{ s.l_maison | escape }}</button>
+            <button type="button" class="eco-px__chip" data-px-type="appartement" aria-pressed="false">{{ s.l_appartement | escape }}</button>
+          </div>
+        </div>
+        <div class="eco-px__field">
+          <label for="eco-px-surface">{{ s.l_surface | escape }}</label>
+          <div class="eco-px__unit"><input id="eco-px-surface" type="text" data-px-surface inputmode="numeric" maxlength="4" autocomplete="off"><span>m²</span></div>
+        </div>
+        <div class="eco-px__field">
+          <span class="eco-px__legend">{{ s.l_emetteurs | escape }}</span>
+          <div class="eco-px__chips">
+            <button type="button" class="eco-px__chip" data-px-emetteurs="radiateurs" aria-pressed="false">{{ s.l_radiateurs | escape }}</button>
+            <button type="button" class="eco-px__chip" data-px-emetteurs="plancher" aria-pressed="false">{{ s.l_plancher | escape }}</button>
+            <button type="button" class="eco-px__chip" data-px-emetteurs="mixte" aria-pressed="false">{{ s.l_mixte | escape }}</button>
+          </div>
+        </div>
+        <label class="eco-px__check"><input type="checkbox" data-px-principale checked><span>{{ s.l_principale | escape }}</span></label>
+        <label class="eco-px__check"><input type="checkbox" data-px-ancien checked><span>{{ s.l_ancien | escape }}</span></label>
+        <p class="eco-px__err" data-px-err="logement" aria-live="polite"></p>
+        <button type="button" class="eco-btn eco-btn--lime" data-px-logement-ok>{{ s.l_continuer | escape }}</button>
+      </section>
+
+      <section class="eco-px__step" data-px-step="foyer" hidden>
+        <h2 class="eco-t" tabindex="-1">{{ s.t_foyer | escape }}</h2>
+        <div class="eco-px__field">
+          <span class="eco-px__legend">{{ s.l_personnes | escape }}</span>
+          <div class="eco-px__num">
+            <button type="button" data-px-moins aria-label="{{ s.l_moins | escape }}">−</button>
+            <output data-px-personnes aria-live="polite">1</output>
+            <button type="button" data-px-plus aria-label="{{ s.l_plus | escape }}">+</button>
+          </div>
+        </div>
+        <div class="eco-px__field">
+          <label for="eco-px-rfr">{{ s.l_rfr | escape }}</label>
+          <div class="eco-px__unit"><input id="eco-px-rfr" type="text" data-px-rfr inputmode="numeric" maxlength="9" autocomplete="off"><span>€</span></div>
+          {%- if s.aide_rfr != blank -%}<details class="eco-px__help"><summary>{{ s.l_aide_rfr | escape }}</summary><div>{{ s.aide_rfr }}</div></details>{%- endif -%}
+        </div>
+        <p class="eco-px__lead">{{ s.n_foyer | escape }}</p>
+        <p class="eco-px__err" data-px-err="foyer" aria-live="polite"></p>
+        <button type="button" class="eco-btn eco-btn--lime" data-px-foyer-ok>{{ s.l_offres | escape }}</button>
+      </section>
+
+      <section class="eco-px__step eco-px__step--wide" data-px-step="offres" hidden>
+        <div class="eco-px__head">
+          <h2 class="eco-t" tabindex="-1">{{ s.t_offres | escape }}</h2>
+          <p class="eco-px__lead">{{ s.st_offres | escape }}</p>
+        </div>
+        <div class="eco-px__tools">
+          <div class="eco-px__chips" data-px-marques></div>
+          <label class="eco-px__sort"><span>{{ s.l_tri | escape }}</span>
+            <select data-px-tri>
+              <option value="reco">{{ s.l_tri_reco | escape }}</option>
+              <option value="asc">{{ s.l_tri_asc | escape }}</option>
+              <option value="desc">{{ s.l_tri_desc | escape }}</option>
+            </select>
+          </label>
+        </div>
+        <p class="eco-note" data-px-etat aria-live="polite"></p>
+        <div class="eco-px__grid" data-px-grille></div>
+        <div class="eco-px__foot">
+          <p class="eco-note" data-px-notes></p>
+          {%- if s.detail != blank -%}<details class="eco-px__help"><summary>{{ s.l_detail | escape }}</summary><div>{{ s.detail }}</div></details>{%- endif -%}
+          <button type="button" class="eco-px__link" data-px-modifier>{{ s.l_modifier | escape }}</button>
+        </div>
+      </section>
+    </div>
+    <div class="eco-im eco-px__side" aria-hidden="true">
+      {%- render 'ecolane-image', image: s.image, fallback: s.fallback, label: s.tmp_label, alt: '', sizes: '40vw' -%}
+    </div>
+  </div>
+  <script type="application/json" data-px-config>
+    {
+      "collection": {{ px_col.url | default: routes.all_products_collection_url | json }},
+      "geo": {{ s.geo_url | json }},
+      "regles": {{ s.regles | json }},
+      "taux": { "precarite": {{ s.taux_precarite | json }}, "classique": {{ s.taux_classique | json }} },
+      "part": {{ s.part | divided_by: 100.0 }},
+      "plancher": {{ s.plancher | default: 0 | json }},
+      "demo": {{ s.demo | json }},
+      "demo_etas": {{ s.demo_etas | default: 0 | json }},
+      "demo_logement": {{ s.demo_logement | json }},
+      "t": {
+        "adresse_err": {{ s.e_adresse | json }}, "zone_err": {{ s.e_zone | json }}, "cp_err": {{ s.e_cp | json }},
+        "logement_err": {{ s.e_logement | json }}, "foyer_err": {{ s.e_foyer | json }},
+        "chargement": {{ s.e_chargement | json }}, "offres_err": {{ s.e_offres | json }}, "vide": {{ s.e_vide | json }},
+        "des": {{ s.l_des | json }}, "avant": {{ s.l_avant | json }}, "ecart": {{ s.l_ecart | json }}, "reco": {{ s.l_reco | json }}, "toutes": {{ s.l_toutes | json }},
+        "n_demo": {{ s.n_demo | json }}, "n_estimation": {{ s.n_estimation | json }}, "n_locataire": {{ s.n_locataire | json }}, "n_bailleur": {{ s.n_bailleur | json }},
+        "n_sans_bonus": {{ s.n_sans_bonus | json }}, "n_non_eligible": {{ s.n_non_eligible | json }}
+      }
+    }
+  </script>
+</dialog>
+<script src="{{ 'ecolane-cee.js' | asset_url }}" defer></script>
+<script src="{{ 'ecolane-prix.js' | asset_url }}" defer></script>
+{% schema %}
+{
+  "name": "Ecolane · Parcours prix",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Catalogue proposé à la fin du parcours"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Photo sur le côté (ordinateur)"
+    },
+    {
+      "type": "select",
+      "id": "fallback",
+      "label": "Image temporaire",
+      "default": "ecolane-tmp-pac.jpg",
+      "options": [
+        {
+          "value": "ecolane-tmp-pac.jpg",
+          "label": "Intérieur"
+        },
+        {
+          "value": "ecolane-tmp-maison.jpg",
+          "label": "Maison"
+        },
+        {
+          "value": "ecolane-tmp-hero.jpg",
+          "label": "Maison de nuit"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "tmp_label",
+      "label": "Étiquette de l'image temporaire",
+      "default": "Photo temporaire"
+    },
+    {
+      "type": "header",
+      "content": "Écran 1 · Adresse"
+    },
+    {
+      "type": "text",
+      "id": "t_adresse",
+      "label": "Titre",
+      "default": "Où souhaitez-vous installer votre pompe à chaleur ?"
+    },
+    {
+      "type": "text",
+      "id": "p_adresse",
+      "label": "Texte d'aide du champ",
+      "default": "Votre adresse"
+    },
+    {
+      "type": "text",
+      "id": "l_cp_lien",
+      "label": "Lien de secours",
+      "default": "Je ne trouve pas mon adresse"
+    },
+    {
+      "type": "text",
+      "id": "l_cp",
+      "label": "Libellé du code postal",
+      "default": "Votre code postal"
+    },
+    {
+      "type": "text",
+      "id": "e_adresse",
+      "label": "Message si la recherche est indisponible",
+      "default": "La recherche d'adresse est indisponible. Indiquez votre code postal."
+    },
+    {
+      "type": "text",
+      "id": "e_cp",
+      "label": "Message si le code postal est incorrect",
+      "default": "Saisissez un code postal à cinq chiffres."
+    },
+    {
+      "type": "text",
+      "id": "e_zone",
+      "label": "Message hors zone",
+      "default": "Nous n'intervenons pas encore à cette adresse."
+    },
+    {
+      "type": "header",
+      "content": "Écran 2 · Chauffage actuel"
+    },
+    {
+      "type": "text",
+      "id": "t_chauffage",
+      "label": "Titre",
+      "default": "Comment chauffez-vous actuellement votre logement ?"
+    },
+    {
+      "type": "header",
+      "content": "Écran 3 · Statut"
+    },
+    {
+      "type": "text",
+      "id": "t_statut",
+      "label": "Titre",
+      "default": "Vous êtes…"
+    },
+    {
+      "type": "text",
+      "id": "l_occupant",
+      "label": "Choix 1",
+      "default": "Propriétaire occupant"
+    },
+    {
+      "type": "text",
+      "id": "l_bailleur",
+      "label": "Choix 2",
+      "default": "Propriétaire bailleur"
+    },
+    {
+      "type": "text",
+      "id": "l_locataire",
+      "label": "Choix 3",
+      "default": "Locataire"
+    },
+    {
+      "type": "header",
+      "content": "Précisions sur le logement (si les données manquent)"
+    },
+    {
+      "type": "text",
+      "id": "t_logement",
+      "label": "Titre",
+      "default": "Quelques précisions sur votre logement."
+    },
+    {
+      "type": "text",
+      "id": "l_type",
+      "label": "Type de logement",
+      "default": "Type de logement"
+    },
+    {
+      "type": "text",
+      "id": "l_maison",
+      "label": "Choix maison",
+      "default": "Maison"
+    },
+    {
+      "type": "text",
+      "id": "l_appartement",
+      "label": "Choix appartement",
+      "default": "Appartement"
+    },
+    {
+      "type": "text",
+      "id": "l_surface",
+      "label": "Surface",
+      "default": "Surface chauffée"
+    },
+    {
+      "type": "text",
+      "id": "l_emetteurs",
+      "label": "Émetteurs",
+      "default": "Chauffage par"
+    },
+    {
+      "type": "text",
+      "id": "l_radiateurs",
+      "label": "Choix radiateurs",
+      "default": "Radiateurs"
+    },
+    {
+      "type": "text",
+      "id": "l_plancher",
+      "label": "Choix plancher",
+      "default": "Plancher chauffant"
+    },
+    {
+      "type": "text",
+      "id": "l_mixte",
+      "label": "Choix mixte",
+      "default": "Les deux"
+    },
+    {
+      "type": "text",
+      "id": "l_principale",
+      "label": "Résidence principale",
+      "default": "C'est une résidence principale"
+    },
+    {
+      "type": "text",
+      "id": "l_ancien",
+      "label": "Ancienneté",
+      "default": "Le logement a plus de deux ans"
+    },
+    {
+      "type": "text",
+      "id": "e_logement",
+      "label": "Message si une réponse manque",
+      "default": "Indiquez le type de logement, sa surface et son mode de chauffage."
+    },
+    {
+      "type": "text",
+      "id": "n_logement_demo",
+      "label": "Mention des données de démonstration",
+      "default": "Données de démonstration, à confirmer."
+    },
+    {
+      "type": "header",
+      "content": "Écran 4 · Foyer"
+    },
+    {
+      "type": "text",
+      "id": "t_foyer",
+      "label": "Titre",
+      "default": "Personnalisons votre prix."
+    },
+    {
+      "type": "text",
+      "id": "l_personnes",
+      "label": "Nombre de personnes",
+      "default": "Nombre de personnes dans le logement"
+    },
+    {
+      "type": "text",
+      "id": "l_moins",
+      "label": "Bouton moins (lecteurs d'écran)",
+      "default": "Une personne de moins"
+    },
+    {
+      "type": "text",
+      "id": "l_plus",
+      "label": "Bouton plus (lecteurs d'écran)",
+      "default": "Une personne de plus"
+    },
+    {
+      "type": "text",
+      "id": "l_rfr",
+      "label": "Revenu fiscal",
+      "default": "Revenu fiscal de référence du foyer"
+    },
+    {
+      "type": "text",
+      "id": "l_aide_rfr",
+      "label": "Lien d'aide",
+      "default": "Où le trouver ?"
+    },
+    {
+      "type": "richtext",
+      "id": "aide_rfr",
+      "label": "Aide",
+      "default": "<p>Sur la première page de votre avis d'impôt sur le revenu, dans le cadre « Vos références ».</p><p>Plusieurs avis d'impôt dans le logement ? Additionnez leurs revenus fiscaux de référence.</p>"
+    },
+    {
+      "type": "textarea",
+      "id": "n_foyer",
+      "label": "Phrase rassurante",
+      "default": "Ces informations nous permettent de vous proposer le meilleur tarif auquel vous pouvez prétendre. Aucun justificatif n'est nécessaire à cette étape."
+    },
+    {
+      "type": "text",
+      "id": "e_foyer",
+      "label": "Message si le revenu manque",
+      "default": "Indiquez votre revenu fiscal de référence."
+    },
+    {
+      "type": "text",
+      "id": "l_offres",
+      "label": "Bouton",
+      "default": "Découvrir mes offres"
+    },
+    {
+      "type": "header",
+      "content": "Résultat · Offres"
+    },
+    {
+      "type": "text",
+      "id": "t_offres",
+      "label": "Titre",
+      "default": "Votre nouvelle pompe à chaleur vous attend."
+    },
+    {
+      "type": "text",
+      "id": "st_offres",
+      "label": "Sous-titre",
+      "default": "Découvrez notre sélection adaptée à votre logement. Installation comprise."
+    },
+    {
+      "type": "text",
+      "id": "l_des",
+      "label": "Mot avant un prix variable",
+      "default": "dès"
+    },
+    {
+      "type": "text",
+      "id": "l_avant",
+      "label": "Mot après le prix de départ",
+      "default": "avant aides"
+    },
+    {
+      "type": "text",
+      "id": "l_ecart",
+      "label": "Mot après l'écart de prix",
+      "default": "de plus"
+    },
+    {
+      "type": "text",
+      "id": "l_reco",
+      "label": "Mention de recommandation",
+      "default": "Recommandé"
+    },
+    {
+      "type": "text",
+      "id": "l_toutes",
+      "label": "Filtre toutes marques",
+      "default": "Toutes"
+    },
+    {
+      "type": "text",
+      "id": "l_tri",
+      "label": "Libellé du tri",
+      "default": "Trier"
+    },
+    {
+      "type": "text",
+      "id": "l_tri_reco",
+      "label": "Tri recommandé",
+      "default": "Recommandés"
+    },
+    {
+      "type": "text",
+      "id": "l_tri_asc",
+      "label": "Tri croissant",
+      "default": "Prix croissant"
+    },
+    {
+      "type": "text",
+      "id": "l_tri_desc",
+      "label": "Tri décroissant",
+      "default": "Prix décroissant"
+    },
+    {
+      "type": "textarea",
+      "id": "n_estimation",
+      "label": "Mention d'estimation",
+      "default": "Prix estimés, à confirmer après vérification de votre dossier et validation technique."
+    },
+    {
+      "type": "text",
+      "id": "n_locataire",
+      "label": "Mention locataire",
+      "default": "L'accord de votre propriétaire sera nécessaire."
+    },
+    {
+      "type": "text",
+      "id": "n_bailleur",
+      "label": "Mention bailleur",
+      "default": "Les conditions applicables aux logements loués seront vérifiées avec vous."
+    },
+    {
+      "type": "text",
+      "id": "n_sans_bonus",
+      "label": "Mention sans bonification",
+      "default": "Votre chauffage actuel n'ouvre pas droit à la prime renforcée : voici les prix auxquels vous pouvez prétendre."
+    },
+    {
+      "type": "text",
+      "id": "n_non_eligible",
+      "label": "Mention sans prime",
+      "default": "Votre logement n'ouvre pas droit à la prime : voici nos prix, installation comprise."
+    },
+    {
+      "type": "text",
+      "id": "l_detail",
+      "label": "Lien du détail",
+      "default": "Comment ce prix est-il calculé ?"
+    },
+    {
+      "type": "richtext",
+      "id": "detail",
+      "label": "Détail du calcul",
+      "default": "<p>Votre prix correspond au prix de la pompe à chaleur installée, diminué de la prime liée aux certificats d'économies d'énergie à laquelle votre situation ouvre droit. Nous montons le dossier : vous n'avez pas à avancer la prime une fois le financement confirmé.</p>"
+    },
+    {
+      "type": "text",
+      "id": "l_modifier",
+      "label": "Lien de modification",
+      "default": "Modifier ma situation"
+    },
+    {
+      "type": "text",
+      "id": "e_chargement",
+      "label": "Message de chargement",
+      "default": "Calcul de vos prix…"
+    },
+    {
+      "type": "text",
+      "id": "e_offres",
+      "label": "Message d'erreur",
+      "default": "Les offres ne peuvent pas être affichées pour le moment."
+    },
+    {
+      "type": "text",
+      "id": "e_vide",
+      "label": "Message si aucun produit",
+      "default": "Aucune pompe à chaleur n'est disponible pour le moment."
+    },
+    {
+      "type": "header",
+      "content": "Libellés communs"
+    },
+    {
+      "type": "text",
+      "id": "l_continuer",
+      "label": "Bouton continuer",
+      "default": "Continuer"
+    },
+    {
+      "type": "text",
+      "id": "l_retour",
+      "label": "Retour",
+      "default": "← Retour"
+    },
+    {
+      "type": "text",
+      "id": "l_fermer",
+      "label": "Fermer (lecteurs d'écran)",
+      "default": "Fermer"
+    },
+    {
+      "type": "header",
+      "content": "Paramètres de calcul"
+    },
+    {
+      "type": "paragraph",
+      "content": "Calcul de démonstration réalisé dans le navigateur. Avant toute vente, le prix sera recalculé et vérifié côté serveur."
+    },
+    {
+      "type": "checkbox",
+      "id": "demo",
+      "label": "Mode démonstration",
+      "info": "Applique une performance fictive aux produits dont la fiche n'est pas renseignée et affiche la mention ci-dessous.",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "n_demo",
+      "label": "Mention du mode démonstration",
+      "default": "Démonstration : barème en projet et données produits fictives. Ces prix ne sont pas des offres."
+    },
+    {
+      "type": "number",
+      "id": "demo_etas",
+      "label": "Performance fictive (ETAS, en %)",
+      "default": 140
+    },
+    {
+      "type": "select",
+      "id": "demo_logement",
+      "label": "Données logement simulées",
+      "default": "aucune",
+      "options": [
+        {
+          "value": "aucune",
+          "label": "Aucune donnée : questions posées au client"
+        },
+        {
+          "value": "maison",
+          "label": "Maison fictive de 110 m², à confirmer"
+        },
+        {
+          "value": "erreur",
+          "label": "Prestataire indisponible"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "regles",
+      "label": "Barème",
+      "default": "2027-projet",
+      "options": [
+        {
+          "value": "2027-projet",
+          "label": "Projet 2027 (simulation, non publié)"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "taux_precarite",
+      "label": "Valorisation précarité (€/MWhc)",
+      "default": "14"
+    },
+    {
+      "type": "text",
+      "id": "taux_classique",
+      "label": "Valorisation classique (€/MWhc)",
+      "default": "7,5"
+    },
+    {
+      "type": "range",
+      "id": "part",
+      "label": "Part de la prime affectée au client",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    },
+    {
+      "type": "number",
+      "id": "plancher",
+      "label": "Reste à charge minimal (€)",
+      "default": 990
+    },
+    {
+      "type": "text",
+      "id": "geo_url",
+      "label": "Service de recherche d'adresse",
+      "default": "https://data.geopf.fr/geocodage/search",
+      "info": "Service public de l'IGN (Base adresse nationale)."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "chauffage",
+      "name": "Chauffage actuel",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Libellé",
+          "default": "Chaudière gaz"
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Pictogramme",
+          "default": "flamme",
+          "options": [
+            {
+              "value": "flamme",
+              "label": "Flamme"
+            },
+            {
+              "value": "eau",
+              "label": "Goutte"
+            },
+            {
+              "value": "charbon",
+              "label": "Charbon"
+            },
+            {
+              "value": "eclair",
+              "label": "Éclair"
+            },
+            {
+              "value": "vent",
+              "label": "Ventilateur"
+            },
+            {
+              "value": "autre",
+              "label": "Trois points"
+            },
+            {
+              "value": "radiateur",
+              "label": "Radiateur"
+            },
+            {
+              "value": "thermo",
+              "label": "Thermomètre"
+            },
+            {
+              "value": "maison",
+              "label": "Maison"
+            }
+          ]
+        },
+        {
+          "type": "checkbox",
+          "id": "bonus",
+          "label": "Ouvre droit à la prime renforcée",
+          "info": "Remplacement d'une chaudière au gaz, au fioul ou au charbon.",
+          "default": true
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Ecolane · Parcours prix"
+    }
+  ]
+}
+{% endschema %}
