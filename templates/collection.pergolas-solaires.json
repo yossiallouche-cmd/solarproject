@@ -12,7 +12,7 @@
     "tete": {
       "type": "ecolane-univers-tete",
       "settings": {
-        "image": "shopify://shop_images/pergola-bioclimatique-155515_vue1.jpg",
+        "image": "shopify://shop_images/pergola-bioclimatique-145630_vue1.jpg",
         "fallback": "ecolane-tmp-pergola.jpg",
         "tmp_label": "Photo temporaire",
         "veil": 50,
