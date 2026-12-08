@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "type": "header",
   "name": "Header group",
@@ -40,14 +49,95 @@
         "cycle_speed": 4,
         "scrolling_speed": 10,
         "text_size": "text-xs",
-        "background": "#0E3B43",
+        "background": "#0e3b43",
         "background_gradient": "",
         "text_color": "#ffffff"
       }
     },
     "header": {
       "type": "header",
+      "blocks": {
+        "mm_solaire": {
+          "type": "mega_menu",
+          "settings": {
+            "menu_item": "Solaire",
+            "layout": "horizontal",
+            "submenu_style": "bold_text",
+            "image_1": "shopify://shop_images/clarte-hero-toiture-solaire.jpg",
+            "image_heading_1": "Kits solaires posés",
+            "image_link_1": "shopify://collections/panneaux-solaires",
+            "image_text_color_1": "#ffffff",
+            "image_2": "shopify://shop_images/pexels-photo-9800008.jpg",
+            "image_heading_2": "Carports solaires",
+            "image_link_2": "shopify://collections/carports-solaires",
+            "image_text_color_2": "#ffffff",
+            "image_heading_3": "",
+            "image_link_3": "",
+            "image_text_color_3": "#ffffff",
+            "product": "",
+            "product_card_background": "",
+            "product_card_text_color": "",
+            "promo_content_layout": "grid",
+            "stretch_promo": false,
+            "drawer_link_image": "hide"
+          }
+        },
+        "mm_clim": {
+          "type": "mega_menu",
+          "settings": {
+            "menu_item": "Chauffage & clim",
+            "layout": "horizontal",
+            "submenu_style": "bold_text",
+            "image_1": "shopify://shop_images/pexels-photo-38067323.jpg",
+            "image_heading_1": "Pompes à chaleur",
+            "image_link_1": "shopify://collections/pompes-a-chaleur",
+            "image_text_color_1": "#ffffff",
+            "image_heading_2": "",
+            "image_link_2": "",
+            "image_text_color_2": "#ffffff",
+            "image_heading_3": "",
+            "image_link_3": "",
+            "image_text_color_3": "#ffffff",
+            "product": "",
+            "product_card_background": "",
+            "product_card_text_color": "",
+            "promo_content_layout": "grid",
+            "stretch_promo": false,
+            "drawer_link_image": "hide"
+          }
+        },
+        "mega_menu_mWmzCa": {
+          "type": "mega_menu",
+          "settings": {
+            "menu_item": "",
+            "layout": "horizontal",
+            "submenu_style": "bold_heading",
+            "image_heading_1": "",
+            "image_link_1": "",
+            "image_text_color_1": "#ffffff",
+            "image_heading_2": "",
+            "image_link_2": "",
+            "image_text_color_2": "#ffffff",
+            "image_heading_3": "",
+            "image_link_3": "",
+            "image_text_color_3": "#ffffff",
+            "product": "",
+            "product_card_background": "",
+            "product_card_text_color": "",
+            "promo_content_layout": "grid",
+            "stretch_promo": false,
+            "drawer_link_image": "hide"
+          }
+        }
+      },
+      "block_order": [
+        "mm_solaire",
+        "mm_clim",
+        "mega_menu_mWmzCa"
+      ],
       "settings": {
+        "cta_label": "Configurer mon projet",
+        "cta_link": "/#eco-outils",
         "enable_sticky": true,
         "hide_on_scroll": false,
         "logo": "{{shop.brand.logo}}",
@@ -68,44 +158,8 @@
         "transparent_header_text_color": "#ffffff",
         "reduce_padding": false,
         "background_opacity": 100,
-        "background_blur_radius": 0,
-        "cta_label": "Configurer mon projet",
-        "cta_link": "/#eco-outils"
-      },
-      "blocks": {
-        "mm_solaire": {
-          "type": "mega_menu",
-          "settings": {
-            "menu_item": "Solaire",
-            "layout": "horizontal",
-            "submenu_style": "bold_text",
-            "image_1": "shopify://shop_images/clarte-hero-toiture-solaire.jpg",
-            "image_heading_1": "Kits solaires posés",
-            "image_link_1": "shopify://collections/panneaux-solaires",
-            "image_text_color_1": "#ffffff",
-            "image_2": "shopify://shop_images/pexels-photo-9800008.jpg",
-            "image_heading_2": "Carports solaires",
-            "image_link_2": "shopify://collections/carports-solaires",
-            "image_text_color_2": "#ffffff"
-          }
-        },
-        "mm_clim": {
-          "type": "mega_menu",
-          "settings": {
-            "menu_item": "Chauffage & clim",
-            "layout": "horizontal",
-            "submenu_style": "bold_text",
-            "image_1": "shopify://shop_images/pexels-photo-38067323.jpg",
-            "image_heading_1": "Pompes à chaleur",
-            "image_link_1": "shopify://collections/pompes-a-chaleur",
-            "image_text_color_1": "#ffffff"
-          }
-        }
-      },
-      "block_order": [
-        "mm_solaire",
-        "mm_clim"
-      ]
+        "background_blur_radius": 0
+      }
     }
   },
   "order": [
