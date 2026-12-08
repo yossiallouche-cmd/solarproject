@@ -1,0 +1,574 @@
+{
+  "sections": {
+    "accroche": {
+      "type": "ecolane-accroche-prix",
+      "settings": {
+        "fallback": "ecolane-tmp-pac.jpg",
+        "veil": 60,
+        "kicker": "Pompes à chaleur",
+        "title": "Votre pompe à chaleur à partir de [prix], installation comprise.",
+        "before_label": "Prix avant aides",
+        "before_price": "16 000 €",
+        "strike": false,
+        "after_label": "Votre prix, à partir de",
+        "after_price": "990 €",
+        "price_note": "TTC, installation comprise, selon éligibilité",
+        "prov": "Exemple chiffré, offre non commercialisée",
+        "btn1": "Découvrir mon prix en 60 secondes",
+        "link1": "#mon-prix",
+        "btn2": "Voir toutes les pompes à chaleur",
+        "link2": "/collections/pompes-a-chaleur?view=catalogue",
+        "cond_label": "Conditions de l'offre",
+        "cond": "<p>Prix indicatif pour un foyer et une configuration éligibles, une fois déduite la prime liée aux certificats d'économies d'énergie. Son montant dépend de vos revenus, de la composition de votre foyer, de votre logement, du chauffage remplacé et du modèle choisi.</p><p>Votre prix personnalisé vous est indiqué avant toute commande. Il reste une estimation tant que votre dossier n'est pas validé.</p>"
+      }
+    },
+    "reassurance": {
+      "type": "ecolane-reassurance",
+      "settings": {},
+      "blocks": {
+        "b1": {
+          "type": "item",
+          "settings": {
+            "icon": "pose",
+            "title": "Installation comprise",
+            "text": "Dans le prix affiché"
+          }
+        },
+        "b2": {
+          "type": "item",
+          "settings": {
+            "icon": "euro",
+            "title": "Aucune avance de la prime",
+            "text": "Une fois le financement confirmé"
+          }
+        },
+        "b3": {
+          "type": "item",
+          "settings": {
+            "icon": "dossier",
+            "title": "Dossier pris en charge",
+            "text": "Nous faisons les démarches"
+          }
+        },
+        "b4": {
+          "type": "item",
+          "settings": {
+            "icon": "etoile",
+            "title": "Votre marque, votre choix",
+            "text": "Plusieurs marques et gammes"
+          }
+        },
+        "b5": {
+          "type": "item",
+          "settings": {
+            "icon": "reseau",
+            "title": "100 équipes d'installation",
+            "text": "Partout en France"
+          }
+        },
+        "b6": {
+          "type": "item",
+          "settings": {
+            "icon": "paiement",
+            "title": "Paiement sécurisé",
+            "text": "Commande en ligne"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6"
+      ]
+    },
+    "offre": {
+      "type": "ecolane-cartes",
+      "settings": {
+        "kicker": "Notre offre",
+        "title": "Vous achetez une pompe à chaleur. Nous gérons le reste.",
+        "background": "clair"
+      },
+      "blocks": {
+        "b1": {
+          "type": "carte",
+          "settings": {
+            "icon": "prix",
+            "title": "Un prix, pas un devis",
+            "text": "Votre prix personnalisé s'affiche en ligne, installation comprise. À situation identique, il est le même pour tous."
+          }
+        },
+        "b2": {
+          "type": "carte",
+          "settings": {
+            "icon": "etoile",
+            "title": "Votre marque, votre choix",
+            "text": "Plusieurs marques, plusieurs gammes. Vous comparez les prix réellement payés et vous choisissez librement."
+          }
+        },
+        "b3": {
+          "type": "carte",
+          "settings": {
+            "icon": "dossier",
+            "title": "On s'occupe du dossier",
+            "text": "Démarches administratives, rendez-vous technique, pose : tout est pris en charge avec nos partenaires."
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    "mon_prix": {
+      "type": "ecolane-mon-prix",
+      "settings": {
+        "kicker": "Votre prix personnalisé",
+        "title": "Votre prix en 60 secondes.",
+        "text": "Quelques questions simples, et le prix de chaque pompe à chaleur s'adapte à votre situation.",
+        "btn": "Découvrir mon prix",
+        "note": "Sans e-mail ni téléphone. Aucun justificatif à cette étape.",
+        "soon": "Parcours en cours de développement",
+        "anchor": "mon-prix"
+      },
+      "blocks": {
+        "b1": {
+          "type": "etape",
+          "settings": {
+            "title": "Votre logement",
+            "text": "Adresse, statut, chauffage actuel."
+          }
+        },
+        "b2": {
+          "type": "etape",
+          "settings": {
+            "title": "Votre situation",
+            "text": "Revenu fiscal de référence, nombre de personnes du foyer."
+          }
+        },
+        "b3": {
+          "type": "etape",
+          "settings": {
+            "title": "Votre prix",
+            "text": "Pour chaque modèle, installation comprise."
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    "selections": {
+      "type": "ecolane-selections",
+      "settings": {
+        "kicker": "Sélection",
+        "title": "Nos meilleures offres du moment.",
+        "link_label": "Tout le catalogue",
+        "link": "/collections/pompes-a-chaleur?view=catalogue",
+        "count": 4,
+        "badge": "Installation comprise",
+        "from_label": "Dès"
+      },
+      "blocks": {
+        "b1": {
+          "type": "onglet",
+          "settings": {
+            "collection": "pompes-a-chaleur",
+            "title": "Toutes les pompes à chaleur"
+          }
+        }
+      },
+      "block_order": [
+        "b1"
+      ]
+    },
+    "marques": {
+      "type": "ecolane-marques",
+      "settings": {
+        "kicker": "Les marques",
+        "title": "Choisissez librement votre marque.",
+        "text": "Chaque marque ajoutée au catalogue apparaît ici, avec ses modèles.",
+        "auto": true,
+        "count_label": "modèles",
+        "anchor": "marques"
+      }
+    },
+    "gammes": {
+      "type": "ecolane-gammes",
+      "settings": {
+        "kicker": "Les gammes",
+        "title": "Quatre gammes, un même service.",
+        "text": "De la plus accessible à la plus performante : la pose et la prise en charge du dossier sont les mêmes.",
+        "background": "clair",
+        "anchor": "gammes",
+        "note": "Contenu des gammes à valider avec le catalogue définitif."
+      },
+      "blocks": {
+        "b1": {
+          "type": "gamme",
+          "settings": {
+            "name": "Essentiel",
+            "level": 1,
+            "pill": "Notre meilleur prix",
+            "text": "L'essentiel du chauffage, au prix le plus bas.",
+            "link_label": "Voir la gamme"
+          }
+        },
+        "b2": {
+          "type": "gamme",
+          "settings": {
+            "name": "Confort",
+            "level": 2,
+            "pill": "Meilleur rapport qualité-prix",
+            "text": "Plus de confort au quotidien, pour un écart de prix limité.",
+            "highlight": true,
+            "link_label": "Voir la gamme"
+          }
+        },
+        "b3": {
+          "type": "gamme",
+          "settings": {
+            "name": "Premium",
+            "level": 3,
+            "text": "Les marques de référence et leurs équipements.",
+            "link_label": "Voir la gamme"
+          }
+        },
+        "b4": {
+          "type": "gamme",
+          "settings": {
+            "name": "Haute performance",
+            "level": 4,
+            "text": "Les meilleurs rendements du catalogue.",
+            "link_label": "Voir la gamme"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ]
+    },
+    "technologies": {
+      "type": "ecolane-cartes",
+      "settings": {
+        "kicker": "Les technologies",
+        "title": "Quelle pompe à chaleur pour votre maison ?",
+        "background": "brume",
+        "anchor": "technologies"
+      },
+      "blocks": {
+        "b1": {
+          "type": "carte",
+          "settings": {
+            "icon": "vent",
+            "title": "Air/eau",
+            "text": "Capte la chaleur de l'air extérieur et la transmet à vos radiateurs ou à votre plancher chauffant. La plus courante en maison."
+          }
+        },
+        "b2": {
+          "type": "carte",
+          "settings": {
+            "icon": "sol",
+            "title": "Eau/eau, géothermie",
+            "text": "Capte la chaleur du sol ou d'une nappe. Un rendement stable toute l'année, avec des travaux de captage."
+          }
+        },
+        "b3": {
+          "type": "carte",
+          "settings": {
+            "icon": "structure",
+            "title": "Monobloc ou bibloc",
+            "text": "Monobloc : tout est dans l'unité extérieure. Bibloc : une unité dehors, un module dans la maison."
+          }
+        },
+        "b4": {
+          "type": "carte",
+          "settings": {
+            "icon": "thermo",
+            "title": "Haute température",
+            "text": "Pour conserver des radiateurs anciens, qui demandent une eau plus chaude."
+          }
+        },
+        "b5": {
+          "type": "carte",
+          "settings": {
+            "icon": "eau",
+            "title": "Avec eau chaude sanitaire",
+            "text": "Un ballon intégré ou associé : le chauffage et l'eau chaude avec un seul équipement."
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
+      ]
+    },
+    "economies": {
+      "type": "ecolane-chiffres",
+      "settings": {
+        "kicker": "Vos économies",
+        "title": "Moins d'énergie pour la même chaleur.",
+        "text": "Une pompe à chaleur puise l'essentiel de sa chaleur dans l'air extérieur. Vous ne payez que l'électricité qui la fait fonctionner.",
+        "background": "dark",
+        "flush": true,
+        "prov": "Chiffres et sources à valider",
+        "note": "Vos économies réelles dépendent de votre logement, de son isolation, de votre ancien chauffage et du prix des énergies."
+      },
+      "blocks": {
+        "b1": {
+          "type": "chiffre",
+          "settings": {
+            "value": "≈ 3 kWh",
+            "label": "de chaleur restitués pour 1 kWh d'électricité consommé",
+            "note": "Mesures de l'ADEME sur des logements équipés : de 2,6 à 3,2 selon la région."
+          }
+        },
+        "b2": {
+          "type": "chiffre",
+          "settings": {
+            "value": "2 en 1",
+            "label": "le chauffage et, selon le modèle, l'eau chaude dans un seul équipement",
+            "note": "À la place de la chaudière, sur le même circuit de radiateurs."
+          }
+        },
+        "b3": {
+          "type": "chiffre",
+          "settings": {
+            "value": "17 ans",
+            "label": "de durée de vie retenue par la fiche officielle",
+            "note": "Durée conventionnelle de la fiche CEE BAR-TH-171."
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    "etapes": {
+      "type": "ecolane-etapes",
+      "settings": {
+        "kicker": "Comment ça marche",
+        "title": "Choisissez. Commandez. On installe."
+      },
+      "blocks": {
+        "b1": {
+          "type": "etape",
+          "settings": {
+            "title": "Découvrez votre prix",
+            "text": "Quelques questions, sans donner vos coordonnées."
+          }
+        },
+        "b2": {
+          "type": "etape",
+          "settings": {
+            "title": "Choisissez votre pompe à chaleur",
+            "text": "Marque, gamme, modèle : le prix se met à jour."
+          }
+        },
+        "b3": {
+          "type": "etape",
+          "settings": {
+            "title": "Réservez votre rendez-vous technique",
+            "text": "Par téléphone, au créneau de votre choix."
+          }
+        },
+        "b4": {
+          "type": "etape",
+          "settings": {
+            "title": "Commandez en ligne",
+            "text": "Vous payez le prix affiché, rien de plus."
+          }
+        },
+        "b5": {
+          "type": "etape",
+          "settings": {
+            "title": "On installe",
+            "text": "Dossier, validation technique, pose : nous nous en occupons."
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
+      ]
+    },
+    "reseau": {
+      "type": "ecolane-reseau",
+      "settings": {
+        "kicker": "Notre réseau national",
+        "title": "100 équipes d'installation, partout en France.",
+        "text": "La pose est réalisée par les équipes de notre réseau partenaire, dans les zones couvertes."
+      }
+    },
+    "chez_vous": {
+      "type": "ecolane-chez-vous",
+      "settings": {
+        "layout": "univers",
+        "title": "Une maison bien chauffée, près de chez vous."
+      }
+    },
+    "garanties": {
+      "type": "ecolane-cartes",
+      "settings": {
+        "kicker": "En confiance",
+        "title": "Garanties et qualifications.",
+        "background": "clair",
+        "anchor": "garanties",
+        "note": "Chaque mention sera publiée avec son justificatif."
+      },
+      "blocks": {
+        "b1": {
+          "type": "carte",
+          "settings": {
+            "icon": "validation",
+            "title": "Installateurs qualifiés",
+            "text": "La pose est confiée à des professionnels titulaires des qualifications exigées pour ces travaux.",
+            "tag": "À valider"
+          }
+        },
+        "b2": {
+          "type": "carte",
+          "settings": {
+            "icon": "garantie",
+            "title": "Garantie fabricant",
+            "text": "Chaque modèle affiche la garantie de sa marque sur sa fiche.",
+            "tag": "À valider"
+          }
+        },
+        "b3": {
+          "type": "carte",
+          "settings": {
+            "icon": "dossier",
+            "title": "Assurance des travaux",
+            "text": "Les travaux sont couverts par les assurances obligatoires de l'entreprise qui les réalise.",
+            "tag": "À valider"
+          }
+        },
+        "b4": {
+          "type": "carte",
+          "settings": {
+            "icon": "assistance",
+            "title": "Service après-vente",
+            "text": "Un interlocuteur après la pose, pour la mise en route comme pour l'entretien.",
+            "tag": "À valider"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ]
+    },
+    "questions": {
+      "type": "ecolane-faq",
+      "settings": {
+        "background": "clair",
+        "kicker": "Questions",
+        "title": "Avant de vous lancer."
+      },
+      "blocks": {
+        "b1": {
+          "type": "question",
+          "settings": {
+            "question": "Comment le prix peut-il être aussi bas ?",
+            "answer": "<p>Le remplacement d'une chaudière par une pompe à chaleur ouvre droit à une prime liée aux certificats d'économies d'énergie. Nous montons le dossier avec notre partenaire et la prime vient directement en déduction de votre prix. Son montant dépend de votre situation : c'est pourquoi votre prix est personnalisé.</p>"
+          }
+        },
+        "b2": {
+          "type": "question",
+          "settings": {
+            "question": "Dois-je avancer le montant de la prime ?",
+            "answer": "<p>Non, dès lors que le financement de votre dossier est confirmé : la prime est réglée directement à Ecolane. Vous ne payez que votre prix personnalisé.</p>"
+          }
+        },
+        "b3": {
+          "type": "question",
+          "settings": {
+            "question": "Le prix affiché est-il définitif ?",
+            "answer": "<p>Votre prix personnalisé est calculé à partir des informations que vous indiquez. Il reste une estimation jusqu'à la vérification de vos justificatifs et à la validation technique. Si un élément doit changer, vous recevez une nouvelle proposition, que vous êtes libre d'accepter ou de refuser.</p>"
+          }
+        },
+        "b4": {
+          "type": "question",
+          "settings": {
+            "question": "Puis-je choisir ma marque ?",
+            "answer": "<p>Oui. Toutes les marques et toutes les gammes du catalogue affichent votre prix personnalisé : vous comparez et vous choisissez.</p>"
+          }
+        },
+        "b5": {
+          "type": "question",
+          "settings": {
+            "question": "Ma maison est-elle compatible ?",
+            "answer": "<p>Une pompe à chaleur air/eau se raccorde à un chauffage central à eau, avec des radiateurs ou un plancher chauffant. Avant la pose, un technicien vérifie la puissance nécessaire, l'installation de chauffage existante et le compteur électrique.</p>"
+          }
+        },
+        "b6": {
+          "type": "question",
+          "settings": {
+            "question": "Peut-on garder mes radiateurs ?",
+            "answer": "<p>Le plus souvent, oui : la pompe à chaleur prend la place de la chaudière et alimente le circuit existant. Le technicien vérifie que vos radiateurs conviennent.</p>"
+          }
+        },
+        "b7": {
+          "type": "question",
+          "settings": {
+            "question": "Où placer l'unité extérieure ?",
+            "answer": "<p>À l'extérieur, sur un sol stable ou contre un mur, dans un endroit dégagé et accessible pour l'entretien. Si elle modifie l'aspect extérieur de la maison, une déclaration préalable de travaux est à déposer en mairie. L'emplacement est arrêté avec le technicien.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7"
+      ]
+    },
+    "final": {
+      "type": "ecolane-final",
+      "settings": {
+        "title": "Votre nouveau chauffage, au juste prix.",
+        "btn": "Découvrir mon prix",
+        "link": "#mon-prix"
+      }
+    }
+  },
+  "order": [
+    "accroche",
+    "reassurance",
+    "offre",
+    "mon_prix",
+    "selections",
+    "marques",
+    "gammes",
+    "technologies",
+    "economies",
+    "etapes",
+    "reseau",
+    "chez_vous",
+    "garanties",
+    "questions",
+    "final"
+  ]
+}

@@ -1,0 +1,232 @@
+{%- comment -%}
+  Accroche claire d'un univers : titre court, un seul prix très visible, un bouton, une grande photo, trois engagements.
+  Photo : image choisie, sinon photo du produit choisi, sinon image temporaire.
+{%- endcomment -%}
+{%- assign v_img = section.settings.image | default: section.settings.product.featured_media -%}
+<section class="eco eco-show">
+  <div class="eco-w eco-show__top">
+    {%- if section.settings.kicker != blank -%}<p class="eco-k">{{ section.settings.kicker | escape }}</p>{%- endif -%}
+    <h1 class="eco-t eco-show__title">{{ section.settings.title | escape }}</h1>
+    {%- if section.settings.price != blank -%}
+      <p class="eco-show__price">{%- if section.settings.price_prefix != blank -%}<span class="eco-show__from">{{ section.settings.price_prefix | escape }}</span>{%- endif -%}<span class="eco-t">{{ section.settings.price | escape }}</span></p>
+    {%- endif -%}
+    <p class="eco-show__line">
+      {%- if section.settings.line != blank -%}<strong>{{ section.settings.line | escape }}</strong>{%- endif -%}
+      {%- if section.settings.before_price != blank -%}<span>{{ section.settings.before_label | escape }} {{ section.settings.before_price | escape }}</span>{%- endif -%}
+    </p>
+    {%- if section.settings.btn != blank -%}<a href="{{ section.settings.link }}" class="eco-btn eco-btn--lime">{{ section.settings.btn | escape }}</a>{%- endif -%}
+    {%- if section.settings.cond != blank -%}
+      <details class="eco-show__cond"><summary>{{ section.settings.cond_label | escape }}</summary><div>{{ section.settings.cond }}</div></details>
+    {%- elsif section.settings.cond_label != blank -%}
+      <p class="eco-note">{{ section.settings.cond_label | escape }}</p>
+    {%- endif -%}
+  </div>
+  {%- if section.settings.show_photo -%}
+    <div class="eco-w">
+      <div class="eco-im eco-show__photo" style="--eco-focal: {{ section.settings.focal }}">
+        {%- render 'ecolane-image', image: v_img, fallback: section.settings.fallback, label: section.settings.tmp_label, alt: section.settings.alt, sizes: '(max-width: 1320px) 100vw, 1200px', loading: 'eager' -%}
+        {%- if v_img != blank and section.settings.tmp_label != blank and section.settings.image == blank -%}<span class="eco-tmp">{{ section.settings.tmp_label | escape }}</span>{%- endif -%}
+      </div>
+    </div>
+  {%- endif -%}
+  {%- if section.blocks.size > 0 -%}
+    <div class="eco-w">
+      <ul class="eco-show__facts">
+        {%- for block in section.blocks -%}
+          <li {{ block.shopify_attributes }}><strong>{{ block.settings.title | escape }}</strong>{%- if block.settings.text != blank -%}<span>{{ block.settings.text | escape }}</span>{%- endif -%}</li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  {%- endif -%}
+</section>
+{% schema %}
+{
+  "name": "Ecolane · Vitrine prix",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Surtitre",
+      "default": "Pompes à chaleur"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Titre",
+      "default": "Votre pompe à chaleur, installée."
+    },
+    {
+      "type": "header",
+      "content": "Prix d'appel"
+    },
+    {
+      "type": "text",
+      "id": "price_prefix",
+      "label": "Mot avant le prix",
+      "default": "dès"
+    },
+    {
+      "type": "text",
+      "id": "price",
+      "label": "Prix d'appel",
+      "default": "990 €"
+    },
+    {
+      "type": "text",
+      "id": "line",
+      "label": "Mention sous le prix",
+      "default": "Installation comprise"
+    },
+    {
+      "type": "text",
+      "id": "before_label",
+      "label": "Libellé du prix de départ",
+      "default": "Prix avant aides :"
+    },
+    {
+      "type": "text",
+      "id": "before_price",
+      "label": "Prix de départ",
+      "info": "Affiché discrètement. Vide : masqué.",
+      "default": "16 000 €"
+    },
+    {
+      "type": "header",
+      "content": "Bouton et conditions"
+    },
+    {
+      "type": "text",
+      "id": "btn",
+      "label": "Bouton",
+      "default": "Découvrir mon prix en 60 secondes"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Lien du bouton"
+    },
+    {
+      "type": "text",
+      "id": "cond_label",
+      "label": "Libellé des conditions",
+      "default": "Selon éligibilité. Conditions de l'offre"
+    },
+    {
+      "type": "richtext",
+      "id": "cond",
+      "label": "Conditions",
+      "info": "Dépliées au clic, sous le bouton."
+    },
+    {
+      "type": "header",
+      "content": "Photo"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_photo",
+      "label": "Afficher la photo",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Photo",
+      "info": "Vide : photo du produit choisi ci-dessous, sinon image temporaire."
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Produit dont on reprend la photo"
+    },
+    {
+      "type": "select",
+      "id": "fallback",
+      "label": "Image temporaire",
+      "default": "ecolane-tmp-maison.jpg",
+      "options": [
+        {
+          "value": "ecolane-tmp-clim.jpg",
+          "label": "Climatisation"
+        },
+        {
+          "value": "ecolane-tmp-pac.jpg",
+          "label": "Pompe à chaleur"
+        },
+        {
+          "value": "ecolane-tmp-solaire.jpg",
+          "label": "Solaire"
+        },
+        {
+          "value": "ecolane-tmp-carport.jpg",
+          "label": "Carport"
+        },
+        {
+          "value": "ecolane-tmp-pergola.jpg",
+          "label": "Pergola"
+        },
+        {
+          "value": "ecolane-tmp-maison.jpg",
+          "label": "Maison"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "tmp_label",
+      "label": "Étiquette tant que la photo n'est pas définitive",
+      "info": "Masquée dès qu'une photo est choisie.",
+      "default": "Photo temporaire"
+    },
+    {
+      "type": "text",
+      "id": "alt",
+      "label": "Description de la photo"
+    },
+    {
+      "type": "select",
+      "id": "focal",
+      "label": "Cadrage",
+      "default": "center",
+      "options": [
+        {
+          "value": "top",
+          "label": "Haut"
+        },
+        {
+          "value": "center",
+          "label": "Centre"
+        },
+        {
+          "value": "bottom",
+          "label": "Bas"
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "atout",
+      "name": "Engagement",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Titre",
+          "default": "Installation comprise"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Précision"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Ecolane · Vitrine prix"
+    }
+  ]
+}
+{% endschema %}

@@ -423,3 +423,62 @@ html:root{--eco-pet:#0E3B43;--eco-pet2:#17505A;--eco-line-d:#2B5E67;--eco-lime:#
  .eco-stats{grid-template-columns:1fr;gap:10px}
  .eco-stat{padding:20px}
 }
+
+/* Vitrine prix : accroche claire, un seul prix, grande photo, trois engagements */
+.eco-show{padding-top:76px;text-align:center}
+.eco-show__top{display:flex;flex-direction:column;align-items:center}
+.eco-show__title{margin-top:14px;font-size:clamp(30px,3.6vw,52px);line-height:1.05}
+.eco-show__price{margin:30px 0 0;display:flex;align-items:baseline;justify-content:center;gap:.5em;line-height:.82}
+.eco-show__price .eco-t{font-size:clamp(104px,15.5vw,224px);letter-spacing:-.055em;line-height:.82}
+.eco-show__from{font:500 clamp(20px,2.2vw,32px)/1 "Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.02em;color:var(--eco-mut)}
+.eco-show__line{margin:30px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 20px;font-size:17px}
+.eco-show__line strong{font-weight:600}
+.eco-show__line span{color:var(--eco-mut)}
+.eco-show__top .eco-btn{margin-top:30px;min-height:58px;padding:0 34px;font-size:17px}
+.eco-show__cond{margin-top:16px;max-width:600px}
+.eco-show__cond summary{cursor:pointer;list-style:none;font-size:13px;color:var(--eco-mut);text-decoration:underline;text-underline-offset:4px}
+.eco-show__cond summary::-webkit-details-marker{display:none}
+.eco-show__cond div{padding-top:12px;font-size:14px;line-height:1.5;color:var(--eco-mut)}
+.eco-show__cond p{margin:0 0 .5em}
+.eco-show__top>.eco-note{margin-top:16px}
+.eco-show__photo{margin-top:64px;border-radius:24px;aspect-ratio:12/5}
+.eco-show__photo>img{object-position:center var(--eco-focal,center)}
+.eco-show__facts{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:32px;text-align:left}
+.eco-show__facts li{display:flex;flex-direction:column;gap:6px;padding-top:20px;border-top:1px solid var(--eco-line)}
+.eco-show__facts strong{font:500 23px/1.15 "Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.02em}
+.eco-show__facts span{font-size:15px;color:var(--eco-mut)}
+/* Marques en noms, sans cadre */
+.eco-names{display:flex;flex-wrap:wrap;align-items:center;gap:14px 52px}
+.eco-names .eco-brand{display:block;min-height:0;padding:0;border-radius:0;background:none;opacity:.42;transition:opacity .2s}
+.eco-names .eco-brand:hover{background:none;color:inherit!important;opacity:1}
+.eco-names .eco-brand__name{font-size:clamp(30px,3.9vw,58px);line-height:1.05}
+.eco-names .eco-brand img{max-height:44px;max-width:200px}
+/* Réseau et photos */
+.eco-field{display:flex;flex-direction:column;gap:52px}
+.eco-field__photos{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px}
+.eco-field__photos figure{margin:0;display:flex;flex-direction:column;gap:10px;min-width:0}
+.eco-field__photos .eco-im{border-radius:24px;aspect-ratio:var(--eco-ratio,21/9)}
+.eco-field__photos figcaption{font-size:14px;color:var(--eco-mut)}
+.eco-field__row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:32px 72px}
+.eco-field__row .eco-head{flex:3 1 420px;min-width:0}
+.eco-field__row .eco-cp{flex:2 1 320px;min-width:0;max-width:440px}
+@media(max-width:900px){
+ .eco-show{padding-top:34px}
+ .eco-show__title{margin-top:10px}
+ .eco-show__price{margin-top:22px}
+ .eco-show__price .eco-t{font-size:clamp(92px,28vw,150px)}
+ .eco-show__line{margin-top:22px;font-size:15px;flex-direction:column;align-items:center;gap:2px}
+ .eco-show__top .eco-btn{margin-top:22px;align-self:stretch;padding:0 16px}
+ .eco-show__photo{margin-top:36px;border-radius:16px;aspect-ratio:4/3}
+ .eco-show__facts{grid-auto-flow:row;gap:0;margin-top:22px}
+ .eco-show__facts li{padding:14px 0}
+ .eco-show__facts span{display:none}
+ .eco-show__facts strong{font-size:20px}
+ .eco-names{gap:10px 28px}
+ .eco-field{gap:26px}
+ .eco-field__photos .eco-im{border-radius:16px;aspect-ratio:4/3}
+ .eco-field__photos--many{display:flex;overflow-x:auto;margin-right:-20px;padding-right:20px;scroll-snap-type:x mandatory;scrollbar-width:none}
+ .eco-field__photos--many figure{flex:0 0 78%;scroll-snap-align:start}
+ .eco-field__photos--many .eco-im{aspect-ratio:4/5}
+ .eco-field__row .eco-cp{max-width:none}
+}
