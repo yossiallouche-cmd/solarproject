@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "current": {
     "section_vertical_spacing": "medium",
@@ -16,18 +25,13 @@
     "primary_button_text_color": "#ffffff",
     "secondary_button_background": "#B5E048",
     "secondary_button_text_color": "#0E3B43",
+    "product_card_background": "#ffffff",
     "product_card_text_color": "#0E3B43",
     "product_primary_badge_background": "#0E3B43",
     "heading_font": "inter_n5",
     "heading_font_size": "large",
     "heading_letter_spacing": -3,
     "text_font": "inter_n4",
-    "cart_icon": "shopping_basket",
-    "heading_apparition": "split_fade",
-    "product_color_display": "swatch",
-    "product_info_alignment": "start",
-    "checkout_accent_color": "#0E3B43",
-    "checkout_button_color": "#0E3B43",
     "clarte_call_hours": 48,
     "clarte_install_days": 14,
     "clarte_first_install_day": 3,
@@ -37,11 +41,7 @@
     "clarte_express_call_hours": 24,
     "clarte_aided_tag": "aide-etat",
     "clarte_express_consent": "<p>Je demande expressément que l'installation commence avant la fin du délai de rétractation de 14 jours et je reconnais qu'une fois l'installation entièrement réalisée, je perds mon droit de rétractation (art. L221-25 et L221-28 du Code de la consommation).</p>",
-    "cart_type": "page",
-    "show_quick_buy": false,
-    "product_image_aspect_ratio": "square_crop",
-    "product_card_background": "#ffffff",
-    "content_for_index": [],
+    "clarte_card_facts": true,
     "sim_kwh_price": "0.20",
     "sim_surplus_price": "0.011",
     "sim_yield": 1000,
@@ -49,11 +49,20 @@
     "sim_rate_battery": 75,
     "sim_inflation": 3,
     "sim_panel_wc": 500,
-    "clarte_card_facts": true,
+    "heading_apparition": "split_clip",
+    "show_quick_buy": false,
+    "product_color_display": "swatch",
+    "product_image_aspect_ratio": "square_crop",
+    "product_info_alignment": "start",
+    "cart_type": "page",
+    "cart_icon": "shopping_basket",
     "eco_univers_views": "climatisation,pompes-a-chaleur,panneaux-solaires,pergolas-solaires",
     "eco_badge_tag": "pose incluse",
     "eco_gallery_tag": "bioclimatique",
-    "eco_spec_json": "fiche_technique"
+    "eco_spec_json": "fiche_technique",
+    "checkout_accent_color": "#0E3B43",
+    "checkout_button_color": "#0E3B43",
+    "content_for_index": []
   },
   "installed_preset_name": "Impact",
   "presets": {

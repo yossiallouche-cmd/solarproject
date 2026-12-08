@@ -1,18 +1,93 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "tete": {
       "type": "ecolane-univers-tete",
       "settings": {
         "fallback": "ecolane-tmp-carport.jpg",
-        "text": "Abriter la voiture, produire son électricité.",
+        "tmp_label": "Rendu 3D temporaire",
+        "veil": 50,
+        "transparent_header": true,
+        "kicker": "Univers",
         "title": "Carports",
-        "tmp_label": "Rendu 3D temporaire"
+        "text": "Abriter la voiture, produire son électricité.",
+        "price_mode": "auto",
+        "from_label": "Dès",
+        "price_text": "",
+        "badge": "Installation incluse",
+        "note": ""
       }
     },
     "parcours": {
       "type": "ecolane-parcours",
+      "blocks": {
+        "b1": {
+          "type": "ligne",
+          "settings": {
+            "card": "a",
+            "label": "1 voiture",
+            "product": "carport-solaire-metal",
+            "variant": "1 voiture",
+            "per_unit": false,
+            "suffix": "",
+            "value": ""
+          }
+        },
+        "b2": {
+          "type": "ligne",
+          "settings": {
+            "card": "a",
+            "label": "2 voitures",
+            "product": "carport-solaire-metal",
+            "variant": "2 voitures",
+            "per_unit": false,
+            "suffix": "",
+            "value": ""
+          }
+        },
+        "b3": {
+          "type": "ligne",
+          "settings": {
+            "card": "b",
+            "label": "Structure posée",
+            "product": "carport-solaire-bois-sur-mesure",
+            "variant": "",
+            "per_unit": true,
+            "suffix": "/ m²",
+            "value": ""
+          }
+        },
+        "b4": {
+          "type": "ligne",
+          "settings": {
+            "card": "b",
+            "label": "Panneau 500 Wc posé",
+            "product": "panneau-solaire-carport",
+            "variant": "",
+            "per_unit": false,
+            "suffix": "l'unité",
+            "value": ""
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ],
       "settings": {
+        "kicker": "Deux façons d'avancer",
         "title": "Commander tout de suite, ou concevoir le vôtre.",
+        "from_label": "Dès",
         "a_kicker": "Achat direct",
         "a_title": "Aluminium, prêt à commander.",
         "a_text": "Deux modèles au prix fixe, panneaux compris. Vous commandez en ligne en quelques minutes.",
@@ -25,87 +100,46 @@
         "b_steps": "Configurer en 3D\nValidation du technicien\nPose",
         "b_btn": "Configurer mon carport",
         "b_link": "/products/carport-solaire-bois-sur-mesure?view=configurateur"
-      },
-      "blocks": {
-        "b1": {
-          "type": "ligne",
-          "settings": {
-            "card": "a",
-            "label": "1 voiture",
-            "product": "carport-solaire-metal",
-            "variant": "1 voiture"
-          }
-        },
-        "b2": {
-          "type": "ligne",
-          "settings": {
-            "card": "a",
-            "label": "2 voitures",
-            "product": "carport-solaire-metal",
-            "variant": "2 voitures"
-          }
-        },
-        "b3": {
-          "type": "ligne",
-          "settings": {
-            "card": "b",
-            "label": "Structure posée",
-            "product": "carport-solaire-bois-sur-mesure",
-            "per_unit": true,
-            "suffix": " / m²"
-          }
-        },
-        "b4": {
-          "type": "ligne",
-          "settings": {
-            "card": "b",
-            "label": "Panneau 500 Wc posé",
-            "product": "panneau-solaire-carport",
-            "suffix": " l'unité"
-          }
-        }
-      },
-      "block_order": [
-        "b1",
-        "b2",
-        "b3",
-        "b4"
-      ]
+      }
     },
     "gamme": {
       "type": "ecolane-titre",
       "settings": {
         "kicker": "La gamme",
         "title": "Aluminium ou bois, au prix installé.",
+        "main": false,
+        "text": "",
         "anchor": "gamme"
       }
     },
     "main": {
       "type": "main-collection",
       "settings": {
-        "eco_cards": true,
-        "products_per_row_desktop": 3,
+        "products_per_page": 24,
         "products_per_row_mobile": "1",
+        "products_per_row_desktop": 3,
         "filter_layout": "horizontal",
+        "show_sort_by": false,
         "show_filters": false,
-        "show_sort_by": false
+        "show_filter_group_name": false,
+        "show_filter_values_count": true,
+        "open_first_filter_group": false,
+        "eco_cards": true,
+        "eco_badge": "Installation incluse",
+        "eco_from": "Dès"
       }
     },
     "comparatif": {
       "type": "ecolane-comparatif",
-      "settings": {
-        "title": "Aluminium ou bois ?",
-        "col_a": "Aluminium",
-        "col_b": "Bois",
-        "note": "Dans les deux cas, un technicien valide l'emplacement avant la pose."
-      },
       "blocks": {
         "b1": {
           "type": "ligne",
           "settings": {
             "label": "Dimensions",
             "a": "Deux tailles fixes",
-            "b": "Sur mesure, au pas de 10 cm"
+            "b": "Sur mesure, au pas de 10 cm",
+            "product_a": "",
+            "product_b": ""
           }
         },
         "b2": {
@@ -113,7 +147,9 @@
           "settings": {
             "label": "Implantation",
             "a": "Indépendant",
-            "b": "Adossé ou indépendant"
+            "b": "Adossé ou indépendant",
+            "product_a": "",
+            "product_b": ""
           }
         },
         "b3": {
@@ -121,7 +157,9 @@
           "settings": {
             "label": "Panneaux solaires",
             "a": "Compris",
-            "b": "Au choix, à l'unité"
+            "b": "Au choix, à l'unité",
+            "product_a": "",
+            "product_b": ""
           }
         },
         "b4": {
@@ -139,7 +177,9 @@
           "settings": {
             "label": "Commande",
             "a": "En ligne, tout de suite",
-            "b": "Après configuration en 3D"
+            "b": "Après configuration en 3D",
+            "product_a": "",
+            "product_b": ""
           }
         }
       },
@@ -149,22 +189,48 @@
         "b3",
         "b4",
         "b5"
-      ]
+      ],
+      "settings": {
+        "background": "brume",
+        "kicker": "Bien choisir",
+        "title": "Aluminium ou bois ?",
+        "col_a": "Aluminium",
+        "col_b": "Bois",
+        "from_label": "Dès",
+        "note": "Dans les deux cas, un technicien valide l'emplacement avant la pose."
+      }
     },
     "chez_vous": {
       "type": "ecolane-chez-vous",
       "settings": {
         "layout": "univers",
-        "title": "Un carport posé près de chez vous."
+        "image": "shopify://shop_images/WhatsApp_Image_2026-10-23_at_12.24.01_3.jpg",
+        "tmp_label": "",
+        "kicker": "Ecolane chez vous",
+        "title": "Un carport posé près de chez vous.",
+        "caption": "",
+        "btn": "",
+        "link": ""
+      }
+    },
+    "slideshow_zmBhcW": {
+      "type": "slideshow",
+      "name": "Slideshow",
+      "settings": {
+        "full_width": true,
+        "allow_transparent_header": true,
+        "show_initial_transition": false,
+        "image_size": "auto",
+        "controls_type": "dots",
+        "transition_type": "fade_with_text",
+        "autoplay": false,
+        "cycle_speed": 6,
+        "background": "#F2F2F2",
+        "background_gradient": ""
       }
     },
     "questions": {
       "type": "ecolane-faq",
-      "settings": {
-        "background": "clair",
-        "kicker": "Questions",
-        "title": "Avant de vous lancer."
-      },
       "blocks": {
         "b1": {
           "type": "question",
@@ -192,7 +258,12 @@
         "b1",
         "b2",
         "b3"
-      ]
+      ],
+      "settings": {
+        "background": "clair",
+        "kicker": "Questions",
+        "title": "Avant de vous lancer."
+      }
     },
     "final": {
       "type": "ecolane-final",
@@ -210,6 +281,7 @@
     "main",
     "comparatif",
     "chez_vous",
+    "slideshow_zmBhcW",
     "questions",
     "final"
   ]
