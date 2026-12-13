@@ -209,6 +209,8 @@
       $('[data-px-personnes]').textContent = st.personnes;
       if (champ && st.adresse) champ.value = st.adresse.label || '';
       if (simple && st.adresse) $('[data-px-cp]').value = st.adresse.cp || '';
+      // Réponse devenue inconnue (libellés de chauffage modifiés entre-temps) : elle est redemandée.
+      if (st.chauffage && !$$('[data-px-chauffage]').some((b) => b.dataset.pxChauffage === st.chauffage)) st.chauffage = null;
       if (st.chauffage) pick('[data-px-chauffage]', 'data-px-chauffage', st.chauffage);
       peindreLogement();
     }
