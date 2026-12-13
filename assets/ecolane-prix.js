@@ -22,11 +22,14 @@
     const steps = $$('[data-px-step]');
     const err = (k, m) => { const e = $('[data-px-err="' + k + '"]'); if (e) e.textContent = m || ''; };
     let st = { logement: { type: 'maison', principale: true, ancien: true }, personnes: 1 };
-    let cur = 'adresse', offres = null, marque = '', timer, ctl;
+    let cur = 'adresse', offres = null, marque = '', cible = '', timer, ctl;
 
     const ordre = () => ['adresse', 'chauffage', 'logement', 'foyer', 'offres'];
     const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
     const load = () => { try { return JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) { return null; } };
+    const garde0 = load();
+    if (garde0 && garde0.adresse) st = Object.assign(st, garde0);
+    const profil = () => !!(st.categorie && st.adresse && st.logement && st.logement.surface > 0);
 
     function show(step) {
       cur = step;
@@ -151,10 +154,13 @@
         // Seule la catégorie est conservée ; le revenu saisi est effacé de l'écran et n'est stocké nulle part.
         st.categorie = CEE.categorie(regles, rfr, st.personnes, st.adresse.idf);
         $('[data-px-rfr]').value = '';
-        save(); offres = offres || null; return next();
+        save(); peindrePrix();
+        // Parcours lancé depuis une fiche produit : on revient sur la fiche, au prix personnalisé.
+        if (cible === 'produit') { fermer(); const z = document.querySelector('[data-eco-cee="fiche"]'); if (z) z.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+        return next();
       }
       if (t.matches('[data-px-marque]')) { marque = t.dataset.pxMarque; return peindreOffres(); }
-      if (t.matches('[data-px-modifier]')) { st.categorie = null; save(); champ.value = (st.adresse && st.adresse.label) || ''; return show('adresse'); }
+      if (t.matches('[data-px-modifier]')) { champ.value = (st.adresse && st.adresse.label) || ''; return show('adresse'); }
     });
 
     // Résultat · offres
@@ -172,13 +178,45 @@
       }
       return out;
     }
-    function chiffrer(n) {
-      const avant = (parseInt(n.dataset.price, 10) || 0) / 100;
-      // ETAS : métachamp du produit, sinon valeur du catalogue. Un produit marqué « cee_eligible = non » n'ouvre pas droit à la prime.
+    // Données d'un produit, lues sur sa carte ou sa fiche : prix du catalogue, ETAS, fiche CEE applicable.
+    function produit(n) {
       let etas = num(n.dataset.etas);
       if (!(etas > 0)) etas = cfg.etas;
-      const confirme = !/^(non|false|0)/.test((n.dataset.cee || '').toLowerCase().trim());
-      const fiche = /eau\s*\/\s*eau|glycol|g[ée]oth/i.test(n.dataset.type || '') ? 'BAR-TH-172' : 'BAR-TH-171';
+      return { avant: (parseInt(n.dataset.price, 10) || 0) / 100, etas: etas,
+        confirme: !/^(non|false|0)/.test((n.dataset.cee || '').toLowerCase().trim()),
+        fiche: /eau\s*\/\s*eau|glycol|g[ée]oth/i.test(n.dataset.type || '') ? 'BAR-TH-172' : 'BAR-TH-171' };
+    }
+    // Prix « à partir de » : meilleure prime possible pour ce produit.
+    function meilleur(n) {
+      const d = produit(n);
+      const v = d.confirme ? CEE.primeMax({ regles: regles, fiche: d.fiche, etas: d.etas, taux: taux }) : 0;
+      const p = CEE.prix({ avant: d.avant, valorisation: v, part: cfg.part, plancher: cfg.plancher });
+      return { avant: d.avant, prix: p.prix, prime: p.prime };
+    }
+    // Prix affichés hors du parcours (cartes, fiche produit, accroche) : « à partir de », puis prix personnalisé.
+    function peindrePrix() {
+      const perso = profil();
+      document.querySelectorAll('[data-eco-cee]').forEach((n) => {
+        const moi = perso && !n.hasAttribute('data-fixe');
+        const q = moi ? chiffrer(n) : meilleur(n);
+        const o = (k) => n.querySelector('[data-c="' + k + '"]');
+        const set = (k, v) => { const e = o(k); if (e) e.textContent = v || ''; };
+        const varie = n.dataset.varies === 'true';
+        set('label', moi ? cfg.t.mien : cfg.t.apd);
+        set('prix', (moi && varie ? cfg.t.des + ' ' : '') + eur.format(q.prix));
+        set('avant', q.prime > 0 ? eur.format(q.avant) + ' ' + cfg.t.avant : '');
+        // Sur les cartes, la mention longue du prix personnalisé n'est pas répétée : elle figure sur la fiche.
+        set('mention', q.prime > 0 ? (moi ? (n.dataset.ecoCee === 'carte' ? '' : cfg.t.n_mien) : cfg.t.n_cee) : '');
+        if (o('bouton')) o('bouton').hidden = moi;
+        if (o('modifier')) o('modifier').hidden = !moi;
+        if (o('panier')) { o('panier').textContent = cfg.t.n_panier || ''; o('panier').hidden = !(moi && q.prime > 0 && cfg.t.n_panier); }
+        n.dataset.ready = '1';
+      });
+      document.documentElement.dataset.ecoCee = perso ? 'profil' : 'sans';
+    }
+    function chiffrer(n) {
+      const avant = (parseInt(n.dataset.price, 10) || 0) / 100;
+      const d = produit(n), etas = d.etas, confirme = d.confirme, fiche = d.fiche;
       const l = st.logement;
       const r = confirme ? CEE.prime({ regles: regles, fiche: fiche, logement: l.type, surface: l.surface, zone: st.adresse.zone, etas: etas, emetteurs: l.emetteurs,
         categorie: st.categorie, bonifie: !!st.bonifiable && l.principale !== false, ancien: l.ancien !== false, taux: taux }) : { eligible: false, motif: 'modele-non-confirme', valorisation: 0 };
@@ -226,19 +264,30 @@
       });
     }
 
-    function ouvrir(etape) {
-      const garde = load();
-      if (garde && garde.adresse) st = Object.assign(st, garde);
+    function ouvrir(etape, versProduit) {
+      cible = versProduit ? 'produit' : '';
       $('[data-px-personnes]').textContent = st.personnes;
       if (st.adresse) champ.value = st.adresse.label || '';
       if (st.chauffage) pick('[data-px-chauffage]', 'data-px-chauffage', st.chauffage);
       peindreLogement();
       if (!dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); }
       document.documentElement.classList.add('eco-px-open');
-      show(etape || (st.categorie && st.adresse ? 'offres' : 'adresse'));
+      show(etape || (profil() && !versProduit ? 'offres' : 'adresse'));
     }
     function fermer() { if (dlg.open) dlg.close(); document.documentElement.classList.remove('eco-px-open'); }
     dlg.addEventListener('close', () => document.documentElement.classList.remove('eco-px-open'));
+    // Prix de la fiche produit : suit la variante choisie.
+    document.addEventListener('variant:change', (e) => {
+      const v = e.detail && e.detail.variant, z = document.querySelector('[data-eco-cee="fiche"]');
+      if (v && z) { z.dataset.price = v.price; peindrePrix(); }
+    });
+    // Cartes ajoutées après coup (onglets, filtres du catalogue).
+    let attente;
+    new MutationObserver(() => {
+      if (!document.querySelector('[data-eco-cee]:not([data-ready])')) return;
+      clearTimeout(attente); attente = setTimeout(peindrePrix, 30);
+    }).observe(document.body, { childList: true, subtree: true });
+    peindrePrix();
     return { ouvrir: ouvrir, fermer: fermer, dlg: dlg };
   }
 
@@ -250,12 +299,12 @@
     if (!a) return;
     if (!ui) init();
     if (!ui) return;
-    e.preventDefault(); ui.ouvrir();
+    e.preventDefault(); ui.ouvrir(a.dataset.etape || '', a.dataset.cible === 'produit');
   });
 
   // Éditeur de thème : le parcours s'ouvre quand sa section ou l'un de ses blocs est sélectionné.
   document.addEventListener('shopify:section:load', (e) => { if (e.target.querySelector('[data-eco-prix]')) { ui = null; init(); } });
-  document.addEventListener('shopify:section:select', (e) => { if (e.target.querySelector('[data-eco-prix]')) { if (!ui) init(); if (ui) ui.ouvrir('adresse'); } });
+  document.addEventListener('shopify:section:select', (e) => { if (e.target.querySelector('[data-eco-prix]')) { if (!ui) init(); if (ui) ui.ouvrir('adresse', false); } });
   document.addEventListener('shopify:section:deselect', (e) => { if (ui && e.target.contains(ui.dlg)) ui.fermer(); });
-  document.addEventListener('shopify:block:select', (e) => { if (ui && ui.dlg.contains(e.target)) ui.ouvrir('chauffage'); });
+  document.addEventListener('shopify:block:select', (e) => { if (ui && ui.dlg.contains(e.target)) ui.ouvrir('chauffage', false); });
 })();

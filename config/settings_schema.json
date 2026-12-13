@@ -1200,6 +1200,13 @@
         "default": "pose incluse"
       },
       {
+        "type": "text",
+        "id": "eco_cee_type",
+        "label": "Type de produit dont le prix dépend des primes CEE",
+        "info": "Ces produits affichent un prix « à partir de » puis le prix personnalisé du client. Les textes se règlent dans la section « Ecolane · Parcours prix ». Vide : désactivé.",
+        "default": "Pompes à chaleur"
+      },
+      {
         "type": "header",
         "content": "Fiche produit"
       },

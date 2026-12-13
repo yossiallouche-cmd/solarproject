@@ -1,0 +1,40 @@
+{%- comment -%}
+  Prix d'un produit dont le tarif dépend des primes CEE : « à partir de » tant que le client n'a pas répondu au parcours,
+  puis son prix personnalisé. Le prix du catalogue reste écrit dans la page ; le calcul est fait par assets/ecolane-prix.js.
+  product, layout ('carte', 'fiche', 'hero'), line (hero : mention sous le prix), btn, change (fiche : libellés)
+{%- endcomment -%}
+{%- capture c_etas -%}{%- render 'ecolane-spec', product: product, key: 'etas' -%}{%- endcapture -%}
+{%- capture c_type -%}{%- render 'ecolane-spec', product: product, key: 'type_pac' -%}{%- endcapture -%}
+{%- capture c_cee -%}{%- render 'ecolane-spec', product: product, key: 'cee_eligible' -%}{%- endcapture -%}
+{%- liquid
+  assign c_price = product.price_min
+  assign c_varies = product.price_varies
+  if layout == 'fiche'
+    assign c_price = product.selected_or_first_available_variant.price
+    assign c_varies = false
+  endif
+-%}
+{%- capture c_attrs -%}data-eco-cee="{{ layout }}" data-price="{{ c_price }}" data-varies="{{ c_varies }}" data-etas="{{ c_etas | strip | escape }}" data-type="{{ c_type | strip | escape }}" data-cee="{{ c_cee | strip | escape }}"{%- endcapture -%}
+{%- if layout == 'hero' -%}
+  <div class="eco-cee eco-cee--hero" {{ c_attrs }} data-fixe>
+    <p class="eco-show__price"><span class="eco-show__from" data-c="label"></span><span class="eco-t" data-c="prix">{{ c_price | money_without_trailing_zeros }}</span></p>
+    <p class="eco-show__line"><span data-c="avant"></span>{%- if line != blank -%}<strong>{{ line | escape }}</strong>{%- endif -%}</p>
+  </div>
+{%- elsif layout == 'fiche' -%}
+  <div class="eco-cee eco-cee--fiche" {{ c_attrs }}>
+    <span class="eco-cee__l" data-c="label"></span>
+    <span class="eco-t eco-cee__p" data-c="prix">{{ c_price | money_without_trailing_zeros }}</span>
+    <span class="eco-cee__a" data-c="avant"></span>
+    <span class="eco-cee__m" data-c="mention"></span>
+    <button type="button" class="eco-btn eco-btn--lime eco-cee__btn" data-eco-prix-open data-cible="produit" data-c="bouton" hidden>{{ btn | escape }}</button>
+    <button type="button" class="eco-px__link" data-eco-prix-open data-cible="produit" data-etape="adresse" data-c="modifier" hidden>{{ change | escape }}</button>
+    <span class="eco-cee__m" data-c="panier" hidden></span>
+  </div>
+{%- else -%}
+  <span class="eco-pcard__price eco-cee eco-cee--carte" {{ c_attrs }}>
+    <span class="eco-cee__l" data-c="label"></span>
+    <span class="eco-t" data-c="prix">{{ c_price | money_without_trailing_zeros }}</span>
+    <span class="eco-cee__a" data-c="avant"></span>
+    <span class="eco-cee__m" data-c="mention"></span>
+  </span>
+{%- endif -%}

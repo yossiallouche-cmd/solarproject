@@ -112,6 +112,20 @@
     };
   }
 
+  // Prime la plus élevée qu'un produit peut obtenir, tous profils éligibles confondus : sert au prix « à partir de ».
+  function primeMax(d) {
+    var f = d.regles && d.regles.fiches[d.fiche], best = 0;
+    if (!f || !f.base || !f.base.maison) return 0;
+    ['tm', 'mo', 'in', 'au'].forEach(function (cat) {
+      for (var z in f.zone) f.surface.maison.forEach(function (s, i) {
+        var surface = i === 0 ? s[0] - 1 : f.surface.maison[i - 1][0];
+        var r = prime({ regles: d.regles, fiche: d.fiche, logement: 'maison', surface: surface, zone: z, etas: d.etas, emetteurs: 'radiateurs', categorie: cat, bonifie: true, ancien: true, taux: d.taux });
+        if (r.eligible && r.valorisation > best) best = r.valorisation;
+      });
+    });
+    return best;
+  }
+
   // Prix payé : la part de la prime affectée au client vient en déduction, sans descendre sous le reste à charge minimal.
   function prix(d) {
     var prime = Math.max(0, (d.valorisation || 0) * (d.part == null ? 1 : d.part));
@@ -122,5 +136,5 @@
     return { prix: net, prime: Math.max(0, Math.round((d.avant - net) * 100) / 100) };
   }
 
-  return { REGLES: REGLES, departement: departement, zone: zone, idf: idf, plafond: plafond, categorie: categorie, prime: prime, prix: prix };
+  return { REGLES: REGLES, departement: departement, zone: zone, idf: idf, plafond: plafond, categorie: categorie, prime: prime, primeMax: primeMax, prix: prix };
 });

@@ -121,6 +121,7 @@
         "chargement": {{ s.e_chargement | json }}, "offres_err": {{ s.e_offres | json }}, "vide": {{ s.e_vide | json }},
         "des": {{ s.l_des | json }}, "avant": {{ s.l_avant | json }}, "ecart": {{ s.l_ecart | json }}, "reco": {{ s.l_reco | json }}, "toutes": {{ s.l_toutes | json }},
         "n_provisoire": {{ s.n_provisoire | json }}, "n_estimation": {{ s.n_estimation | json }},
+        "apd": {{ s.l_apd | json }}, "mien": {{ s.l_mien | json }}, "n_cee": {{ s.n_cee | json }}, "n_mien": {{ s.n_mien | json }}, "n_panier": {{ s.n_panier | json }},
         "n_sans_bonus": {{ s.n_sans_bonus | json }}, "n_non_eligible": {{ s.n_non_eligible | json }}
       }
     }
@@ -374,7 +375,7 @@
       "type": "text",
       "id": "l_avant",
       "label": "Mot après le prix de départ",
-      "default": "avant aides"
+      "default": "avant prime"
     },
     {
       "type": "text",
@@ -471,6 +472,41 @@
       "id": "e_vide",
       "label": "Message si aucun produit",
       "default": "Aucune pompe à chaleur n'est disponible pour le moment."
+    },
+    {
+      "type": "header",
+      "content": "Prix affichés sur les cartes et les fiches"
+    },
+    {
+      "type": "text",
+      "id": "l_apd",
+      "label": "Avant le questionnaire : mot avant le prix",
+      "default": "À partir de"
+    },
+    {
+      "type": "text",
+      "id": "n_cee",
+      "label": "Avant le questionnaire : mention",
+      "default": "Prime CEE déduite, sous conditions d'éligibilité"
+    },
+    {
+      "type": "text",
+      "id": "l_mien",
+      "label": "Après le questionnaire : mot avant le prix",
+      "default": "Votre prix"
+    },
+    {
+      "type": "text",
+      "id": "n_mien",
+      "label": "Après le questionnaire : mention",
+      "default": "Prime CEE déduite. Prix estimé, à confirmer après vérification de votre dossier."
+    },
+    {
+      "type": "textarea",
+      "id": "n_panier",
+      "label": "Mention provisoire sous le prix personnalisé",
+      "default": "Le panier affiche encore le prix avant prime : le paiement au prix personnalisé n'est pas encore en service.",
+      "info": "Vide : masquée."
     },
     {
       "type": "header",

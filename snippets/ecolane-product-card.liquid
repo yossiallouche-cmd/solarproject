@@ -24,6 +24,9 @@
     <span class="eco-k">{{ product.vendor }}</span>
     <span class="eco-t eco-pcard__name">{{ product.title }}</span>
     {%- if card_spec != blank -%}<span class="eco-pcard__spec">{{ card_spec }}</span>{%- endif -%}
+    {%- if settings.eco_cee_type != blank and product.type == settings.eco_cee_type -%}
+      {%- render 'ecolane-prix-cee', product: product, layout: 'carte' -%}
+    {%- else -%}
     <span class="eco-pcard__price">
       <span class="eco-t">{%- if product.price_varies -%}{{ prefix }} {% endif -%}{{ product.price_min | money_without_trailing_zeros }}</span>
       {%- liquid
@@ -41,5 +44,6 @@
       -%}
       {%- if badge != blank and show_badge -%}<span class="eco-inc">{{ badge }}</span>{%- endif -%}
     </span>
+    {%- endif -%}
   </span>
 </a>

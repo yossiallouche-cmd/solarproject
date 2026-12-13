@@ -3,16 +3,34 @@
   Photo : image choisie, sinon photo du produit choisi, sinon image temporaire.
 {%- endcomment -%}
 {%- assign v_img = section.settings.image | default: section.settings.product.featured_media -%}
+{%- liquid
+  assign v_cheap = nil
+  if section.settings.price_auto and settings.eco_cee_type != blank
+    assign v_src = section.settings.price_collection | default: collection
+    for v_p in v_src.products
+      if v_p.type != settings.eco_cee_type
+        continue
+      endif
+      if v_cheap == nil or v_p.price_min < v_cheap.price_min
+        assign v_cheap = v_p
+      endif
+    endfor
+  endif
+-%}
 {%- capture v_text -%}
     {%- if section.settings.kicker != blank -%}<p class="eco-k">{{ section.settings.kicker | escape }}</p>{%- endif -%}
     <h1 class="eco-t eco-show__title">{{ section.settings.title | escape | newline_to_br }}</h1>
-    {%- if section.settings.price != blank -%}
-      <p class="eco-show__price">{%- if section.settings.price_prefix != blank -%}<span class="eco-show__from">{{ section.settings.price_prefix | escape }}</span>{%- endif -%}<span class="eco-t">{{ section.settings.price | escape }}</span></p>
+    {%- if v_cheap != nil -%}
+      {%- render 'ecolane-prix-cee', product: v_cheap, layout: 'hero', line: section.settings.line -%}
+    {%- else -%}
+      {%- if section.settings.price != blank -%}
+        <p class="eco-show__price">{%- if section.settings.price_prefix != blank -%}<span class="eco-show__from">{{ section.settings.price_prefix | escape }}</span>{%- endif -%}<span class="eco-t">{{ section.settings.price | escape }}</span></p>
+      {%- endif -%}
+      <p class="eco-show__line">
+        {%- if section.settings.before_price != blank -%}<span>{{ section.settings.before_label | escape }} {{ section.settings.before_price | escape }}</span>{%- endif -%}
+        {%- if section.settings.line != blank -%}<strong>{{ section.settings.line | escape }}</strong>{%- endif -%}
+      </p>
     {%- endif -%}
-    <p class="eco-show__line">
-      {%- if section.settings.before_price != blank -%}<span>{{ section.settings.before_label | escape }} {{ section.settings.before_price | escape }}</span>{%- endif -%}
-      {%- if section.settings.line != blank -%}<strong>{{ section.settings.line | escape }}</strong>{%- endif -%}
-    </p>
     {%- if section.settings.btn != blank -%}<a href="{{ section.settings.link }}" class="eco-btn eco-btn--lime">{{ section.settings.btn | escape }}</a>{%- endif -%}
     {%- if section.settings.cond != blank -%}
       <details class="eco-show__cond"><summary>{{ section.settings.cond_label | escape }}</summary><div>{{ section.settings.cond }}</div></details>
@@ -81,6 +99,19 @@
     {
       "type": "header",
       "content": "Prix d'appel"
+    },
+    {
+      "type": "checkbox",
+      "id": "price_auto",
+      "label": "Reprendre le plus petit prix du catalogue",
+      "info": "Prix « à partir de » calculé sur le produit le moins cher, prime CEE déduite. Décoché : prix saisis ci-dessous.",
+      "default": true
+    },
+    {
+      "type": "collection",
+      "id": "price_collection",
+      "label": "Catalogue de référence",
+      "info": "Vide : la collection de la page."
     },
     {
       "type": "text",

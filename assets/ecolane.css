@@ -587,3 +587,22 @@ html.eco-px-open{overflow:hidden}
 .eco-px__assume summary u{text-underline-offset:4px;margin-left:6px}
 .eco-px__assume div{display:flex;flex-direction:column;gap:12px;color:var(--eco-pet)}
 @media(max-width:900px){.eco-px__opts--3{grid-template-columns:minmax(0,1fr)}.eco-px__opts--3 .eco-px__opt{min-height:60px}}
+
+/* Prix des produits à prime CEE : « à partir de », puis prix personnalisé */
+[data-eco-cee]:not([data-ready]){visibility:hidden;animation:eco-cee-secours 0s 3s forwards}
+@keyframes eco-cee-secours{to{visibility:visible}}
+.eco-cee--carte{flex-direction:column;align-items:flex-start;gap:3px}
+.eco-cee__l{font-size:14px;color:var(--eco-mut)}
+.eco-cee__a{font-size:14px;color:var(--eco-mut)}
+.eco-cee__m{font-size:12px;line-height:1.35;color:var(--eco-mut)}
+.eco-cee__l:empty,.eco-cee__a:empty,.eco-cee__m:empty{display:none}
+.eco-cee--fiche{display:flex;flex-direction:column;align-items:flex-start;gap:6px;color:var(--eco-pet)}
+.eco-cee--fiche .eco-cee__l{font-size:16px}
+.eco-cee--fiche .eco-cee__p{font-size:clamp(52px,5.4vw,76px);line-height:.95;letter-spacing:-.04em}
+.eco-cee--fiche .eco-cee__a{font-size:16px}
+.eco-cee--fiche .eco-cee__m{font-size:13px;max-width:440px}
+.eco-cee__btn{margin-top:14px;min-height:58px;padding:0 34px;font-size:17px}
+.eco-cee--fiche .eco-px__link{margin-top:6px}
+html[data-eco-cee="sans"] .product-info:has([data-eco-cee="fiche"]) .product-info__buy-buttons{display:none}
+@media(max-width:900px){.eco-cee__btn{align-self:stretch}}
+.eco-cee--hero{display:contents}

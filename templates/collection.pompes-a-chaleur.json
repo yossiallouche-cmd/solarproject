@@ -5,6 +5,7 @@
       "settings": {
         "layout": "cote",
         "kicker": "",
+        "price_auto": true,
         "title": "Votre nouveau chauffage.\nAu juste prix.",
         "price_prefix": "À partir de",
         "price": "990 €",
@@ -13,8 +14,8 @@
         "before_price": "16 000 € avant aides",
         "btn": "Découvrir mon prix",
         "link": "#mon-prix",
-        "cond_label": "Exemple de prix, selon éligibilité. Conditions",
-        "cond": "<p>Exemple chiffré : cette offre n'est pas encore commercialisée.</p><p>Prix indicatif pour un foyer et une configuration éligibles, une fois déduite la prime liée aux certificats d'économies d'énergie. Son montant dépend de vos revenus, de la composition de votre foyer, de votre logement, du chauffage remplacé et du modèle choisi.</p><p>Votre prix personnalisé vous est indiqué avant toute commande. Il reste une estimation tant que votre dossier n'est pas validé.</p>",
+        "cond_label": "Sous conditions d'éligibilité. Détails",
+        "cond": "<p>Tarifs provisoires : cette offre n'est pas encore commercialisée.</p><p>Prix « à partir de » : prix de la pompe à chaleur installée, une fois déduite la prime maximale prévue par le dispositif des certificats d'économies d'énergie (CEE). Le montant de la prime dépend des revenus et de la composition du foyer, du logement, du chauffage remplacé et du modèle choisi.</p><p>Votre prix personnalisé vous est indiqué avant toute commande. Il reste une estimation tant que votre dossier n'est pas validé.</p>",
         "show_photo": true,
         "product": "pac-air-eau-chappee-eria-s",
         "fallback": "ecolane-tmp-maison.jpg",

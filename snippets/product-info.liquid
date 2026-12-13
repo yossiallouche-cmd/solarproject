@@ -423,7 +423,9 @@
           {%- endif -%}
 
         {%- when 'clarte_price' -%}
-          {%- if product.selected_or_first_available_variant != nil -%}
+          {%- if settings.eco_cee_type != blank and product.type == settings.eco_cee_type -%}
+            <div class="eco" {{ block.shopify_attributes }}>{%- render 'ecolane-prix-cee', product: product, layout: 'fiche', btn: block.settings.cee_btn, change: block.settings.cee_change -%}</div>
+          {%- elsif product.selected_or_first_available_variant != nil -%}
             {%- render 'clarte-pricebox', product: product, product_form_id: product_form_id, block: block, eco_pose: eco_pose -%}
           {%- endif -%}
 
