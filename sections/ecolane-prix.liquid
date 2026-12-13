@@ -1,6 +1,6 @@
 {%- comment -%}
   Parcours « Découvrir mon prix » : interface plein écran ouverte par tout lien pointant vers #mon-prix.
-  Les questions, les textes et les paramètres de calcul se règlent ici. Le calcul est une démonstration faite dans le navigateur ;
+  Les questions, les textes et les paramètres de calcul se règlent ici. Le calcul est fait dans le navigateur pour l'affichage ;
   le prix qui fera foi avant paiement sera recalculé côté serveur avec le même moteur (assets/ecolane-cee.js).
 {%- endcomment -%}
 {%- liquid
@@ -18,7 +18,7 @@
     <div class="eco-px__main" data-px-main>
 
       <section class="eco-px__step" data-px-step="adresse">
-        <h2 class="eco-t" id="eco-px-t-adresse" tabindex="-1">{{ s.t_adresse | escape }}</h2>
+        <h2 class="eco-t" id="eco-px-t-adresse" tabindex="-1">{{ s.t_adresse | escape | replace: ' ?', '&nbsp;?' }}</h2>
         <div class="eco-px__field">
           <input type="text" data-px-adresse autocomplete="off" inputmode="text" spellcheck="false" placeholder="{{ s.p_adresse | escape }}" aria-label="{{ s.t_adresse | escape }}">
           <ul class="eco-px__sugg" data-px-sugg></ul>
@@ -35,7 +35,7 @@
       </section>
 
       <section class="eco-px__step" data-px-step="chauffage" hidden>
-        <h2 class="eco-t" tabindex="-1">{{ s.t_chauffage | escape }}</h2>
+        <h2 class="eco-t" tabindex="-1">{{ s.t_chauffage | escape | replace: ' ?', '&nbsp;?' }}</h2>
         <div class="eco-px__opts">
           {%- for block in section.blocks -%}
             <button type="button" class="eco-px__opt" data-px-chauffage="{{ block.settings.label | handleize }}" data-bonus="{% if block.settings.bonus %}1{% else %}0{% endif %}" aria-pressed="false" {{ block.shopify_attributes }}>
@@ -45,29 +45,13 @@
         </div>
       </section>
 
-      <section class="eco-px__step" data-px-step="statut" hidden>
-        <h2 class="eco-t" tabindex="-1">{{ s.t_statut | escape }}</h2>
-        <div class="eco-px__opts eco-px__opts--1">
-          <button type="button" class="eco-px__opt" data-px-statut="occupant" aria-pressed="false"><span>{{ s.l_occupant | escape }}</span></button>
-          <button type="button" class="eco-px__opt" data-px-statut="bailleur" aria-pressed="false"><span>{{ s.l_bailleur | escape }}</span></button>
-          <button type="button" class="eco-px__opt" data-px-statut="locataire" aria-pressed="false"><span>{{ s.l_locataire | escape }}</span></button>
-        </div>
-      </section>
-
       <section class="eco-px__step" data-px-step="logement" hidden>
-        <h2 class="eco-t" tabindex="-1">{{ s.t_logement | escape }}</h2>
-        <p class="eco-px__lead" data-px-logement-note hidden>{{ s.n_logement_demo | escape }}</p>
-        <div class="eco-px__opts">
-          <button type="button" class="eco-px__opt" data-px-type="maison" aria-pressed="false">{%- render 'ecolane-picto', icon: 'maison' -%}<span>{{ s.l_maison | escape }}</span></button>
-          <button type="button" class="eco-px__opt" data-px-type="appartement" aria-pressed="false">{%- render 'ecolane-picto', icon: 'structure' -%}<span>{{ s.l_appartement | escape }}</span></button>
-        </div>
-        <div class="eco-px__field" data-px-surface-zone hidden>
-          <span class="eco-px__legend">{{ s.l_surface | escape }}</span>
-          <div class="eco-px__opts eco-px__opts--3" data-px-surfaces data-min="{{ s.l_s_min | escape }}" data-mid="{{ s.l_s_mid | escape }}" data-max="{{ s.l_s_max | escape }}"></div>
-        </div>
+        <h2 class="eco-t" tabindex="-1">{{ s.t_logement | escape | replace: ' ?', '&nbsp;?' }}</h2>
+        <div class="eco-px__opts eco-px__opts--1" data-px-surfaces data-min="{{ s.l_s_min | escape }}" data-mid="{{ s.l_s_mid | escape }}" data-max="{{ s.l_s_max | escape }}"></div>
         <details class="eco-px__help eco-px__assume">
           <summary><span>{{ s.n_logement | escape }}</span> <u>{{ s.l_logement_autre | escape }}</u></summary>
           <div>
+            <label class="eco-px__check"><input type="checkbox" data-px-maison checked><span>{{ s.l_maison | escape }}</span></label>
             <label class="eco-px__check"><input type="checkbox" data-px-principale checked><span>{{ s.l_principale | escape }}</span></label>
             <label class="eco-px__check"><input type="checkbox" data-px-ancien checked><span>{{ s.l_ancien | escape }}</span></label>
           </div>
@@ -75,7 +59,7 @@
       </section>
 
       <section class="eco-px__step" data-px-step="foyer" hidden>
-        <h2 class="eco-t" tabindex="-1">{{ s.t_foyer | escape }}</h2>
+        <h2 class="eco-t" tabindex="-1">{{ s.t_foyer | escape | replace: ' ?', '&nbsp;?' }}</h2>
         <div class="eco-px__field">
           <span class="eco-px__legend">{{ s.l_personnes | escape }}</span>
           <div class="eco-px__num">
@@ -96,7 +80,7 @@
 
       <section class="eco-px__step eco-px__step--wide" data-px-step="offres" hidden>
         <div class="eco-px__head">
-          <h2 class="eco-t" tabindex="-1">{{ s.t_offres | escape }}</h2>
+          <h2 class="eco-t" tabindex="-1">{{ s.t_offres | escape | replace: ' ?', '&nbsp;?' }}</h2>
           <p class="eco-px__lead">{{ s.st_offres | escape }}</p>
         </div>
         <div class="eco-px__tools">
@@ -130,15 +114,13 @@
       "taux": { "precarite": {{ s.taux_precarite | json }}, "classique": {{ s.taux_classique | json }} },
       "part": {{ s.part | divided_by: 100.0 }},
       "plancher": {{ s.plancher | default: 0 | json }},
-      "demo": {{ s.demo | json }},
-      "demo_etas": {{ s.demo_etas | default: 0 | json }},
-      "demo_logement": {{ s.demo_logement | json }},
+      "etas": {{ s.etas_defaut | default: 0 | json }},
       "t": {
         "adresse_err": {{ s.e_adresse | json }}, "zone_err": {{ s.e_zone | json }}, "cp_err": {{ s.e_cp | json }},
         "foyer_err": {{ s.e_foyer | json }},
         "chargement": {{ s.e_chargement | json }}, "offres_err": {{ s.e_offres | json }}, "vide": {{ s.e_vide | json }},
         "des": {{ s.l_des | json }}, "avant": {{ s.l_avant | json }}, "ecart": {{ s.l_ecart | json }}, "reco": {{ s.l_reco | json }}, "toutes": {{ s.l_toutes | json }},
-        "n_demo": {{ s.n_demo | json }}, "n_estimation": {{ s.n_estimation | json }}, "n_locataire": {{ s.n_locataire | json }}, "n_bailleur": {{ s.n_bailleur | json }},
+        "n_provisoire": {{ s.n_provisoire | json }}, "n_estimation": {{ s.n_estimation | json }},
         "n_sans_bonus": {{ s.n_sans_bonus | json }}, "n_non_eligible": {{ s.n_non_eligible | json }}
       }
     }
@@ -245,59 +227,13 @@
     },
     {
       "type": "header",
-      "content": "Écran 3 · Statut"
-    },
-    {
-      "type": "text",
-      "id": "t_statut",
-      "label": "Titre",
-      "default": "Vous êtes…"
-    },
-    {
-      "type": "text",
-      "id": "l_occupant",
-      "label": "Choix 1",
-      "default": "Propriétaire occupant"
-    },
-    {
-      "type": "text",
-      "id": "l_bailleur",
-      "label": "Choix 2",
-      "default": "Propriétaire bailleur"
-    },
-    {
-      "type": "text",
-      "id": "l_locataire",
-      "label": "Choix 3",
-      "default": "Locataire"
-    },
-    {
-      "type": "header",
-      "content": "Logement (si les données manquent)"
+      "content": "Écran 3 · Superficie"
     },
     {
       "type": "text",
       "id": "t_logement",
       "label": "Titre",
-      "default": "Votre logement."
-    },
-    {
-      "type": "text",
-      "id": "l_maison",
-      "label": "Choix maison",
-      "default": "Maison"
-    },
-    {
-      "type": "text",
-      "id": "l_appartement",
-      "label": "Choix appartement",
-      "default": "Appartement"
-    },
-    {
-      "type": "text",
-      "id": "l_surface",
-      "label": "Question sur la surface",
-      "default": "Surface chauffée"
+      "default": "Quelle surface chauffez-vous ?"
     },
     {
       "type": "text",
@@ -321,14 +257,20 @@
     {
       "type": "text",
       "id": "n_logement",
-      "label": "Hypothèse retenue par défaut",
-      "default": "Résidence principale de plus de deux ans."
+      "label": "Hypothèses retenues par défaut",
+      "default": "Maison individuelle, résidence principale de plus de deux ans."
     },
     {
       "type": "text",
       "id": "l_logement_autre",
-      "label": "Lien pour la corriger",
+      "label": "Lien pour les corriger",
       "default": "Ce n'est pas le cas"
+    },
+    {
+      "type": "text",
+      "id": "l_maison",
+      "label": "Maison individuelle",
+      "default": "C'est une maison individuelle"
     },
     {
       "type": "text",
@@ -341,12 +283,6 @@
       "id": "l_ancien",
       "label": "Ancienneté",
       "default": "Le logement a plus de deux ans"
-    },
-    {
-      "type": "text",
-      "id": "n_logement_demo",
-      "label": "Mention des données de démonstration",
-      "default": "Données de démonstration, à confirmer."
     },
     {
       "type": "header",
@@ -490,18 +426,6 @@
     },
     {
       "type": "text",
-      "id": "n_locataire",
-      "label": "Mention locataire",
-      "default": "L'accord de votre propriétaire sera nécessaire."
-    },
-    {
-      "type": "text",
-      "id": "n_bailleur",
-      "label": "Mention bailleur",
-      "default": "Les conditions applicables aux logements loués seront vérifiées avec vous."
-    },
-    {
-      "type": "text",
       "id": "n_sans_bonus",
       "label": "Mention sans bonification",
       "default": "Votre chauffage actuel n'ouvre pas droit à la prime renforcée : voici les prix auxquels vous pouvez prétendre."
@@ -576,70 +500,46 @@
     },
     {
       "type": "paragraph",
-      "content": "Calcul de démonstration réalisé dans le navigateur. Avant toute vente, le prix sera recalculé et vérifié côté serveur."
-    },
-    {
-      "type": "checkbox",
-      "id": "demo",
-      "label": "Mode démonstration",
-      "info": "Applique une performance fictive aux produits dont la fiche n'est pas renseignée et affiche la mention ci-dessous.",
-      "default": true
+      "content": "Barème : arrêté du 8 décembre 2026. Le calcul sert à l'affichage ; avant toute vente, le prix sera recalculé et vérifié côté serveur."
     },
     {
       "type": "text",
-      "id": "n_demo",
-      "label": "Mention du mode démonstration",
-      "default": "Démonstration : barème en projet et données produits fictives. Ces prix ne sont pas des offres."
+      "id": "n_provisoire",
+      "label": "Mention tant que les tarifs sont provisoires",
+      "default": "Tarifs provisoires : ces prix ne sont pas encore des offres.",
+      "info": "Vide : masquée."
     },
     {
       "type": "number",
-      "id": "demo_etas",
-      "label": "Performance fictive (ETAS, en %)",
+      "id": "etas_defaut",
+      "label": "ETAS des produits sans fiche renseignée (%)",
+      "info": "Tout le catalogue est à 140 % ou plus. Le métachamp « etas » d'un produit prend le dessus.",
       "default": 140
-    },
-    {
-      "type": "select",
-      "id": "demo_logement",
-      "label": "Données logement simulées",
-      "default": "aucune",
-      "options": [
-        {
-          "value": "aucune",
-          "label": "Aucune donnée : questions posées au client"
-        },
-        {
-          "value": "maison",
-          "label": "Maison fictive de 110 m², à confirmer"
-        },
-        {
-          "value": "erreur",
-          "label": "Prestataire indisponible"
-        }
-      ]
     },
     {
       "type": "select",
       "id": "regles",
       "label": "Barème",
-      "default": "2027-projet",
+      "default": "2026-12-arrete",
       "options": [
         {
-          "value": "2027-projet",
-          "label": "Projet 2027 (simulation, non publié)"
+          "value": "2026-12-arrete",
+          "label": "Arrêté du 8 décembre 2026 (en vigueur)"
         }
       ]
     },
     {
       "type": "text",
       "id": "taux_precarite",
-      "label": "Valorisation précarité (€/MWhc)",
+      "label": "Très modestes et précarité (€/MWhc)",
       "default": "14"
     },
     {
       "type": "text",
       "id": "taux_classique",
-      "label": "Valorisation classique (€/MWhc)",
-      "default": "7,5"
+      "label": "Intermédiaires et autres (€/MWhc)",
+      "default": "8",
+      "info": "À confirmer avec l'obligé."
     },
     {
       "type": "range",

@@ -2,28 +2,29 @@
  * Ecolane — moteur de calcul CEE pour les pompes à chaleur.
  * Fonctions pures, sans accès au navigateur : le même fichier sert à la démonstration dans le thème
  * et servira, côté serveur, au calcul qui fera foi avant paiement.
- * Chaque jeu de règles est daté et porte un statut ; rien n'est activé commercialement depuis ce fichier.
+ * Chaque jeu de règles est daté, porte un statut et cite son texte officiel.
  */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.EcolaneCEE = factory();
 })(typeof self !== 'undefined' ? self : this, function () {
   var REGLES = {
-    '2027-projet': {
-      id: '2027-projet',
-      statut: 'simulation',
-      libelle: "Projet d'arrêté soumis à consultation du 13/11 au 05/12/2026 — non publié",
-      debut: '2027-01-01',
-      // Plafonds de revenu fiscal de référence : 1 à 5 personnes, puis par personne supplémentaire.
+    // Arrêté du 8 décembre 2026 (JO du 10 décembre 2026, texte 20) : bonifications des fiches BAR-TH-171 et BAR-TH-172, version A91.6.
+    '2026-12-arrete': {
+      id: '2026-12-arrete',
+      statut: 'en-vigueur',
+      libelle: 'Arrêté du 8 décembre 2026 (JO du 10/12/2026)',
+      debut: '2026-12-11',
+      fin: '2030-12-31',
+      // Plafonds de revenu fiscal de référence : 1 à 5 personnes, puis par personne supplémentaire (tableaux A, B et C de l'arrêté).
       plafonds: {
         idf: { A: [24031, 35270, 42357, 49455, 56580, 7116], B: [29253, 42933, 51564, 60208, 68877, 8663], C: [40851, 60051, 71846, 84562, 96817, 12257] },
         hors: { A: [17363, 25393, 30540, 35676, 40835, 5151], B: [22259, 32553, 39148, 45735, 52348, 6598], C: [31185, 45842, 55196, 64550, 73907, 9357] }
       },
       taux: { tm: 'precarite', mo: 'precarite', in: 'classique', au: 'classique' },
       fiches: {
-        // Fiche BAR-TH-171 vA82.5 (opérations engagées depuis le 01/09/2026).
         'BAR-TH-171': {
-          version: 'A82.5',
+          version: 'A91.6',
           base: {
             maison: [{ etas: 140, kwhc: 109200 }, { etas: 111, kwhc: 90900 }],
             appartement: [{ etas: 140, kwhc: 58900 }, { etas: 111, kwhc: 48700 }]
@@ -31,13 +32,16 @@
           surface: { maison: [[70, 0.5], [90, 0.7], [Infinity, 1]], appartement: [[35, 0.5], [60, 0.7], [Infinity, 1]] },
           zone: { H1: 1.2, H2: 1, H3: 0.7 },
           etasMin: { basse: 126, haute: 111 },
-          bonus: { tm: { coef: 5, forfait: 417000 }, mo: { coef: 3, forfait: 417000 }, in: { coef: 5, forfait: 400000 }, au: { coef: 5, forfait: 0 } }
+          // plafond : volume total maximal de certificats par opération, en kWh cumac.
+          bonus: { tm: { coef: 5, forfait: 358000, plafond: 800000 }, mo: { coef: 3, forfait: 358000, plafond: 800000 }, in: { coef: 5, forfait: 690000 }, au: { coef: 5, forfait: 0 } }
         },
-        // Fiche BAR-TH-172 : bonifications connues, barème de base à saisir après vérification de la fiche officielle.
         'BAR-TH-172': {
-          version: null,
-          base: null,
-          bonus: { tm: { coef: 5, forfait: 917000 }, mo: { coef: 3, forfait: 750000 }, in: { coef: 5, forfait: 500000 }, au: { coef: 5, forfait: 0 } }
+          version: 'A91.6',
+          base: { maison: [{ etas: 170, kwhc: 119400 }, { etas: 111, kwhc: 101400 }] },
+          surface: { maison: [[70, 0.5], [90, 0.7], [Infinity, 1]] },
+          zone: { H1: 1.2, H2: 1, H3: 0.7 },
+          etasMin: { basse: 126, haute: 111 },
+          bonus: { tm: { coef: 5, forfait: 787000, plafond: 1215000 }, mo: { coef: 3, forfait: 644000, plafond: 1215000 }, in: { coef: 5, forfait: 828000 }, au: { coef: 5, forfait: 0 } }
         }
       }
     }
@@ -64,12 +68,13 @@
     var n = Math.max(1, Math.floor(personnes));
     return n <= 5 ? table[n - 1] : table[4] + (n - 5) * table[5];
   }
-  // Catégorie de revenus : tm (très modestes), mo (modestes), in (intermédiaires), au (autres).
+  // Catégorie de revenus : tm (très modestes), mo (précarité énergétique), in (intermédiaires), au (autres ménages).
+  // L'arrêté retient des revenus strictement inférieurs au plafond de chaque tableau.
   function categorie(regles, rfr, personnes, enIdf) {
     var p = regles.plafonds[enIdf ? 'idf' : 'hors'];
-    if (rfr <= plafond(p.A, personnes)) return 'tm';
-    if (rfr <= plafond(p.B, personnes)) return 'mo';
-    if (rfr <= plafond(p.C, personnes)) return 'in';
+    if (rfr < plafond(p.A, personnes)) return 'tm';
+    if (rfr < plafond(p.B, personnes)) return 'mo';
+    if (rfr < plafond(p.C, personnes)) return 'in';
     return 'au';
   }
 
@@ -97,11 +102,12 @@
     var base = kwhc * ks * kz;
     var b = d.bonifie ? f.bonus[d.categorie] : null;
     var coef = b ? b.coef : 1, forfait = b ? b.forfait : 0;
-    var volume = base * coef + forfait;
+    var brut = base * coef + forfait;
+    var volume = b && b.plafond ? Math.min(brut, b.plafond) : brut;
     var nomTaux = d.regles.taux[d.categorie] || 'classique';
     var taux = Number(d.taux && d.taux[nomTaux]) || 0;
     return {
-      eligible: true, fiche: d.fiche, regles: d.regles.id, base: base, coefficient: coef, forfait: forfait, volume: volume,
+      eligible: true, fiche: d.fiche, regles: d.regles.id, base: base, coefficient: coef, forfait: forfait, volume: volume, plafonne: volume < brut,
       taux: taux, bonifie: !!b, valorisation: Math.round(volume / 1000 * taux * 100) / 100
     };
   }
