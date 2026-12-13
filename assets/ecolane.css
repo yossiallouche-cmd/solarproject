@@ -606,3 +606,24 @@ html.eco-px-open{overflow:hidden}
 html[data-eco-cee="sans"] .product-info:has([data-eco-cee="fiche"]) .product-info__buy-buttons{display:none}
 @media(max-width:900px){.eco-cee__btn{align-self:stretch}}
 .eco-cee--hero{display:contents}
+
+/* Parcours prix · présentation « un écran » */
+.eco-px__step--form{gap:24px}
+.eco-px__duo{display:flex;flex-wrap:wrap;align-items:flex-end;gap:20px 28px}
+.eco-px__duo>.eco-px__field:first-child{flex:1 1 180px;max-width:260px}
+.eco-px__duo .eco-px__num button{width:60px;height:60px}
+.eco-px__chips--big{gap:10px}
+.eco-px__chips--big .eco-px__chip{min-height:56px;padding:0 22px;border-radius:14px;font-size:16px;transition:border-color .15s,background-color .15s,color .15s}
+.eco-px__chips--big .eco-px__chip:hover{border-color:var(--eco-pet)}
+.eco-px__step--form .eco-px__assume{margin-top:4px}
+.eco-px__lead--s{font-size:14px}
+@media(max-width:900px){
+ .eco-px__step--form{gap:20px}
+ .eco-px__duo{gap:16px}
+ .eco-px__duo>.eco-px__field:first-child{flex-basis:130px}
+ .eco-px__duo .eco-px__num{gap:6px}
+ .eco-px__duo .eco-px__num button{width:54px}
+ .eco-px__duo .eco-px__num output{min-width:36px}
+ .eco-px__chips--big{gap:8px}
+ .eco-px__chips--big .eco-px__chip{min-height:54px;padding:0 16px}
+}

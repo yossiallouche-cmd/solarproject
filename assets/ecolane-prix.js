@@ -1,8 +1,9 @@
 /*
  * Ecolane — parcours « Découvrir mon prix ».
- * Ouvre l'interface plein écran depuis tout lien vers #mon-prix, enchaîne les questions puis affiche le catalogue
- * aux prix personnalisés. Le revenu fiscal reste en mémoire le temps du calcul : seul le profil qui en découle
- * est conservé pendant la visite (stockage de session), jamais dans l'adresse de la page ni dans un cookie.
+ * Ouvre l'interface plein écran depuis tout lien vers #mon-prix, pose les questions puis affiche le catalogue
+ * aux prix personnalisés. Deux présentations : « simple » (un écran, puis les revenus par tranches, sans rien saisir)
+ * ou « etapes » (une question par écran, revenu saisi). Le revenu n'est jamais conservé : seul le profil qui en
+ * découle l'est pendant la visite (stockage de session), jamais dans l'adresse de la page ni dans un cookie.
  * Le calcul sert à l'affichage : avant toute vente, le prix sera recalculé côté serveur avec le même moteur.
  */
 (() => {
@@ -22,9 +23,11 @@
     const steps = $$('[data-px-step]');
     const err = (k, m) => { const e = $('[data-px-err="' + k + '"]'); if (e) e.textContent = m || ''; };
     let st = { logement: { type: 'maison', principale: true, ancien: true }, personnes: 1 };
-    let cur = 'adresse', offres = null, marque = '', cible = '', timer, ctl;
+    const simple = !!$('[data-px-step="simple"]');
+    const premier = simple ? 'simple' : 'adresse';
+    let cur = premier, offres = null, marque = '', cible = '', timer, ctl;
 
-    const ordre = () => ['adresse', 'chauffage', 'logement', 'foyer', 'offres'];
+    const ordre = () => simple ? ['simple', 'revenus', 'offres'] : ['adresse', 'chauffage', 'logement', 'foyer', 'offres'];
     const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
     const load = () => { try { return JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) { return null; } };
     const garde0 = load();
@@ -32,6 +35,7 @@
     const profil = () => !!(st.categorie && st.adresse && st.logement && st.logement.surface > 0);
 
     function show(step) {
+      if (ordre().indexOf(step) < 0) step = premier;
       cur = step;
       steps.forEach((el) => { el.hidden = el.dataset.pxStep !== step; });
       const o = ordre(), i = o.indexOf(step);
@@ -42,6 +46,7 @@
       const el = steps.find((x) => x.dataset.pxStep === step);
       const first = step === 'adresse' ? $('[data-px-adresse]') : el.querySelector('h2');
       if (first && dlg.open) first.focus({ preventScroll: true });
+      if (step === 'revenus') peindreRevenus();
       if (step === 'offres') montrerOffres();
     }
     const next = () => { const o = ordre(); show(o[Math.min(o.indexOf(cur) + 1, o.length - 1)]); };
@@ -73,14 +78,36 @@
         sugg.innerHTML = ''; err('adresse', cfg.t.adresse_err); $('[data-px-cp-zone]').hidden = false;
       }
     }
-    function choisirAdresse(label, cp) {
+    // Le code postal suffit au calcul : il donne le département, donc la zone climatique et le barème de revenus.
+    function lieu(label, cp, k) {
       const dep = CEE.departement(cp), zone = CEE.zone(dep);
-      if (!dep) { err('adresse', cfg.t.cp_err); return; }
-      if (!zone) { err('adresse', cfg.t.zone_err); return; }
-      err('adresse', '');
+      if (!dep) { err(k, cfg.t.cp_err); return false; }
+      if (!zone) { err(k, cfg.t.zone_err); return false; }
+      err(k, '');
       st.adresse = { label: label, cp: cp, dep: dep, zone: zone, idf: CEE.idf(dep) };
+      return true;
+    }
+    function choisirAdresse(label, cp) {
+      if (!lieu(label, cp, 'adresse')) return;
       champ.value = label; sugg.innerHTML = '';
       next();
+    }
+    // Revenus par tranches : les plafonds viennent du barème, selon le nombre de personnes et la région.
+    function peindreRevenus() {
+      const zone = $('[data-px-revenus]');
+      if (!zone || !st.adresse) return;
+      const p = regles.plafonds[st.adresse.idf ? 'idf' : 'hors'], nb = new Intl.NumberFormat('fr-FR');
+      const s = ['A', 'B', 'C'].map((k) => CEE.plafond(p[k], st.personnes));
+      const txt = (k, a, b) => (zone.dataset[k] || '').replace('[a]', nb.format(a)).replace('[b]', nb.format(b));
+      const cle = st.personnes + '|' + (st.adresse.idf ? 'idf' : 'hors');
+      zone.dataset.cle = cle;
+      const liste = [['tm', txt('min', s[0])], ['mo', txt('mid', s[0], s[1])], ['in', txt('mid', s[1], s[2])], ['au', txt('max', s[2])]];
+      zone.innerHTML = '';
+      liste.forEach((x) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'eco-px__opt'; b.dataset.pxCat = x[0]; b.setAttribute('aria-pressed', String(st.categorie === x[0] && st.foyer === cle));
+        b.appendChild(document.createElement('span')).textContent = x[1]; zone.appendChild(b);
+      });
     }
     // Tranches de surface : elles viennent du barème, pas du thème. Chaque tranche porte une surface représentative.
     function tranches(type) {
@@ -98,7 +125,7 @@
       zone.innerHTML = '';
       liste.forEach((x, i) => {
         const b = document.createElement('button');
-        b.type = 'button'; b.className = 'eco-px__opt'; b.dataset.pxSurface = x.v; b.setAttribute('aria-pressed', String(i === choisi));
+        b.type = 'button'; b.className = zone.dataset.cls || 'eco-px__opt'; b.dataset.pxSurface = x.v; b.setAttribute('aria-pressed', String(i === choisi));
         b.appendChild(document.createElement('span')).textContent = x.l; zone.appendChild(b);
       });
       $('[data-px-maison]').checked = l.type === 'maison';
@@ -107,7 +134,7 @@
     }
 
     dlg.addEventListener('input', (e) => {
-      if (e.target === champ) {
+      if (champ && e.target === champ) {
         clearTimeout(timer);
         const q = champ.value.trim();
         if (q.length < 4) { sugg.innerHTML = ''; return; }
@@ -117,9 +144,9 @@
     });
     dlg.addEventListener('keydown', (e) => {
       if (e.key !== 'Enter') return;
-      if (e.target.matches('[data-px-cp]')) $('[data-px-cp-ok]').click();
+      if (e.target.matches('[data-px-cp]')) $(simple ? '[data-px-simple-ok]' : '[data-px-cp-ok]').click();
       if (e.target.matches('[data-px-rfr]')) $('[data-px-foyer-ok]').click();
-      if (e.target === champ) { const b = sugg.querySelector('button'); if (b) b.click(); }
+      if (champ && e.target === champ) { const b = sugg.querySelector('button'); if (b) b.click(); }
     });
     dlg.addEventListener('change', (e) => {
       if (e.target.matches('[data-px-tri]')) peindreOffres();
@@ -130,18 +157,30 @@
       if (!t) return;
       if (t.matches('[data-px-close]')) return fermer();
       if (t.matches('[data-px-back]')) return back();
-      if (t.parentNode && t.parentNode.parentNode === sugg) return choisirAdresse(t.textContent, t.dataset.cp);
+      if (sugg && t.parentNode && t.parentNode.parentNode === sugg) return choisirAdresse(t.textContent, t.dataset.cp);
       if (t.matches('[data-px-cp-open]')) { $('[data-px-cp-zone]').hidden = false; $('[data-px-cp]').focus(); return; }
       if (t.matches('[data-px-cp-ok]')) { const cp = $('[data-px-cp]').value.replace(/\s/g, ''); return choisirAdresse(cp, cp); }
       if (t.matches('[data-px-chauffage]')) {
         st.chauffage = t.dataset.pxChauffage; st.bonifiable = t.dataset.bonus === '1';
-        pick('[data-px-chauffage]', 'data-px-chauffage', st.chauffage); return setTimeout(next, 160);
+        pick('[data-px-chauffage]', 'data-px-chauffage', st.chauffage); err('simple', ''); return simple ? null : setTimeout(next, 160);
       }
       if (t.matches('[data-px-surface]')) {
         const l = st.logement;
         l.surface = parseInt(t.dataset.pxSurface, 10) || 0;
         l.principale = $('[data-px-principale]').checked; l.ancien = $('[data-px-ancien]').checked;
-        peindreLogement(); return setTimeout(next, 160);
+        peindreLogement(); err('simple', ''); return simple ? null : setTimeout(next, 160);
+      }
+      if (t.matches('[data-px-simple-ok]')) {
+        const cp = $('[data-px-cp]').value.replace(/\s/g, '');
+        if (!lieu(cp, cp, 'simple')) return $('[data-px-cp]').focus();
+        if (!st.chauffage || !(st.logement.surface > 0)) return err('simple', cfg.t.simple_err);
+        st.logement.principale = $('[data-px-principale]').checked; st.logement.ancien = $('[data-px-ancien]').checked;
+        return next();
+      }
+      if (t.matches('[data-px-cat]')) {
+        st.categorie = t.dataset.pxCat; st.foyer = $('[data-px-revenus]').dataset.cle;
+        pick('[data-px-cat]', 'data-px-cat', st.categorie);
+        return setTimeout(terminer, 160);
       }
       if (t.matches('[data-px-moins],[data-px-plus]')) {
         st.personnes = Math.min(15, Math.max(1, st.personnes + (t.matches('[data-px-plus]') ? 1 : -1)));
@@ -154,14 +193,25 @@
         // Seule la catégorie est conservée ; le revenu saisi est effacé de l'écran et n'est stocké nulle part.
         st.categorie = CEE.categorie(regles, rfr, st.personnes, st.adresse.idf);
         $('[data-px-rfr]').value = '';
-        save(); peindrePrix();
-        // Parcours lancé depuis une fiche produit : on revient sur la fiche, au prix personnalisé.
-        if (cible === 'produit') { fermer(); const z = document.querySelector('[data-eco-cee="fiche"]'); if (z) z.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
-        return next();
+        return terminer();
       }
       if (t.matches('[data-px-marque]')) { marque = t.dataset.pxMarque; return peindreOffres(); }
-      if (t.matches('[data-px-modifier]')) { champ.value = (st.adresse && st.adresse.label) || ''; return show('adresse'); }
+      if (t.matches('[data-px-modifier]')) { remplir(); return show(premier); }
     });
+    // Fin des questions : le profil est enregistré, les prix affichés sur la page sont recalculés.
+    function terminer() {
+      save(); peindrePrix();
+      // Parcours lancé depuis une fiche produit : on revient sur la fiche, au prix personnalisé.
+      if (cible === 'produit') { fermer(); const z = document.querySelector('[data-eco-cee="fiche"]'); if (z) z.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+      next();
+    }
+    function remplir() {
+      $('[data-px-personnes]').textContent = st.personnes;
+      if (champ && st.adresse) champ.value = st.adresse.label || '';
+      if (simple && st.adresse) $('[data-px-cp]').value = st.adresse.cp || '';
+      if (st.chauffage) pick('[data-px-chauffage]', 'data-px-chauffage', st.chauffage);
+      peindreLogement();
+    }
 
     // Résultat · offres
     async function chargerOffres() {
@@ -225,7 +275,7 @@
     }
     async function montrerOffres() {
       const etat = $('[data-px-etat]'), grille = $('[data-px-grille]');
-      if (!st.categorie || !st.adresse) return show('adresse');
+      if (!st.categorie || !st.adresse) return show(premier);
       grille.innerHTML = ''; etat.textContent = cfg.t.chargement;
       try { if (!offres) offres = await chargerOffres(); } catch (e) { etat.textContent = cfg.t.offres_err; return; }
       if (!offres.length) { etat.textContent = cfg.t.vide; return; }
@@ -266,13 +316,10 @@
 
     function ouvrir(etape, versProduit) {
       cible = versProduit ? 'produit' : '';
-      $('[data-px-personnes]').textContent = st.personnes;
-      if (st.adresse) champ.value = st.adresse.label || '';
-      if (st.chauffage) pick('[data-px-chauffage]', 'data-px-chauffage', st.chauffage);
-      peindreLogement();
+      remplir();
       if (!dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); }
       document.documentElement.classList.add('eco-px-open');
-      show(etape || (profil() && !versProduit ? 'offres' : 'adresse'));
+      show(etape || (profil() && !versProduit ? 'offres' : premier));
     }
     function fermer() { if (dlg.open) dlg.close(); document.documentElement.classList.remove('eco-px-open'); }
     dlg.addEventListener('close', () => document.documentElement.classList.remove('eco-px-open'));

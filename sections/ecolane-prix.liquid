@@ -17,6 +17,7 @@
   <div class="eco-px__body">
     <div class="eco-px__main" data-px-main>
 
+      {%- if s.format == 'etapes' -%}
       <section class="eco-px__step" data-px-step="adresse">
         <h2 class="eco-t" id="eco-px-t-adresse" tabindex="-1">{{ s.t_adresse | escape | replace: ' ?', '&nbsp;?' }}</h2>
         <div class="eco-px__field">
@@ -78,6 +79,56 @@
         <button type="button" class="eco-btn eco-btn--lime" data-px-foyer-ok>{{ s.l_offres | escape }}</button>
       </section>
 
+      {%- else -%}
+      <section class="eco-px__step eco-px__step--form" data-px-step="simple">
+        <h2 class="eco-t" id="eco-px-t-adresse" tabindex="-1">{{ s.t_simple | escape | replace: ' ?', '&nbsp;?' }}</h2>
+        <div class="eco-px__duo">
+          <div class="eco-px__field">
+            <label for="eco-px-cp">{{ s.l_cp1 | escape }}</label>
+            <input id="eco-px-cp" type="text" data-px-cp inputmode="numeric" maxlength="5" autocomplete="postal-code">
+          </div>
+          <div class="eco-px__field">
+            <span class="eco-px__legend">{{ s.l_personnes1 | escape }}</span>
+            <div class="eco-px__num">
+              <button type="button" data-px-moins aria-label="{{ s.l_moins | escape }}">−</button>
+              <output data-px-personnes aria-live="polite">1</output>
+              <button type="button" data-px-plus aria-label="{{ s.l_plus | escape }}">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="eco-px__field">
+          <span class="eco-px__legend">{{ s.l_chauffage1 | escape }}</span>
+          <div class="eco-px__chips eco-px__chips--big">
+            {%- for block in section.blocks -%}
+              <button type="button" class="eco-px__chip" data-px-chauffage="{{ block.settings.label | handleize }}" data-bonus="{% if block.settings.bonus %}1{% else %}0{% endif %}" aria-pressed="false" {{ block.shopify_attributes }}>{{ block.settings.label | escape }}</button>
+            {%- endfor -%}
+          </div>
+        </div>
+        <div class="eco-px__field">
+          <span class="eco-px__legend">{{ s.l_surface1 | escape }}</span>
+          <div class="eco-px__chips eco-px__chips--big" data-px-surfaces data-cls="eco-px__chip" data-min="{{ s.l_s_min | escape }}" data-mid="{{ s.l_s_mid | escape }}" data-max="{{ s.l_s_max | escape }}"></div>
+          <details class="eco-px__help eco-px__assume">
+            <summary><span>{{ s.n_logement | escape }}</span> <u>{{ s.l_logement_autre | escape }}</u></summary>
+            <div>
+              <label class="eco-px__check"><input type="checkbox" data-px-maison checked><span>{{ s.l_maison | escape }}</span></label>
+              <label class="eco-px__check"><input type="checkbox" data-px-principale checked><span>{{ s.l_principale | escape }}</span></label>
+              <label class="eco-px__check"><input type="checkbox" data-px-ancien checked><span>{{ s.l_ancien | escape }}</span></label>
+            </div>
+          </details>
+        </div>
+        <p class="eco-px__err" data-px-err="simple" aria-live="polite"></p>
+        <button type="button" class="eco-btn eco-btn--lime" data-px-simple-ok>{{ s.l_continuer | escape }}</button>
+      </section>
+
+      <section class="eco-px__step" data-px-step="revenus" hidden>
+        <h2 class="eco-t" tabindex="-1">{{ s.t_revenus | escape | replace: ' ?', '&nbsp;?' }}</h2>
+        <div class="eco-px__opts eco-px__opts--1" data-px-revenus data-min="{{ s.l_r_min | escape }}" data-mid="{{ s.l_r_mid | escape }}" data-max="{{ s.l_r_max | escape }}"></div>
+        {%- if s.aide_rfr != blank -%}<details class="eco-px__help"><summary>{{ s.l_aide_rfr | escape }}</summary><div>{{ s.aide_rfr }}</div></details>{%- endif -%}
+        <p class="eco-px__lead eco-px__lead--s">{{ s.n_foyer | escape }}</p>
+      </section>
+
+      {%- endif -%}
+
       <section class="eco-px__step eco-px__step--wide" data-px-step="offres" hidden>
         <div class="eco-px__head">
           <h2 class="eco-t" tabindex="-1">{{ s.t_offres | escape | replace: ' ?', '&nbsp;?' }}</h2>
@@ -108,6 +159,7 @@
   </div>
   <script type="application/json" data-px-config>
     {
+      "format": {{ s.format | json }},
       "collection": {{ px_col.url | default: routes.all_products_collection_url | json }},
       "geo": {{ s.geo_url | json }},
       "regles": {{ s.regles | json }},
@@ -117,7 +169,7 @@
       "etas": {{ s.etas_defaut | default: 0 | json }},
       "t": {
         "adresse_err": {{ s.e_adresse | json }}, "zone_err": {{ s.e_zone | json }}, "cp_err": {{ s.e_cp | json }},
-        "foyer_err": {{ s.e_foyer | json }},
+        "foyer_err": {{ s.e_foyer | json }}, "simple_err": {{ s.e_simple | json }},
         "chargement": {{ s.e_chargement | json }}, "offres_err": {{ s.e_offres | json }}, "vide": {{ s.e_vide | json }},
         "des": {{ s.l_des | json }}, "avant": {{ s.l_avant | json }}, "ecart": {{ s.l_ecart | json }}, "reco": {{ s.l_reco | json }}, "toutes": {{ s.l_toutes | json }},
         "n_provisoire": {{ s.n_provisoire | json }}, "n_estimation": {{ s.n_estimation | json }},
@@ -171,8 +223,90 @@
       "default": "Photo temporaire"
     },
     {
+      "type": "select",
+      "id": "format",
+      "label": "Présentation des questions",
+      "default": "simple",
+      "options": [
+        {
+          "value": "simple",
+          "label": "Un écran, puis les revenus"
+        },
+        {
+          "value": "etapes",
+          "label": "Une question par écran"
+        }
+      ]
+    },
+    {
       "type": "header",
-      "content": "Écran 1 · Adresse"
+      "content": "Présentation « un écran »"
+    },
+    {
+      "type": "text",
+      "id": "t_simple",
+      "label": "Titre",
+      "default": "Découvrez votre prix."
+    },
+    {
+      "type": "text",
+      "id": "l_cp1",
+      "label": "Code postal",
+      "default": "Code postal"
+    },
+    {
+      "type": "text",
+      "id": "l_personnes1",
+      "label": "Personnes",
+      "default": "Personnes dans le foyer"
+    },
+    {
+      "type": "text",
+      "id": "l_chauffage1",
+      "label": "Chauffage",
+      "default": "Chauffage actuel",
+      "info": "Les choix sont les blocs de la section."
+    },
+    {
+      "type": "text",
+      "id": "l_surface1",
+      "label": "Surface",
+      "default": "Surface chauffée"
+    },
+    {
+      "type": "text",
+      "id": "e_simple",
+      "label": "Message si une réponse manque",
+      "default": "Indiquez votre chauffage actuel et votre surface."
+    },
+    {
+      "type": "text",
+      "id": "t_revenus",
+      "label": "Titre de l'écran des revenus",
+      "default": "Quel est le revenu fiscal de référence de votre foyer ?"
+    },
+    {
+      "type": "text",
+      "id": "l_r_min",
+      "label": "Première tranche",
+      "default": "Moins de [a] €",
+      "info": "[a] et [b] sont les plafonds du barème, selon le foyer et la région."
+    },
+    {
+      "type": "text",
+      "id": "l_r_mid",
+      "label": "Tranches du milieu",
+      "default": "De [a] € à [b] €"
+    },
+    {
+      "type": "text",
+      "id": "l_r_max",
+      "label": "Dernière tranche",
+      "default": "[a] € ou plus"
+    },
+    {
+      "type": "header",
+      "content": "Présentation « par écran » · Adresse"
     },
     {
       "type": "text",
@@ -218,7 +352,7 @@
     },
     {
       "type": "header",
-      "content": "Écran 2 · Chauffage actuel"
+      "content": "Par écran · Chauffage actuel"
     },
     {
       "type": "text",
@@ -228,7 +362,7 @@
     },
     {
       "type": "header",
-      "content": "Écran 3 · Superficie"
+      "content": "Tranches de surface et hypothèses"
     },
     {
       "type": "text",
@@ -287,7 +421,7 @@
     },
     {
       "type": "header",
-      "content": "Écran 4 · Foyer"
+      "content": "Foyer et revenus"
     },
     {
       "type": "text",
@@ -610,7 +744,7 @@
           "type": "text",
           "id": "label",
           "label": "Libellé",
-          "default": "Chaudière gaz"
+          "default": "Gaz"
         },
         {
           "type": "select",

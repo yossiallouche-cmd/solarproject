@@ -33,7 +33,7 @@
         "c1": {
           "type": "chauffage",
           "settings": {
-            "label": "Chaudière gaz",
+            "label": "Gaz",
             "icon": "flamme",
             "bonus": true
           }
@@ -41,7 +41,7 @@
         "c2": {
           "type": "chauffage",
           "settings": {
-            "label": "Chaudière fioul",
+            "label": "Fioul",
             "icon": "eau",
             "bonus": true
           }
@@ -49,28 +49,12 @@
         "c3": {
           "type": "chauffage",
           "settings": {
-            "label": "Chaudière charbon",
+            "label": "Charbon",
             "icon": "charbon",
             "bonus": true
           }
         },
         "c4": {
-          "type": "chauffage",
-          "settings": {
-            "label": "Chauffage électrique",
-            "icon": "eclair",
-            "bonus": false
-          }
-        },
-        "c5": {
-          "type": "chauffage",
-          "settings": {
-            "label": "Pompe à chaleur",
-            "icon": "vent",
-            "bonus": false
-          }
-        },
-        "c6": {
           "type": "chauffage",
           "settings": {
             "label": "Autre",
@@ -83,9 +67,7 @@
         "c1",
         "c2",
         "c3",
-        "c4",
-        "c5",
-        "c6"
+        "c4"
       ],
       "settings": {
         "collection": "pompes-a-chaleur"
