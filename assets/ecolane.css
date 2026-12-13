@@ -581,3 +581,9 @@ html.eco-px-open{overflow:hidden}
  .eco-px__grid{grid-template-columns:minmax(0,1fr)}
  .eco-offer .eco-im{height:210px}
 }
+.eco-px__opts--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.eco-px__opts--3 .eco-px__opt{justify-content:center;text-align:center;min-height:68px}
+.eco-px__assume summary{text-decoration:none}
+.eco-px__assume summary u{text-underline-offset:4px;margin-left:6px}
+.eco-px__assume div{display:flex;flex-direction:column;gap:12px;color:var(--eco-pet)}
+@media(max-width:900px){.eco-px__opts--3{grid-template-columns:minmax(0,1fr)}.eco-px__opts--3 .eco-px__opt{min-height:60px}}

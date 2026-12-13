@@ -14,7 +14,7 @@
   // Connecteur logement : un seul point d'entrée, quel que soit le prestataire (Kelvin, autre) ou la démonstration.
   const logementDemo = async (mode) => {
     if (mode === 'erreur') throw new Error('prestataire indisponible');
-    if (mode === 'maison') return { source: 'démonstration', fiable: false, type: 'maison', surface: 110, annee: 1985, emetteurs: 'radiateurs' };
+    if (mode === 'maison') return { source: 'démonstration', fiable: false, type: 'maison', surface: 110, annee: 1985 };
     return null;
   };
 
@@ -95,15 +95,31 @@
       const l = st.logement;
       if (!l.type && donnees.type) l.type = donnees.type;
       if (!l.surface && donnees.surface) l.surface = donnees.surface;
-      if (!l.emetteurs && donnees.emetteurs) l.emetteurs = donnees.emetteurs;
       l.source = donnees.source;
       peindreLogement();
     }
+    // Tranches de surface : elles viennent du barème, pas du thème. Chaque tranche porte une surface représentative.
+    function tranches(type) {
+      const f = regles.fiches['BAR-TH-171'], seuils = ((f && f.surface[type]) || []).map((x) => x[0]).filter((x) => isFinite(x));
+      const zone = $('[data-px-surfaces]'), a = seuils[0], b = seuils[seuils.length - 1];
+      const txt = (k) => (zone.dataset[k] || '').replace('[a]', a).replace('[b]', b);
+      return [{ v: a - 1, l: txt('min') }].concat(seuils.length > 1 ? [{ v: a, l: txt('mid') }] : [], [{ v: b, l: txt('max') }]);
+    }
     function peindreLogement() {
-      const l = st.logement;
+      const l = st.logement, zone = $('[data-px-surfaces]');
       pick('[data-px-type]', 'data-px-type', l.type || '');
-      pick('[data-px-emetteurs]', 'data-px-emetteurs', l.emetteurs || '');
-      $('[data-px-surface]').value = l.surface || '';
+      $('[data-px-surface-zone]').hidden = !l.type;
+      zone.innerHTML = '';
+      if (l.type) {
+        const liste = tranches(l.type);
+        let choisi = -1;
+        if (l.surface > 0) liste.forEach((x, i) => { if (l.surface >= x.v) choisi = i; });
+        liste.forEach((x, i) => {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'eco-px__opt'; b.dataset.pxSurface = x.v; b.setAttribute('aria-pressed', String(i === choisi));
+          b.appendChild(document.createElement('span')).textContent = x.l; zone.appendChild(b);
+        });
+      }
       $('[data-px-principale]').checked = l.principale !== false;
       $('[data-px-ancien]').checked = l.ancien !== false;
       $('[data-px-logement-note]').hidden = !(donnees && donnees.source);
@@ -116,13 +132,12 @@
         if (q.length < 4) { sugg.innerHTML = ''; return; }
         timer = setTimeout(() => chercher(q), 220);
       }
-      if (e.target.matches('[data-px-surface],[data-px-rfr],[data-px-cp]')) e.target.value = e.target.value.replace(/[^\d\s]/g, '');
+      if (e.target.matches('[data-px-rfr],[data-px-cp]')) e.target.value = e.target.value.replace(/[^\d\s]/g, '');
     });
     dlg.addEventListener('keydown', (e) => {
       if (e.key !== 'Enter') return;
       if (e.target.matches('[data-px-cp]')) $('[data-px-cp-ok]').click();
       if (e.target.matches('[data-px-rfr]')) $('[data-px-foyer-ok]').click();
-      if (e.target.matches('[data-px-surface]')) $('[data-px-logement-ok]').click();
       if (e.target === champ) { const b = sugg.querySelector('button'); if (b) b.click(); }
     });
     dlg.addEventListener('change', (e) => {
@@ -141,14 +156,12 @@
         pick('[data-px-chauffage]', 'data-px-chauffage', st.chauffage); return setTimeout(next, 160);
       }
       if (t.matches('[data-px-statut]')) { st.statut = t.dataset.pxStatut; pick('[data-px-statut]', 'data-px-statut', st.statut); return setTimeout(next, 160); }
-      if (t.matches('[data-px-type]')) { st.logement.type = t.dataset.pxType; return pick('[data-px-type]', 'data-px-type', st.logement.type); }
-      if (t.matches('[data-px-emetteurs]')) { st.logement.emetteurs = t.dataset.pxEmetteurs; return pick('[data-px-emetteurs]', 'data-px-emetteurs', st.logement.emetteurs); }
-      if (t.matches('[data-px-logement-ok]')) {
+      if (t.matches('[data-px-type]')) { if (st.logement.type !== t.dataset.pxType) st.logement.surface = 0; st.logement.type = t.dataset.pxType; return peindreLogement(); }
+      if (t.matches('[data-px-surface]')) {
         const l = st.logement;
-        l.surface = Math.round(num($('[data-px-surface]').value)) || 0;
+        l.surface = parseInt(t.dataset.pxSurface, 10) || 0;
         l.principale = $('[data-px-principale]').checked; l.ancien = $('[data-px-ancien]').checked;
-        if (!l.type || !l.emetteurs || !(l.surface > 0)) return err('logement', cfg.t.logement_err);
-        err('logement', ''); return next();
+        peindreLogement(); return setTimeout(next, 160);
       }
       if (t.matches('[data-px-moins],[data-px-plus]')) {
         st.personnes = Math.min(15, Math.max(1, st.personnes + (t.matches('[data-px-plus]') ? 1 : -1)));

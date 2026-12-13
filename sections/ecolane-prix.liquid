@@ -57,29 +57,21 @@
       <section class="eco-px__step" data-px-step="logement" hidden>
         <h2 class="eco-t" tabindex="-1">{{ s.t_logement | escape }}</h2>
         <p class="eco-px__lead" data-px-logement-note hidden>{{ s.n_logement_demo | escape }}</p>
-        <div class="eco-px__field">
-          <span class="eco-px__legend">{{ s.l_type | escape }}</span>
-          <div class="eco-px__chips">
-            <button type="button" class="eco-px__chip" data-px-type="maison" aria-pressed="false">{{ s.l_maison | escape }}</button>
-            <button type="button" class="eco-px__chip" data-px-type="appartement" aria-pressed="false">{{ s.l_appartement | escape }}</button>
+        <div class="eco-px__opts">
+          <button type="button" class="eco-px__opt" data-px-type="maison" aria-pressed="false">{%- render 'ecolane-picto', icon: 'maison' -%}<span>{{ s.l_maison | escape }}</span></button>
+          <button type="button" class="eco-px__opt" data-px-type="appartement" aria-pressed="false">{%- render 'ecolane-picto', icon: 'structure' -%}<span>{{ s.l_appartement | escape }}</span></button>
+        </div>
+        <div class="eco-px__field" data-px-surface-zone hidden>
+          <span class="eco-px__legend">{{ s.l_surface | escape }}</span>
+          <div class="eco-px__opts eco-px__opts--3" data-px-surfaces data-min="{{ s.l_s_min | escape }}" data-mid="{{ s.l_s_mid | escape }}" data-max="{{ s.l_s_max | escape }}"></div>
+        </div>
+        <details class="eco-px__help eco-px__assume">
+          <summary><span>{{ s.n_logement | escape }}</span> <u>{{ s.l_logement_autre | escape }}</u></summary>
+          <div>
+            <label class="eco-px__check"><input type="checkbox" data-px-principale checked><span>{{ s.l_principale | escape }}</span></label>
+            <label class="eco-px__check"><input type="checkbox" data-px-ancien checked><span>{{ s.l_ancien | escape }}</span></label>
           </div>
-        </div>
-        <div class="eco-px__field">
-          <label for="eco-px-surface">{{ s.l_surface | escape }}</label>
-          <div class="eco-px__unit"><input id="eco-px-surface" type="text" data-px-surface inputmode="numeric" maxlength="4" autocomplete="off"><span>m²</span></div>
-        </div>
-        <div class="eco-px__field">
-          <span class="eco-px__legend">{{ s.l_emetteurs | escape }}</span>
-          <div class="eco-px__chips">
-            <button type="button" class="eco-px__chip" data-px-emetteurs="radiateurs" aria-pressed="false">{{ s.l_radiateurs | escape }}</button>
-            <button type="button" class="eco-px__chip" data-px-emetteurs="plancher" aria-pressed="false">{{ s.l_plancher | escape }}</button>
-            <button type="button" class="eco-px__chip" data-px-emetteurs="mixte" aria-pressed="false">{{ s.l_mixte | escape }}</button>
-          </div>
-        </div>
-        <label class="eco-px__check"><input type="checkbox" data-px-principale checked><span>{{ s.l_principale | escape }}</span></label>
-        <label class="eco-px__check"><input type="checkbox" data-px-ancien checked><span>{{ s.l_ancien | escape }}</span></label>
-        <p class="eco-px__err" data-px-err="logement" aria-live="polite"></p>
-        <button type="button" class="eco-btn eco-btn--lime" data-px-logement-ok>{{ s.l_continuer | escape }}</button>
+        </details>
       </section>
 
       <section class="eco-px__step" data-px-step="foyer" hidden>
@@ -143,7 +135,7 @@
       "demo_logement": {{ s.demo_logement | json }},
       "t": {
         "adresse_err": {{ s.e_adresse | json }}, "zone_err": {{ s.e_zone | json }}, "cp_err": {{ s.e_cp | json }},
-        "logement_err": {{ s.e_logement | json }}, "foyer_err": {{ s.e_foyer | json }},
+        "foyer_err": {{ s.e_foyer | json }},
         "chargement": {{ s.e_chargement | json }}, "offres_err": {{ s.e_offres | json }}, "vide": {{ s.e_vide | json }},
         "des": {{ s.l_des | json }}, "avant": {{ s.l_avant | json }}, "ecart": {{ s.l_ecart | json }}, "reco": {{ s.l_reco | json }}, "toutes": {{ s.l_toutes | json }},
         "n_demo": {{ s.n_demo | json }}, "n_estimation": {{ s.n_estimation | json }}, "n_locataire": {{ s.n_locataire | json }}, "n_bailleur": {{ s.n_bailleur | json }},
@@ -281,19 +273,13 @@
     },
     {
       "type": "header",
-      "content": "Précisions sur le logement"
+      "content": "Logement (si les données manquent)"
     },
     {
       "type": "text",
       "id": "t_logement",
       "label": "Titre",
-      "default": "Quelques précisions sur votre logement."
-    },
-    {
-      "type": "text",
-      "id": "l_type",
-      "label": "Type de logement",
-      "default": "Type de logement"
+      "default": "Votre logement."
     },
     {
       "type": "text",
@@ -310,32 +296,39 @@
     {
       "type": "text",
       "id": "l_surface",
-      "label": "Surface",
+      "label": "Question sur la surface",
       "default": "Surface chauffée"
     },
     {
       "type": "text",
-      "id": "l_emetteurs",
-      "label": "Émetteurs",
-      "default": "Chauffage par"
+      "id": "l_s_min",
+      "label": "Petite surface",
+      "default": "Moins de [a] m²",
+      "info": "[a] et [b] sont les seuils du barème en vigueur."
     },
     {
       "type": "text",
-      "id": "l_radiateurs",
-      "label": "Choix radiateurs",
-      "default": "Radiateurs"
+      "id": "l_s_mid",
+      "label": "Surface moyenne",
+      "default": "[a] à [b] m²"
     },
     {
       "type": "text",
-      "id": "l_plancher",
-      "label": "Choix plancher",
-      "default": "Plancher chauffant"
+      "id": "l_s_max",
+      "label": "Grande surface",
+      "default": "Plus de [b] m²"
     },
     {
       "type": "text",
-      "id": "l_mixte",
-      "label": "Choix mixte",
-      "default": "Les deux"
+      "id": "n_logement",
+      "label": "Hypothèse retenue par défaut",
+      "default": "Résidence principale de plus de deux ans."
+    },
+    {
+      "type": "text",
+      "id": "l_logement_autre",
+      "label": "Lien pour la corriger",
+      "default": "Ce n'est pas le cas"
     },
     {
       "type": "text",
@@ -348,12 +341,6 @@
       "id": "l_ancien",
       "label": "Ancienneté",
       "default": "Le logement a plus de deux ans"
-    },
-    {
-      "type": "text",
-      "id": "e_logement",
-      "label": "Message si une réponse manque",
-      "default": "Indiquez le type de logement, sa surface et son mode de chauffage."
     },
     {
       "type": "text",
